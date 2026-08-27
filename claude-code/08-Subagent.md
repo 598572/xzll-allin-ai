@@ -4,7 +4,7 @@
 >
 > ← 回 [02-组件总览](./02-组件总览.md) | 完整命令见 [12-命令速查表](./12-命令速查表.md)
 >
-> 对照 [code.claude.com/docs/zh-CN/agents](https://code.claude.com/docs/zh-CN/agents)（+ [`/agent-teams`](https://code.claude.com/docs/zh-CN/agent-teams)、[`/worktrees`](https://code.claude.com/docs/zh-CN/worktrees)）核实，2026-07-08。CC 版本以官方为准。
+> 对照 [code.claude.com/docs/zh-CN/agents](https://code.claude.com/docs/zh-CN/agents)（+ [`/agent-teams`](https://code.claude.com/docs/zh-CN/agent-teams)、[`/worktrees`](https://code.claude.com/docs/zh-CN/worktrees)）核实，**2026-08-27**。CC 版本以官方为准。
 
 **① 一句话**：Subagent 是「你这次会话里派出去干活的分身」——它在独立的上下文里跑一个子任务（比如「搜遍代码库找所有用到 X 的地方」），干完只把结论汇报回来，不污染你主对话。
 
@@ -37,6 +37,44 @@ skills: [my-backend-check]  # 可选：启动时预载哪些 skill 全文进上�
 | Agent 工具（自动派） | 子任务委派到独立上下文 | 日常并行、搜索型任务 |
 | `.claude/agents/*.md` | 项目级代理定义 | 本仓库专用角色（审查员、红队） |
 | `~/.claude/agents/*.md` | 用户级代理定义 | 跨项目复用的角色 |
+
+## 自定义 Subagent 的 frontmatter（谁能用什么）
+
+> 只需要 `name` + `description`，其余全是可选项。**`tools` 是权限核心**——写错等于给子代理开错门。
+
+| 字段 | 必填 | 作用 |
+|---|---|---|
+| `name` | 是 | 唯一标识，**小写字母+连字符**，不能含 `:`（保留给插件 `my-plugin:reviewer`）；文件名不必同名 |
+| `description` | 是 | Claude 靠它判断何时委派给你，写清「什么时候用」 |
+| `tools` | 否 | 工具**白名单**；省略 = 继承 subagent 全部可用工具 |
+| `disallowedTools` | 否 | 工具**黑名单**，从继承/指定列表里删 |
+| `model` | 否 | `sonnet`/`opus`/`haiku`/`fable`/完整模型 ID/`inherit`（默认 `inherit`） |
+| `permissionMode` | 否 | `default`/`acceptEdits`/`auto`/`dontAsk`/`bypassPermissions`/`plan`；插件 subagent 忽略 |
+| `maxTurns` | 否 | 最大 agentic 轮数，到点就停 |
+| `skills` | 否 | 启动时预载 skill **全文**进上下文（不是只载描述）；`disable-model-invocation: true` 的 skill 载不了 |
+| `mcpServers` | 否 | 该 subagent 可用的 MCP 服务器（引用已有名或内联定义）；插件忽略 |
+| `hooks` | 否 | 作用域到该 subagent 的 hooks；插件忽略 |
+| `memory` | 否 | 跨会话记忆：`user`/`project`/`local`，对应各自 `agent-memory/<name>/` 目录 |
+| `background` | 否 | `true` 时 Claude 想前台跑也留在后台 |
+| `effort` | 否 | 覆盖会话 effort（`low`~`max`） |
+| `isolation` | 否 | `worktree` 时在临时 git worktree 里跑，给独立仓库副本 |
+| `color` | 否 | 任务列表 / transcript 里的显示色 |
+| `initialPrompt` | 否 | 用 `--agent` 或 settings `agent:` 启动为主会话时的首条用户消息 |
+
+**`tools` 白名单语义**（人话版翻译）：
+
+- **白名单 + 黑名单都设**：先剥 `disallowedTools`，再对剩余池解析 `tools`，两者都列的工具被移除。
+- **MCP 服务器级模式**：`mcp__<server>` 或 `mcp__<server>__*` 批量授权/移除整台服务器的工具；黑名单里写 `mcp__*` 移除所有 MCP 工具。
+- **`Agent(agent_type)` 语法**（仅 `claude --agent` 主线程生效）：`tools: Agent(worker, researcher), Read, Bash` 限定只能派这两种子代理；裸 `Agent` 可派任意；**不写 `Agent` 则完全不能派子代理**。
+- **零工具失败**：`tools` 全解析不到时 CC 拒绝启动，Agent 工具报 `Agent would be spawned with zero tools`——排查路径错误首选看它。
+
+**模型继承顺序**：`CLAUDE_CODE_SUBAGENT_MODEL` 环境变量 → 本次调用的 `model` 参数 → frontmatter `model` → 主对话模型。v2.1.198+ 还继承主会话的扩展思考开关。
+
+**作用域与调用**：
+
+- 作用域优先级：托管设置 > `--agents` flag > 项目 `.claude/agents/` > 用户 `~/.claude/agents/` > 插件。project/user 目录**递归扫描**，身份只看 `name`。
+- 调用方式四种：自动委派、自然语言（「用 test-runner 修下失败的测试」）、**@-提及** `@"code-reviewer (agent)" 看下认证改动`、整会话 `claude --agent code-reviewer`（或 settings `"agent": "code-reviewer"`）。
+- 禁用某个子代理：settings 里 `"permissions": {"deny": ["Agent(Explore)", "Agent(my-agent)"]}`，或 `claude --disallowedTools "Agent(Explore)"`。
 
 ---
 
@@ -78,6 +116,8 @@ skills: [my-backend-check]  # 可选：启动时预载哪些 skill 全文进上�
 
 - **要用 worktree 隔离**：子代理和你自己运行的会话可以各自用单独的 worktree；**代理视图会自动把每个分派会话移到自己的 worktree 里**。
 - **代理团队不在 worktree 里隔离队友**——必须人工分区工作，让每个队友拥有不同的文件集，否则会撞文件。
+
+![图：CC 并行干活的四种方式怎么选（选择三问）](../assets/cc-subagent-choice.png)
 
 ### 易混命令区分（一图看清）
 

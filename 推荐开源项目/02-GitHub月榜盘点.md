@@ -1,164 +1,214 @@
-# 2026 年 5 月 GitHub 月榜盘点（17 进 10，亲测 4 个最有用）
+# GitHub 月榜盘点：2026 年 8 月（八语言月榜 50+ 进 10）
 
-> 整理自《2026 年 5 月 GitHub 月榜：17 个项目中我只留了 10 个，亲测 4 个最有用的》。
+> **数据来源与方法（2026-08-27 核实）**：本期基于 github.com/trending 月榜，扫了 all / python / typescript / go / rust / jupyter-notebook / c++ / java 八路语言的全部上榜位（去重、剔除 sponsor 页面噪音后 50+ 个项目）；所有星数、月增、License、安装命令均于 2026-08-27 对照各项目 GitHub 主页与官方 README 逐一核验。
 
 ---
 
 ## 作者观点：这个月怎么筛的
 
-5 月 GitHub Trending 一共 17 个项目冲上来，作者最后只留了 10 个。筛选规则三条：
+先说人话：看月榜不是看热闹，是想知道“这个月大家都在用啥、值不值得我也试”。这期 GitHub 月榜增量最猛的项目，清一色是“帮你管一堆 Agent”的东西——不是单个工具在涨，是整套工作方式在成型。下面怎么筛的，沿用三期不变的三条：
 
-1. **看热度，但不唯增速**：月增 Star 最高的优先，但不唯增速。`andrej-karpathy-skills` 就一个配置文件，但 166K Star 说明大家真在用，破例入选。
-2. **同类只选一个**：短视频生成选了更成熟的 `MoneyPrinterTurbo`，终端 Agent 选了增速更高的 `CodeWhale`，不搞重复推荐。
-3. **得真能用**：反检测浏览器、免费 AI 路由这种灰色地带的不要，内容太浅的入门教程也不要。
+1. **看热度，但不唯增速**：Agent 方向月增第一的 `stablyai/orca`（+25.1K）直接入选；`openai/codex` 星数基数最大照样进——榜单看的是“这个月谁在被真实使用”，不看情怀。全语言月榜真正的增速最高是路由聚合类 `OmniRoute`（+25.8K），因属“免费 AI 网关”灰色地带（与五月 9router 同类）不入选，进文末“值得关注”。
+2. **同类只选一个**：记忆底座赛道 `TencentCloud/TencentDB-Agent-Memory`（+15.5K）撞上 `volcengine/OpenViking`，留了更通用、增速更稳的后者；终端编码代理 `DeepSeek-Reasonix`、`oh-my-pi` 让位给官方主流，进“值得关注”名单（见文末）。
+3. **得真能用**：License 缺失或自定义协议的项目可以上榜但必须标出来（如 openwork），读者自行评估商用风险。
 
-另外故意选了 `RuView`（WiFi 信号感知）和 `CodeWhale`（Rust 终端 Agent）这两个其他榜单大概率不会推的项目——**不是猎奇，是它们确实有独特价值，只是被埋在了"AI 写代码"的浪潮里**。
-
-### 作者亲测结论：4 个最有用
-
-十个项目看下来，真正让作者觉得"这玩意儿我现在就要用"的就四个：
-
-| 排序 | 项目 | 为什么"现在就要用" | 投入产出 |
-|---|---|---|---|
-| 1 | **andrej-karpathy-skills** | 改个配置文件就能让 AI 编码行为质的飞跃 | **碾压全场**，零成本零依赖 |
-| 2 | **codegraph** | 大项目每次让 AI 理解代码都要烧大量 Token，这个砍掉一大半（实测工具调用从 47 次降到 18 次） | 省 Token、省钱 |
-| 3 | **Understand-Anything** | 一条命令把整个项目扫成可交互知识图谱，浏览器打开就能看到 13 层架构和 2000+ 个代码节点 | 新人 onboarding、架构梳理、团队交接神器 |
-| 4 | **agentmemory** | 跟 Claude Code 打交道最烦每次新会话重新自我介绍，这个彻底解决 | 跨会话记忆，省 92% 上下文 Token |
+一点诚实声明：**上一期的“亲测长跑”模式这期停一停**——月榜的价值在时效，等作者把四个项目各跑一个月，热点早翻篇了。本期改为“官网核验制”：数字、命令、License 全部当场核验，判断部分明确标注依据是官方 README 还是社区口碑。上期亲测的四件套结论沉淀在文末历史存档里，还不过时的照旧能用。
 
 ---
 
-## 月榜速查表（10 个项目 + 作者判断）
+## Top10 总览表
 
-> Star 数为整理本文时数据，仅作热度参考。
+> 星数为 2026-08-27 抓取的瞬时值；“+/mo” 为 GitHub Trending 月度增量（截至 08-27）。
 
-### 表 1：编程 Agent 与工具类（7 个）—— 月榜主旋律
-
-| 项目 | 一句话定位 | Star / 月增 | 作者判断 | 链接 |
-|---|---|---|---|---|
-| **andrej-karpathy-skills** | Karpathy 把 LLM 编码三大陷阱写成四条铁律的 CLAUDE.md | 166.3K / +61.0K | ⭐ **亲测·最值**：投入产出比全场第一，零成本零依赖，只想试一个就试这个 | https://github.com/multica-ai/andrej-karpathy-skills |
-| **skills**（Matt Pocock） | TypeScript 大佬的工程技能库（TDD / 调试 / 架构 / PR 流程） | 115.7K / +61.5K | ✅ **留·本月增速第一**：流程资产化方向踩中痛点，但不要一口气全装 | https://github.com/mattpocock/skills |
-| **Understand-Anything** | 把代码库扫成可交互知识图谱（13 层架构 + 2000+ 节点） | 50.6K / +39.6K | ⭐ **亲测·最值**：团队的"架构白板"，新人 onboarding 比手画架构图完整 10 倍 | https://github.com/Lum1104/Understand-Anything |
-| **codegraph** | 给 Agent 装本地代码导航，少读文件少烧 Token（-57% Token） | 38.6K / +37.1K | ⭐ **亲测·最值**：Agent 的导航仪，30 分钟会话工具调用从 47 次降到 18 次 | https://github.com/colbymchenry/codegraph |
-| **CodeWhale** | Rust 写的终端 Agent，"宪法"治理让 DeepSeek 不跑偏 | 36.8K / +35.4K | ✅ **留·同类只选一个**：终端 Agent 选了增速更高的它；YOLO 模式慎用 | https://github.com/Hmbown/CodeWhale |
-| **academic-research-skills** | 44 个 Agent 组成的学术论文全流程 Skill 链 | 26.5K / +22.2K | ✅ **留·垂直场景**：科研 / 研究生 / 严肃 research workflow 必看，反 AI 谄媚设计有想法 | https://github.com/Imbad0202/academic-research-skills |
-| **agentmemory** | 4 层记忆巩固 + 混合检索，Agent 跨会话"记住一切" | 20.8K / +18.6K | ⭐ **亲测·最值**：解决跨会话失忆，省 92% 上下文 Token | https://github.com/rohitg00/agentmemory |
-
-### 表 2：非主流方向黑马（2 个）—— 其他榜单不会推
-
-| 项目 | 一句话定位 | Star / 月增 | 作者判断 | 链接 |
-|---|---|---|---|---|
-| **RuView** | 用 WiFi 信号"看穿"一切——零摄像头空间感知（呼吸 / 心率 / 跌倒 / 穿墙） | 70.3K / +19.4K | ✅ **留·独特价值**：硬件最低 9 美元（ESP32-S3），隐私合规碾压摄像头；但 Beta 状态别上生产 | https://github.com/ruvnet/RuView |
-| **MoneyPrinterTurbo** | 输入主题，从脚本到成片全自动的短视频"印钞机" | 78.4K / +21.5K | ✅ **留·同类只选一个**：内容自动化赛道最成熟工具，短视频生成选了更成熟的它 | https://github.com/harry0703/MoneyPrinterTurbo |
-
-### 表 3：系统性学习（1 个）
-
-| 项目 | 一句话定位 | Star / 月增 | 作者判断 | 链接 |
-|---|---|---|---|---|
-| **ai-engineering-from-scratch** | 503 节课 / 320 小时 / 4 语言，从线代到自主 Agent 集群的完整 AI 工程课 | 27.6K / +21.2K | ✅ **留·补齐底子**：从"调 API"走向"造产品"，每节课产出可复用的 prompt / skill / agent / MCP Server | https://github.com/rohitg00/ai-engineering-from-scratch |
-
-### 未入选但值得关注（4 个）
-
-| 项目 | 定位 | Star | 为什么没入选但仍值得关注 |
-|---|---|---|---|
-| **financial-services** | Anthropic 官方金融行业 Agent 工具集 | 29K+ | 适合想学习行业插件搭建的架构师 |
-| **UI-TARS-desktop** | 字节跳动的多模态 AI Agent 桌面端 | 35K+ | 多模态桌面 Agent 代表 |
-| **easy-vibe** | Datawhale 出品的 Vibe Coding 入门教程 | 15K+ | 入门级，内容偏浅但适合新手 |
-| **9router** | 免费 AI 编程代理路由 | — | 因合规风险未纳入推荐 |
+| 项目 | 一句话定位 | Star | 本月增 | License | 链接 |
+|---|---|---|---|---|---|
+| **openai/codex** | OpenAI 官方终端编码代理 | 119.0K | +17.8K | Apache-2.0 | https://github.com/openai/codex |
+| **earendil-works/pi** | 统一 LLM API + agent loop + TUI + CLI 的 Agent 工具箱 | 98.0K | +20.2K | MIT | https://github.com/earendil-works/pi |
+| **usestrix/strix** | 自主渗透测试安全 Agent | 58.6K | +14.4K | Apache-2.0 | https://github.com/usestrix/strix |
+| **stablyai/orca** | 并行 Agent 舰队的“驾驶舱”（ADE），Agent 方向月增第一 | 54.6K | +25.1K | MIT | https://github.com/stablyai/orca |
+| **bojieli/ai-agent-book** | 李博杰开源 Agent 教材：正文 + PDF + 逐章代码 | 42.6K | +22.1K | Apache-2.0 | https://github.com/bojieli/ai-agent-book |
+| **volcengine/OpenViking** | 自进化“上下文数据库”：Memory / RAG / Skills 三合一 | 33.7K | +6.4K | AGPL-3.0 | https://github.com/volcengine/OpenViking |
+| **zhaoxuya520/reverse-skill** | 逆向 / 授权渗透的 Skill 路由包 | 29.7K | +20.8K | MIT | https://github.com/zhaoxuya520/reverse-skill |
+| **ayghri/i-have-adhd** | 让编码代理结论前置、别铺垫废话的输出 Skill | 24.7K | +14.3K | MIT | https://github.com/ayghri/i-have-adhd |
+| **different-ai/openwork** | 开源版 Claude Cowork（powered by opencode），自托管人机协作工作台 | 23.1K | +6.1K | 目录拆分：`ee/` 外 MIT，`ee/` 内 OpenWork EE License（源代码可得） | https://github.com/different-ai/openwork |
+| **freestylefly/awesome-gpt-image-2** | GPT-Image2 工业级提示词模板库（530+ 案例），并提炼成 Skills | 22.0K | +12.1K | MIT | https://github.com/freestylefly/awesome-gpt-image-2 |
 
 ---
 
-## 作者亲测详记：4 个最有用项目实测数据
+## 表 1：编码代理与驾驶舱（4 个）
 
-### 实测 1：andrej-karpathy-skills — 不装包，改一行配置就行
+解决的是同一个问题：一个人怎么同时指挥多个 AI 干活。区别在层次——codex 是“一个能打的兵”，pi 是“造兵工厂”，orca 是“排兵布阵的沙盘”，openwork 是“人和 AI 同一张办公桌”。
 
-- **背景**：Andrej Karpathy（OpenAI 联合创始人、前 Tesla AI 总监）几千小时 AI 编程踩坑后总结的四条原则。
-- **用法**：把四条原则塞到项目根目录的 `CLAUDE.md` 里，重启 Claude Code 即可。
-- **效果**：
-  - 之前让 AI 修接口 bug，它"顺手"重构了整个 Controller，diff 三百多行
-  - 现在同样一个 bug，AI 先读代码、说清楚理解、最后就改了 3 行——"手术式修改"是真的
-- **四条原则**：
-  - **Think Before Coding**：不要假设，不要隐藏困惑，暴露权衡
-  - **Simplicity First**：用最少的代码解决，不做投机性设计
-  - **Surgical Changes**：只碰必须碰的，只清理自己造成的混乱
-  - **Goal-Driven Execution**：定义成功标准，循环直到验证通过
-- **作者结论**：**这三个里投入产出比最高就是它。零成本零依赖，如果你只想试一个，试这个。**
+### 上手（小白层：复制就能跑）
 
-### 实测 2：codegraph — 给 Agent 装本地代码导航
+```bash
+# codex：macOS / Linux 官方脚本安装（Windows 用官方 install.ps1，另有 npm / brew 装法）
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+codex
 
-- **安装**：`npx @colbymchenry/codegraph init .`
-- **实测数据**（作者的 IM 项目）：
-  - 扫描 **1619 个文件 / 14 种语言**（Java 1156 / Dart 276 / Vue 38）
-  - **31717 个代码节点 / 58639 条关系边**，纯 SQLite 79.45 MB
-  - 搜索 `ProtoMsgHandlerStrategy` 秒出，接口定义、方法签名全出来
-  - 调用链 `codegraph callers "receiveAndSendMsg"` 直达 `HandlerDispatcher.java:65` 和 `TransferC2CMsgServiceImpl.java:37`
-- **接入 Claude Code 后实测**：30 分钟编码会话，工具调用从 47 次降到 18 次，省了一多半。
-- **官方基准**：平均降低 25% 成本 / 57% Token / 62% 工具调用次数 / 23% 响应时间。
+# pi：npm 包安装（迭代很快，以仓库 README 为准）
+npm install -g @earendil-works/pi-coding-agent
 
-### 实测 3：Understand-Anything — 项目扫成可交互知识图谱
+# orca：macOS Homebrew 装 App（桌面版也可直接下 onorca.dev/download）
+brew install --cask stablyai/orca/orca
+```
 
-- **安装**：`npx skills@latest add Lum1104/Understand-Anything`
-- **运行**：在项目目录启动 Claude Code，执行 `/understand --language zh`
-- **实测数据**（作者 IM 服务端）：
-  - **748 个文件 / 2245 个节点 / 2783 条边 / 13 个架构层次 / 10 步导览路线**
-  - 节点分布：file 645 / function 1185 / class 312 / config 46 / document 33 / service 10 / table 11 / pipeline 2 / schema 1
-  - 边分布：contains 1497 / imports 1124 / configures 129 / depends_on 21 / triggers 6 / defines_schema 5
-  - 13 层架构：共享库 → API 网关 → 认证 → WebSocket 长连接 → 核心业务 → 社交 → 数据同步 → 管理后台 → 压测 → 基础设施
-- **与 codegraph 互补**：
-  - `codegraph` 是 **Agent 的导航仪**（给 AI 省 Token）
-  - `Understand-Anything` 是 **团队的"架构白板"**（给人看全局）
-- **作者总结**：与其让新人看 16 万行代码，不如 `/understand` 一扫浏览器打开让他自己点。10 分钟生成的图谱比手画架构图完整 10 倍。
+openwork 的官方推荐姿势是把安装这件事交给你的 AI 代理：
 
-### 实测 4：agentmemory — 跨会话记忆，告别重复自我介绍
+```text
+Install OpenWork on my computer, set up my first workspace, and open it ready to use.
+Follow the steps in https://openworklabs.com/start.md
+```
 
-- **安装**：`npx @agentmemory/agentmemory connect claude-code` + `npx @agentmemory/agentmemory`
-- **运行**：v0.9.24，引擎在 `localhost:3111`，Web 面板在 `localhost:3113`
-- **核心机制**：4 层记忆巩固（工作 → 情景 → 语义 → 程序，模拟人脑遗忘曲线）+ 混合检索（BM25 + 向量 + 知识图谱，RRF 融合）
-- **关键数据**：检索准确率 R@5 达 95.2%，Token 消耗降低 92%（240 条观察从 22K+ Token 降到约 1,900 Token）
-- **作者期待的场景**：上次调了 WebSocket 心跳超时参数，下次新会话说"继续调连接稳定性"，AI 直接接上，不用再花五分钟复述。
+已有 Claude Code / Codex 的话，可以直接把它挂成 MCP 用：
 
----
+```bash
+claude mcp add --transport http openwork https://api.openworklabs.com/mcp/agent
+codex mcp add openwork --url https://api.openworklabs.com/mcp/agent
+```
 
-## 三件套横评：codegraph vs Understand-Anything vs agentmemory
+### 进阶组合与适用人
 
-| 维度 | codegraph | Understand-Anything | agentmemory |
-|---|---|---|---|
-| **核心定位** | Agent 的本地代码导航 | 人的代码知识图谱 | Agent 的跨会话记忆 |
-| **服务对象** | AI 代理 | 开发者 + AI 代理 | AI 代理 |
-| **数据来源** | tree-sitter 解析源码 | tree-sitter + LLM 分析 | 会话中的工具调用 / 修改 / 决策 |
-| **存储方式** | 本地 SQLite | JSON（可 Git 提交） | SQLite + 内存向量索引 |
-| **检索方式** | 符号 / 调用链 / 依赖 | 可视化图谱 + 语义搜索 | BM25 + 向量 + 知识图谱 |
-| **Token 节省** | -57% Token / -62% 工具调用 | 依赖使用方式 | -92% 上下文 Token |
-| **是否需要 LLM** | 不需要（纯 tree-sitter） | 需要（生成摘要和分层） | 不需要（本地嵌入模型） |
-| **硬件要求** | 零外部依赖 | 需要调 LLM API | 本地运行，无外部依赖 |
-| **MCP 协议** | 是 | 是 | 是 |
-| **最适合场景** | 大 monorepo 的 Agent 导航 | 团队交接、新人上手 | 长周期项目的上下文保持 |
+| 项目 | 为什么值得关注 | 适合谁 |
+|---|---|---|
+| **openai/codex** | OpenAI 官方出品、Rust 写的轻量终端代理，Apache-2.0；和 Claude Code 构成“双引擎日常机”的最常见搭配 | 所有写代码的人，默认装一个 |
+| **earendil-works/pi** | 把 Agent 拆成了可拼装的零件：统一多厂商 LLM API（pi-ai）、agent 运行时（agent-core）、TUI 库、成品 CLI 四件套都在一个 monorepo 里，npm 包互相独立 | 想理解/自研 Agent 内核的工程师 |
+| **stablyai/orca** | 定位是 Agent 并行舰队的“ADE”（套用 IDE 的命名思路——给 Agent 跑活用的开发环境）：用你自己的订阅同时驾驶多个编码代理，桌面端之外还有 headless VPS 方案 | 同时开 3 个以上会话的重度用户 |
+| **different-ai/openwork** | 官方一句话就是“The open-source alternative to Claude Cowork”，底层由 opencode 驱动，主打自托管 | 想把“AI 协作工作台”部署在自己机器上的团队 |
 
-**作者选择**：三个都在用——`codegraph` 做日常编码导航（最省 Token），`Understand-Anything` 做新人 onboarding 和架构梳理，`agentmemory` 解决跨会话失忆。**互补关系，不是竞争关系。**
+### 坑位（资深层）
 
----
-
-## 避坑指南（作者实战提醒）
-
-| 项目 | 避坑要点 |
+| 项目 | 注意点 |
 |---|---|
-| **skills**（Matt Pocock） | 不要一口气全装。每个 Skill 都会往 `.claude` 目录塞东西，建议只装实际用到的 2-3 个，否则 CLAUDE.md 又长又乱反而拖慢 Agent |
-| **codegraph** | 首次索引大项目需要耐心。20 万行 Java 项目首次索引 2-3 分钟，CPU 占用不低，第一次别在赶 deadline 时跑 |
-| **Understand-Anything** | LLM 调用成本不低。用 LLM 做语义分析，大型项目跑一次消耗不少 Token，建议非高峰时段运行或先在小项目试水 |
-| **CodeWhale** | YOLO 模式慎用。`--mode yolo` 自动批准所有工具调用（含文件删除和 git 操作），只在确认安全的工作区用，养成先看 Plan 的习惯 |
-| **RuView** | Beta 状态别上生产。单 ESP32 空间分辨率有限，先当学习项目玩，别直接集成进智能家居产品 |
-| **andrej-karpathy-skills** | 注意和你现有规则冲突。直接塞整个 CLAUDE.md 可能和项目已有规范重复，对比一下再决定追加还是替换 |
-| **agentmemory** | 敏感信息注意。会自动剥离 API 密钥，但隐私敏感项目建议手动确认；记忆库是本地 SQLite，多机工作时别提交到 Git |
+| **openai/codex** | curl 脚本 / npm / brew 三种装法选一种，混装容易版本互相覆盖；需要 ChatGPT 登录或 API key（以官方文档为准） |
+| **earendil-works/pi** | 生态比 Claude Code / OpenCode 年轻，provider 配置要自己动手；monorepo 里按需装子包，别整套 clone |
+| **stablyai/orca** | 并行跑 N 个代理就是 N 倍 Token——“用你自己的订阅”意味着额度全算你头上，先算账再开舰队 |
+| **different-ai/openwork** | License 是目录拆分：`ee/` 外 MIT，`ee/` 内 OpenWork EE License（源代码可得，非 OSI 开源，2026-08-27 核实），商用前自查 `ee/` 条款；MCP 接入走云端 api.openworklabs.com，纯内网诉求先核对架构 |
+
+---
+
+## 表 2：上下文底座与安全（4 个）
+
+两类在八月同时爆发：一类给 Agent 建“长期大脑”，一类给 Agent 配“授权保安”。共同点是都尊重边界——记忆要想清楚数据流向，渗透只碰授权资产。
+
+### 上手（小白层）
+
+```bash
+# OpenViking：Python 3.10+，三步起服务
+pip install openviking --upgrade
+openviking-server init      # 交互式向导：配 provider、生成 ~/.openviking/ov.conf
+openviking-server doctor    # 校验配置
+openviking-server           # 启动（后台运行方式见 README）
+
+# strix：一行装，首次运行自动拉 Docker 沙箱镜像
+curl -sSL https://strix.ai/install | bash
+export STRIX_LLM="openai/gpt-5.4"
+export LLM_API_KEY="your-api-key"
+strix --target ./app-directory
+
+# reverse-skill：克隆后按平台刷新工具索引（macOS / Linux；Kali 用 kali/scripts/）
+git clone https://github.com/zhaoxuya520/reverse-skill.git
+cd reverse-skill && bash skills/scripts/refresh-tool-index.sh
+```
+
+i-have-adhd 官方推荐也是“让代理自己装”：
+
+```text
+Install the i-have-adhd skill/plugin from https://github.com/ayghri/i-have-adhd,
+refer to the repo's AGENTS.md for instructions.
+```
+
+### 进阶组合与适用人
+
+| 项目 | 为什么值得关注 | 适合谁 |
+|---|---|---|
+| **volcengine/OpenViking** | 火山引擎开源，自我定位直接叫“Context Database”：把记忆、知识 RAG、Skills 统一成一个自进化的上下文库；init 向导支持火山引擎 / OpenAI / Codex OAuth / Kimi / GLM 等 provider | 要给 Agent 建统一上下文层的团队；注意 AGPL-3.0 传染性 |
+| **usestrix/strix** | 半自主渗透测试 Agent：给个目标目录就能自动发现漏洞并给修复建议，结果落在 strix_runs/ 目录 | 安全工程师、上线前自检的研发 |
+| **zhaoxuya520/reverse-skill** | “Skill 路由包”思路：根据任务自动选择 jadx / apktool / Frida 等工具链，还能按需引导装载工具环境，支持 Claude Code / Codex / Cursor / OpenCode 多客户端 | 逆向工程师、甲方安全审计 |
+| **ayghri/i-have-adhd** | 一个 skill 就治“答案埋在第三段”的通病：行动优先、步骤编号、砍掉客套话尾巴 | 所有嫌 AI 废话多的人，装它零成本 |
+
+### 坑位（资深层）
+
+| 项目 | 注意点 |
+|---|---|
+| **volcengine/OpenViking** | AGPL-3.0：SaaS 化使用前让法务过一遍；上下文索引要等语义处理完成，批量灌资源时留意异步状态 |
+| **usestrix/strix** | 只扫自有或已获授权资产，越界即违法；沙箱镜像下载需要外网和 Docker 环境 |
+| **zhaoxuya520/reverse-skill** | 工具链重（JDK + Node 22.12+ + Python 3），首次配置有耐心；忘记跑 refresh-tool-index 会路由不到工具 |
+| **ayghri/i-have-adhd** | 改的是输出风格不是模型能力；团队多人各自装不同风格 skill 会产出格式打架，先统一规范 |
+
+---
+
+## 表 3：学习与内容工程（2 个）
+
+一个补脑子，一个补手艺：前者把 Agent 工程的知识体系从头讲到尾还带可跑代码，后者把“调教生图模型”从玄学变成有模板库的工程活。
+
+### 上手与要点
+
+```bash
+# ai-agent-book：按章锁版本安装依赖，编译 PDF
+git clone https://github.com/bojieli/ai-agent-book && cd ai-agent-book
+uv sync --locked --extra ch1       # 按章替换 chN，uv.lock 保证环境可复现
+cd book && bash build_pdf.sh       # 编译 PDF 版
+
+# awesome-gpt-image-2：整库技能一次装齐
+npx skills add freestylefly/awesome-gpt-image-2 --global --all --copy
+```
+
+| 项目 | 为什么值得关注 | 适合谁 | 坑位 |
+|---|---|---|---|
+| **bojieli/ai-agent-book** | 月增 +22.1K 的开源教材（Apache-2.0）：章节正文、编译 PDF、逐章配套代码全部在库里，依赖按章拆分（chN）粒度刚好 | 想系统补 Agent 工程底子的人；纸书读者的电子补充 | 示例按章装 extra 即可，别全量拉依赖 |
+| **freestylefly/awesome-gpt-image-2** | 530+ 案例逆向出来的工业级提示词模板库（MIT），且把套路提炼成了可直接装的 Skills，支持指定 agent 安装 | 做内容生产、电商图、UI 草图的运营与设计 | 模板深度绑定 GPT-Image2 生图链路，换模型要重新校准 |
 
 ---
 
 ## 作者读出的三条主线
 
-1. **"驾驭 AI"取代"使用 AI"**：`andrej-karpathy-skills` 用四条铁律约束 AI（166K Star）、`skills` 把工程动作变成可复用技能包（+61.5K）、`CodeWhale` 用宪法治理让 DeepSeek 不跑偏、`academic-research-skills` 用反谄媚机制防 AI 过快妥协——核心思路一样：**AI 越强，越需要正式的约束机制，否则就是没有刹车的大马力引擎**。
-2. **上下文工程是新赛道**：`codegraph` 降 57% Token、`agentmemory` 降 92% Token、`Understand-Anything` 把代码变成可探索图谱——**省 Token 已经是一门生意**。三者互补，不是互斥。
-3. **非主流方向的黑马**：`RuView` 用 WiFi 做空间感知（70K Star）、`MoneyPrinterTurbo` 全自动短视频（78K Star）——**开源社区的想象力远不止"让 AI 写代码"**。
+1. **驾驶舱层成型**：`orca`（+25.1K）管并行舰队、`openwork` 做开源自托管工作台、`pi` 把 Agent 内核拆成积木——单 CLI 单窗口的时代结束了，“同时指挥多个代理”开始成为一个正式的工作形态。
+2. **Skills 生态从明星单品走向垂直行业**：五月还是 `karpathy-skills` 这种行为铁律打头阵，八月已经是 `reverse-skill`（渗透逆向）、`awesome-gpt-image-2`（生图工程）这种垂直深水区选手冲榜——skill 正在变成 AI 时代的“插件市场”。
+3. **上下文工程卷成“数据库”**：`OpenViking` 直接以 Context Database 自居，Memory / RAG / Skills 三合一是明确的信号——省 Token 的小插件正在长大成常驻的基础设施组件。对照五月榜里的 `agentmemory`，同一赛道半年换了一代形态。
 
 ---
 
 ## 一句话收束
 
-5 月榜单的核心信号：**AI 编程工具从"单点神器"进入"基础设施阶段"**——纪律（karpathy-skills）+ 导航（codegraph）+ 全局（Understand-Anything）+ 记忆（agentmemory）+ 执行（CodeWhale），五层装齐，你的 AI 编程环境就从工具拼成了基础设施。挑你最缺的那一层先装上，比追热度全 Star 一遍管用。
+八月榜单的核心信号：**Agent 工具栈正在从“单点神器”长成“分层平台”**——执行层（codex）、内核层（pi）、驾驶舱（orca）、工作台（openwork）、上下文层（OpenViking）、纪律层（skills 双星）。挑你最缺的那一层装上，其余的等它们自己卷完再抄作业。
+
+---
+
+## 本月值得关注（没进 Top10，但值得盯）
+
+三个“差一点”和一个“看着绕行”：
+
+| 项目 | 一句话定位 | Star / 本月增（2026-08-27） | 为什么没进 Top10 | 我的判断 |
+|---|---|---|---|---|
+| **TencentCloud/TencentDB-Agent-Memory** | 团队级记忆中枢：对话 / 文档 / 代码沉淀成 Chat Memory / Skill / LLM-Wiki / Code-Graph 四类资产 | 24.8K / +15.5K（MIT） | 记忆底座赛道撞上 OpenViking，同类只留一个 | 腾讯云出手，`Chat Memory + Skill` 的团队共享视角是它独一份；个人用 OpenViking 够，团队协作可以看它 |
+| **diegosouzapw/OmniRoute** | 免费 MIT AI 网关：一个端点接 350 家 provider（90+ 免费）、1200+ 模型，自动 fallback + 压缩 | 56.5K / +25.8K（MIT） | 免费路由聚合类，和五月 9router 同类，合规风险自行评估 | 全语言月榜增速最高（比 orca 还高）；免费额度是真香，但“免费聚合”的稳定性和数据流向要自己掂量 |
+| **esengine/DeepSeek-Reasonix** | DeepSeek 原生终端编码代理，围绕 prefix-cache 优化长会话成本（官方披露单日 99.82% 缓存命中，成本从 ~$61 压到 ~$12） | 多源约 16K–35K（MIT，第三方社区项目，非 DeepSeek 官方） | 终端编码代理让位给 openai/codex 官方主流 | 想用 DeepSeek 当主力还心疼 Token 的，这个专门解决“长会话烧钱”；数据来自官方 README 口径 |
+| **can1357/oh-my-pi** | 终端编码 Agent：hash 锚定编辑、LSP、浏览器、子代理，主打“改一行算一行” | ~25K（以仓库为准） | 同上，官方主流更稳 | 和 pi 生态同源的新秀，迭代快但生态浅，尝鲜可以 |
+
+> 判断依据：TencentDB / OmniRoute / DeepSeek-Reasonix 三条来自 2026-08-27 官网 README 核验；oh-my-pi 星数为多源约数，以仓库为准。
+
+---
+
+## 历史存档：2026 年 5 月榜（17 进 10）
+
+> 以下为 2026 年 5 月整理时的时点数据（星数不再更新），保留作趋势参照。
+
+| 项目 | 一句话定位 | Star / 月增（2026-05） | 当时判词 |
+|---|---|---|---|
+| andrej-karpathy-skills | Karpathy 四条编码铁律塞进 CLAUDE.md | 166.3K / +61.0K | 投入产出比全场第一 |
+| skills（Matt Pocock） | TS 工程技能库（TDD / 调试 / PR 流程） | 115.7K / +61.5K | 当月增速第一，勿一口气全装 |
+| Understand-Anything | 代码库扫成可交互知识图谱 | 50.6K / +39.6K | 新人 onboarding / 架构白板 |
+| codegraph | 本地代码导航，Agent 少烧 Token | 38.6K / +37.1K | 工具调用次数近半下降 |
+| CodeWhale | Rust 终端 Agent，宪法治理 | 36.8K / +35.4K | YOLO 模式慎用 |
+| academic-research-skills | 44 个 Agent 的学术全流程 Skill 链 | 26.5K / +22.2K | 反 AI 谄媚设计有想法 |
+| agentmemory | 4 层记忆巩固 + 混合检索跨会话记忆 | 20.8K / +18.6K | 省 92% 上下文 Token |
+| RuView | WiFi 信号空间感知（无摄像头） | 70.3K / +19.4K | Beta 别上生产 |
+| MoneyPrinterTurbo | 全自动短视频流水线 | 78.4K / +21.5K | 内容自动化最成熟 |
+| ai-engineering-from-scratch | 503 节 AI 工程系统课 | 27.6K / +21.2K | 补底子，从调 API 到造产品 |
+
+**亲测四件套的沉淀结论**（当时实测，方法仍可用）：`andrej-karpathy-skills` 改一行配置即可见效，“手术式修改”是真的；`codegraph` 在 1619 文件的 IM 项目上把 30 分钟会话的工具调用从 47 次压到 18 次（官方基准 -57% Token / -62% 工具调用）；`Understand-Anything` 约 10 分钟扫出 13 层架构 / 2000+ 节点的可交互图谱；`agentmemory` 以 BM25 + 向量 + 知识图谱 RRF 融合实现跨会话记忆，宣称检索 R@5 达 95.2%。三者互补：codegraph 管 AI 导航、Understand-Anything 给人看全局、agentmemory 解决失忆。
+
+**当期项目的现状续注（2026-08-27 核实）**：karpathy-skills 已涨至约 207.8K，codegraph 约 68.3K，Understand-Anything 约 80.7K，agentmemory 约 27.6K——四件套全部存活且活跃，结论仍然成立。
+
+**当期“未入选”四项的后续**：anthropics 金融行业工具集现约 34.5K；UI-TARS-desktop 现约 38.7K；Datawhale 的 easy-vibe 本次已在 GitHub 查无此仓（疑似更名或下架）；9router 本轮未能定位到公开仓库地址。另：微软 AI 通识课 AI-For-Beginners 八月月增 +14.5K（总 67.2K）依然坚挺，内容偏入门故未进前十。

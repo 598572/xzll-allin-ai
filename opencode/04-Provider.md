@@ -4,7 +4,9 @@
 >
 > 互补场景：私有模型、国产模型、本地模型、内网合规、第二意见都靠 provider 配置实现。← 回 [02-组件总览](./02-组件总览.md) | 完整命令见 [12-命令速查表](./12-命令速查表.md) | 多模型配置步骤见 [01-安装与配置 第 3 节](./01-安装与配置.md#3-多模型配置opencode-核心卖点)
 >
-> 基于 [opencode.ai/docs/zh-cn/providers](https://opencode.ai/docs/zh-cn/providers/) 核实（核实日期 2026-07-09），版本以官方为准。
+> 基于 **英文版 [opencode.ai/docs/providers](https://opencode.ai/docs/providers/)** 全文核对（最近一次 2026-08-27，含 Config、Models 页交叉核对，对应官网 `Last updated: Aug 26, 2026`），版本以官方为准。
+
+**先花 10 秒理解 provider 是啥**：一个 provider = 一家模型服务（Anthropic、OpenAI、DeepSeek、Ollama 本地、企业网关……），下面挂一个或多个 model。OpenCode 用 [Vercel AI SDK](https://sdk.vercel.ai/) 统一各家接口差异，用 [Models.dev](https://models.dev/)（公开的模型目录）自动认出每家有哪些模型、上下文窗口多大。**所以你用官网列出的 provider 时，模型列表和 token 上限全是自动的，`/models` 里直接就有；只有接自定义 / 本地模型时才需要手动补**（`limit.context` 那几行）。
 
 ## 按需求查接入方式（3 秒定位）
 
@@ -25,7 +27,7 @@
 
 ## 常用 provider 接入速查表（按认证方式分类）
 
-> 以下均为官网已列出的 provider，认证方式对照官网「故障排除 / 各 provider 目录」核实（2026-07-09）。**通用流程**：`/connect` 选厂商 → 认证 → `/models` 选模型。
+> 以下均为官网已列出的 provider，认证方式对照官网「故障排除 / 各 provider 目录」核实（2026-07-09 首核，2026-08-27 复核增补 GitLab Duo / Snowflake Cortex 行）。**通用流程**：`/connect` 选厂商 → 认证 → `/models` 选模型。
 
 | Provider | 认证方式 | `/connect` 后的关键动作 |
 |---|---|---|
@@ -42,10 +44,14 @@
 | **Amazon Bedrock** | 环境变量 / 配置文件 / Bearer Token | 见下文专表（不走 `/connect` key 流程） |
 | **Google Vertex AI** | 服务账户 JSON / gcloud CLI | 设环境变量，不走 `/connect` |
 | **Azure OpenAI** | API Key + 资源名 | `/connect` 搜 Azure → 填 key → 设 `AZURE_RESOURCE_NAME` |
-| **OpenCode Zen** | API Key（opencode.ai/auth） | `/connect` → opencode → 去 opencode.ai/auth 拿 key → `/models` 选精选模型 |
+| **GitLab Duo**（实验性） | 以官网 GitLab Duo 目录为准 | 官网标注 experimental；全自托管合规示例：连小模型都留在内网 `"small_model": "gitlab/duo-chat-haiku-4-5"` |
+| **Snowflake Cortex** | 以官网 Snowflake 目录为准 | 合规玩法同上，官网示例 `"small_model": "snowflake-cortex/claude-haiku-4-5"` |
+| **OpenCode Zen** | API Key（opencode.ai/auth） | `/connect` → 选 **OpenCode Zen** → 去 opencode.ai/auth 登录拿 key → `/models` 选推荐模型（详见下文） |
 | **Ollama / LM Studio / llama.cpp**（本地） | 无（本地服务） | 不走 `/connect`，直接配 `opencode.json` 的 `baseURL` |
 
 > 注：OAuth（Pro/Max、Plus/Pro、Copilot 设备码）是非官方支持订阅用法，官网对 Anthropic Pro/Max 明确标注「不是 Anthropic 官方支持的用法」。
+
+**怎么选（我的建议）**：主力干活用 Anthropic / OpenAI 直连，或 Zen 精选（省去选型试错）；想省钱用 DeepSeek / Kimi / GLM；要离线用 Ollama 本地；内网统一鉴权走企业网关（Bedrock / Vertex / Cloudflare AI Gateway）。原则：**先让一家 provider 跑通全流程，再按场景加第二家做分流，别一上来配五家**——出问题都不知道是谁的锅。
 
 ---
 
@@ -81,6 +87,8 @@
 
 可用选项：`region`（AWS 区域）、`profile`（`~/.aws/credentials` 命名 Profile）、`endpoint`（VPC 端点 URL，`baseURL` 的别名）。VPC 端点场景在 `endpoint` 填 `https://bedrock-runtime.us-east-1.vpce-xxxxx.amazonaws.com`。
 
+两个优先级别记反：**配置文件选项优先于环境变量**（官网原话「Configuration file options take precedence over environment variables」）；`endpoint` 是 `baseURL` 的别名，两个都设时 `endpoint` 胜出。推理配置文件（inference profile）场景把模型 `id` 直接设成 ARN 即可。
+
 ---
 
 **是什么**：OpenCode 的**模型来源抽象**。一个 provider 对应一家模型服务（Anthropic、OpenAI、DeepSeek、Ollama 本地、企业网关……），下面挂一个或多个 model。provider 的认证、baseURL、SDK 包都在 `opencode.json` 的 `provider` 段配。基于 AI SDK + Models.dev，官网称支持 **75+ provider**。
@@ -96,10 +104,12 @@
 | `npm` | 是 | AI SDK 包名。OpenAI 兼容（`/v1/chat/completions`）用 `@ai-sdk/openai-compatible`；走 `/v1/responses` 用 `@ai-sdk/openai` |
 | `name` | 否 | UI 显示名 |
 | `options.baseURL` | 否 | API 端点，可覆盖默认 |
-| `options.apiKey` | 否 | 不走 `/connect` 时直接填，支持 `{env:VAR}` 语法 |
+| `options.apiKey` | 否 | 不走 `/connect` 时直接填，支持 `{env:VAR}`、`{file:path}` 两种引用语法 |
 | `options.headers` | 否 | 自定义请求头（如 Helicone、网关鉴权） |
 | `models.<id>.name` | 否 | 模型显示名 |
 | `models.<id>.limit.context` / `limit.output` | 否 | 最大 token 数；标准 provider 自动从 models.dev 拉，自定义 provider 需手动填 |
+| `models.<id>.options` | 否 | 模型级路由参数（如 OpenRouter 的 `order`、`allow_fallbacks`） |
+| `models.<id>.id` | 否 | 覆盖模型 ID（Bedrock 推理配置文件用 ARN 当 ID） |
 
 **最小配置示例**：
 
@@ -170,8 +180,11 @@ opencode
 | Ollama | `http://localhost:11434/v1` |
 | LM Studio | `http://127.0.0.1:1234/v1` |
 | llama.cpp | `http://127.0.0.1:8080/v1` |
+| Atomic Chat | `http://127.0.0.1:1337/v1` |
 
-**npm 包选择规则**（官网「故障排除 / 自定义 provider」核实，2026-07-09）：
+> Ollama 两个官网提示（2026-08-27 核实）：① 默认上下文窗口小，把模型的 `num_ctx` 提到 16k–32k 再跑 agent 任务；② 新版 Ollama 支持为 OpenCode 自动完成自身配置，能省去手写 JSON。
+
+**npm 包选择规则**（官网「故障排除 / 自定义 provider」，2026-07-09 首核、2026-08-27 复核现行）：
 
 | 接口类型 | npm 包 |
 |---|---|
@@ -181,7 +194,43 @@ opencode
 
 **`provider.npm` 覆盖**：同一 provider 混用不同 npm 包时（如一个模型走 `/v1/responses`、另一个走 `/v1/chat/completions`），在**模型级**设 `provider.npm` 覆盖 provider 级的默认包。
 
-**OpenCode Zen**（官方维护的「已测试验证」模型列表，可选）：`/connect` 选 **opencode** → 浏览器开 opencode.ai/auth 登录、加账单、复制 key → 粘贴回终端 → `/models` 选官方推荐模型（如 Qwen 3 Coder 480B）。用法同其他 provider，**完全可选**，不装也能正常用别的 provider。
+**`whitelist` / `blacklist` 过滤模型**（2026-08-27 对照 providers 页新增）：provider 下配数组过滤 `/models` 里显示哪些模型——先应用 `whitelist`（白名单外的藏掉），再应用 `blacklist` 从剩余结果剔除。团队想收敛可选模型范围时用它，比逐个口述规范可靠：
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "anthropic": {
+      "whitelist": ["claude-opus-4-5", "claude-sonnet-4-5"],
+      "blacklist": ["claude-haiku-4-5"]
+    }
+  }
+}
+```
+
+> 配套的顶层开关还有两个：`disabled_providers: ["openai"]` 整个禁掉一家（连环境变量里已有的 key 都不加载）、`enabled_providers: ["anthropic"]` 只放行白名单内的；官网明确 **`disabled_providers` 优先于 `enabled_providers`**。
+
+**模型选择解析顺序与 `small_model` 小模型兜底**（Config / Models 页交叉核实，2026-08-27）：
+
+启动时主模型按四级解析：① CLI 参数 `--model` / `-m`（格式 `provider/model`）→ ② 配置文件 `model` 字段 → ③ 上次使用的模型 → ④ 内部优先级排第一的那个。
+
+`model` 管干活、**`small_model` 管杂活**——这个 top-level 字段给标题生成这类轻量任务单独指定便宜模型：
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "anthropic/claude-sonnet-4-5",
+  "small_model": "anthropic/claude-haiku-4-5"
+}
+```
+
+默认行为（config 页原话）：优先找你当前 provider 下可用的更便宜模型，找不到才回落主模型；经 `/connect` 接 Zen 的用户默认落到 Zen 托管的 `gpt-5-nano`。它最大的价值场景是**合规**——要求全链路不出域时别让标题生成把内容发给第三方，GitLab Duo、Snowflake Cortex 的官网示例都专门把它钉在内网型号上（见上方速查表两行）。
+
+**推理档位 variant**：部分模型支持多档推理力度，TUI 内用 `variant_cycle` 快捷键切换（CLI 侧对应 `--variant`）。内置档位：Anthropic `high`（默认）/`max`；OpenAI `none` / `minimal` / `low` / `medium` / `high` / `xhigh`；Google `low` / `high`。也能自定义 variant 扩展或覆盖内置档位（如加一个 `"disabled": true` 的 `fast` 变体）。
+
+**API key 三种来源**：`/connect` 存进 auth.json、`{env:VAR}` 读环境变量之外，还支持 `{file:/path/to/key}` 从文件读密钥（官网 Poolside 示例 `{file:~/.secrets/poolside-key}`）——secrets 托管在文件系统时的第三条路。`{file:}` 的路径可相对配置文件目录，或用 `/`、`~` 开头的绝对路径。
+
+**OpenCode Zen**（官方维护的「已测试验证」模型网关，本质是个 AI gateway，完全可选）：`/connect` 选 **OpenCode Zen** → 浏览器开 opencode.ai/auth 登录、加账单、复制 key → 粘贴回终端 → `/models` 选官方推荐模型（现行推荐列表含 GPT 5.2、Claude Opus 4.5、MiniMax M2.1 等，2026-08-27 核实）。除了 `/connect` 接入，Zen 模型也有独立 API 端点 `https://opencode.ai/zen/v1/responses` 和配套 AI SDK 包，可以脱离 OpenCode 直接调用。用法同其他 provider。
 
 **踩坑 / 注意**：
 
@@ -189,6 +238,7 @@ opencode
 - **`npm` 包选错会导致 SDK 走错端点**：OpenAI 兼容接口（绝大多数国产 / 网关）用 `@ai-sdk/openai-compatible`，走 OpenAI 原生 `/v1/responses` 用 `@ai-sdk/openai`，Cerebras 用专用包 `@ai-sdk/cerebras`。
 - **自定义 provider 必须手填 `limit.context` / `limit.output`**，否则 OpenCode 不知道剩余上下文空间，会过早压缩或截断；标准 provider 自动从 models.dev 拉。
 - **GitHub Copilot 是设备码流程**：终端显示验证码后要去 `github.com/login/device` 手动输入，不是 OAuth 跳转。
+- **Azure OpenAI 报「I'm sorry, but I cannot assist with that request」**：内容过滤器太严，把过滤级别从 `DefaultV2` 切回 `Default`（官网故障排查给的法子）。
 - **Bedrock / Vertex 不走 `/connect` key 流程**：靠环境变量或 `opencode.json` 配置认证，`opencode auth list` 也查不到它们的凭据。
 
 **排查命令**：认证出问题先跑 `opencode auth list`——查看某 provider 的凭据是否已存进配置（`~/.local/share/opencode/auth.json`）。**注意**：Bedrock 等依赖环境变量认证的 provider 不在此列表里，属正常。

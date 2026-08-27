@@ -4,7 +4,9 @@
 >
 > ← 回 [02-组件总览](./02-组件总览.md) | 完整命令见 [12-命令速查表](./12-命令速查表.md) | 安装见 [01-安装与配置](./01-安装与配置.md)
 >
-> 基于 [opencode.ai/docs](https://opencode.ai/docs) 核实（查找顺序 / 优先级 / 兼容层核实日期 2026-07-06；`/init` 扫描机制 / Project vs Global / glob `instructions` 对照 **英文版 [opencode.ai/docs/rules/](https://opencode.ai/docs/rules/)** 核实，2026-07-09。注：中文版 `/zh-cn/rules/` 的「初始化」段为简化译文，未含 5 项扫描重点与「代码库答不上来会提问」，以英文版为准），版本以官方为准。
+> 基于 **英文版 [opencode.ai/docs/rules/](https://opencode.ai/docs/rules/)** 全文核对（最近一次 2026-08-27，对应官网 `Last updated: Aug 26, 2026`。注：中文版 `/zh-cn/rules/` 的「初始化」段为简化译文，未含 5 项扫描重点与「代码库答不上来会提问」，以英文版为准），版本以官方为准。
+
+先说你什么时候会需要它：**新项目第一次 `opencode`，AI 问你怎么 build、测试怎么跑、哪些目录别碰——这些答案你不想每次重讲**。AGENTS.md 就是把这些答案写死的地方，之后每个会话自动加载；团队里谁开这个项目，AI 都按同一份规矩来。
 
 **是什么**：OpenCode 的**项目规则文件**，相当于给 AI 的「项目 README」。放项目根目录，告诉 OpenCode 项目结构、编码规范、构建命令、特殊约定。官网 rules 页明确：「This is similar to Cursor's rules」。
 
@@ -60,6 +62,8 @@
 
 **关键规则**：同目录 `AGENTS.md` 与 `CLAUDE.md` 并存，**只用 `AGENTS.md`**；全局同理。`CLAUDE.md` 是 **Claude Code 兼容回退**（官网 rules 页「Claude Code Compatibility」段）——迁移自 Claude Code 的项目能直接跑，但新项目建议统一用 `AGENTS.md`。
 
+![图：AGENTS.md / CLAUDE.md 三路查找顺序](../assets/oc-agents-lookup.png)
+
 **额外注入指令**（`opencode.json` 的 `instructions` 段，可加载本地或远程 URL，**远程 5 秒超时**）：
 
 ```json
@@ -73,6 +77,8 @@
   ]
 }
 ```
+
+> 这个 `instructions` 字段也能配在全局 `~/.config/opencode/opencode.json` 里——**团队规范放项目、个人通用规范放全局**，两条路都能用。
 
 **Project vs Global 分工**（官网 rules 页「Types」段，两类规则各司其职）：
 
@@ -99,13 +105,23 @@
 }
 ```
 
-> `packages/*/AGENTS.md` 让每个 workspace 包都能带上自己那份规则——monorepo 里子包各有技术栈（如 `packages/web/` 前端、`packages/functions/` 后端）时尤其有用。所有 `instructions` 文件最终**与项目根 `AGENTS.md` 合并**（官网原文「All instruction files are merged with your `AGENTS.md` file」）。
+> `packages/*/AGENTS.md` 让每个 workspace 包都能带上自己那份规则——monorepo 里子包各有技术栈（如 `packages/web/` 前端、`packages/functions/` 后端）时尤其有用。官网也明示 glob 方式比 manual instructions 更好维护。所有 `instructions` 文件最终**与项目根 `AGENTS.md` 合并**（官网原文「All instruction files are combined with your `AGENTS.md` files」）。
 
 **踩坑 / 注意**：
 
-- OpenCode **不会自动解析** `AGENTS.md` 里的文件引用。要懒加载外部规则文件，要么放进 `opencode.json` 的 `instructions`，要么在 `AGENTS.md` 里写指令让 agent 用 Read 工具按需加载（如 `@docs/typescript-guidelines.md`，并注明「按需加载、不要预加载全部」）。
+- OpenCode **不会自动解析** `AGENTS.md` 里的文件引用。要懒加载外部规则文件，要么放进 `opencode.json` 的 `instructions`，要么在 `AGENTS.md` 里写指令让 agent 用 Read 工具按需加载（如 `@docs/typescript-guidelines.md`，并注明「按需加载、不要预加载全部」；官网还要求把加载进来的内容当强制要求对待，并递归跟随引用内再引用的文件）。
 - 想完全关掉 Claude Code 兼容层：`export OPENCODE_DISABLE_CLAUDE_CODE=1`（只关 prompt 用 `OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1`，只关 skills 用 `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1`）。
 
 **最佳实践**：`AGENTS.md` 写「项目特有的、AI 不可能猜到的」（构建命令、目录约定、禁忌操作），不要塞通用编程常识——后者浪费 context。
+
+**该写 vs 别写（三分法）**：
+
+| 该写 | 别写 |
+|---|---|
+| build / lint / test 命令（AI 猜不到、干活必用） | 通用编程常识（浪费 context） |
+| 文件名看不出的目录约定、模块划分 | 频繁过时的细节（如某行代码在哪） |
+| 禁忌操作与坑（「别直接改 my-web/」） | 团队 wiki 能查到、随问随答的内容 |
+
+判断标准一句话：**AI 猜不到、但每次干活都要知道的，才写进去**。
 
 > 完整规则与多位置查找（global / project / 子目录）见 [12-命令速查表](./12-命令速查表.md) 第 4 节。

@@ -1,0 +1,31 @@
+flowchart TB
+    classDef default fill:#ffffff,stroke:#111111,stroke-width:2px,color:#111111,font-size:20px
+    classDef leaf fill:#fafafa,stroke:#111111,stroke-width:2px,color:#111111
+    classDef warn fill:#f2f2f2,stroke:#111111,stroke-width:2px,color:#111111
+
+    ROOT{"要不要并行跑活？"}
+    ROOT -->|"否"| NO["单会话直接干<br/>并行有协调成本，没必要不上"]
+    ROOT -->|"是"| Q1{"问1：谁来协调？"}
+
+    Q1 -->|"Claude 在一个对话里<br/>委派并收集结果"| SUBA["① 子代理 Subagent<br/>会话内委派 · 只回报摘要"]
+    Q1 -->|"你交付独立任务<br/>稍后回来检查"| AV["② 代理视图<br/>claude agents 后台会话"]
+    Q1 -->|"Claude 计划 · 分配<br/>监督一组队友"| TEAM["③ 代理团队 Agent teams<br/>共享任务列表 · 互发消息<br/>（实验性 · 默认禁用）"]
+    Q1 -->|"脚本而非逐轮判断<br/>维持协调"| WF["④ 动态工作流<br/>/workflows 脚本驱动<br/>交叉验证结果"]
+
+    SUBA --> Q3A{"问3：会碰同一批文件？"}
+    Q3A -->|"会"| SUBAW["各自开独立 worktree 隔离<br/>（分叉子代理继承完整上下文）"]
+    Q3A -->|"不会"| SUBAOK["直接用"]
+
+    AV --> AVI["代理视图自动把每个会话<br/>移进自己的 worktree<br/>撞文件风险已内置化解"]
+
+    TEAM --> Q2{"问2：队友间要互发消息？"}
+    Q2 -->|"要"| TEAMOK["成立 · 队友直接互发<br/>共享任务列表 · 主导者无需轮询"]
+    Q2 -->|"不要"| TEAMNO["退回 ① / ② 更省"]
+    TEAM --> Q3T{"问3：会碰同一批文件？"}
+    Q3T -->|"会"| TEAMW["不自动隔离<br/>必须人工分区<br/>各拿不同文件集"]
+    Q3T -->|"不会"| TEAMOK
+
+    WF --> WFOK["脚本可给每个子代理<br/>配独立 worktree"]
+
+    style ROOT fill:#ffffff,stroke:#111111,stroke-width:3px
+    style TEAMW fill:#f2f2f2,stroke:#111111,stroke-width:3px

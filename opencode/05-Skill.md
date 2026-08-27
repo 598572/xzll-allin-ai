@@ -4,7 +4,9 @@
 >
 > ← 回 [02-组件总览](./02-组件总览.md) | 完整命令见 [12-命令速查表](./12-命令速查表.md) | 自定义命令见 [06-Command](./06-Command.md)
 >
-> 对照 [opencode.ai/docs/zh-cn/skills](https://opencode.ai/docs/zh-cn/skills/) 核实（核实日期 2026-07-09），版本以官方为准。
+> 对照 **英文版 [opencode.ai/docs/skills](https://opencode.ai/docs/skills/)** 全文核对（最近一次 2026-08-27，对应官网 `Last updated: Aug 26, 2026`），版本以官方为准。
+
+先说你什么时候会想要它：**「按我们团队规范做 code review」「按我们格式发 release」这类活，你不想每次都重讲一遍标准**。写成 skill，AI 在相关任务里自动加载，平时完全不占 context。
 
 **是什么**：OpenCode 能**从你的仓库或 home 目录发现**的「可复用指令包」。官网 skills 页：「reusable instructions discovered from your repo or home directory, loaded on-demand via the native skill tool」。每个 skill 是一份按需加载的指令，AI 在任务相关时才把它读进来。
 
@@ -22,6 +24,8 @@
 需要时调 `skill({ name: "git-release" })` 加载完整内容。**所以 `description` 决定 agent 会不会调**——写得太笼统，agent 在相关任务里也识别不出来（见下方「遵循长度规则」官网原话：「请保持描述足够具体，以便代理能够正确选择」）。
 
 **为什么需要**：和 Agent 的区别——Agent 是「常驻人格」，Skill 是「按需查阅的操作手册」。比如「怎么跑我们项目的 lint」「怎么做我们团队的 code review」可以写成 skill，AI 平时不受干扰，遇到对应任务才加载，省 token 又准确。这个能力和 Claude Code 的 Skill 概念互通。
+
+**和 Command 的分工（一句话）**：Command 是「一段 prompt 的快捷方式」，Skill 是「带门道的工作流」。跑测试、生成 commit message 这种一把梭 → 用 Command（[06-Command](./06-Command.md)）；「怎么按团队规范做 code review」这种有流程、有判据的 → 写 Skill。
 
 **skill 目录结构 / 查找位置**（每个 skill 一个文件夹 + 全大写 `SKILL.md`，官网 skills 页列了 6 个位置）：
 
@@ -54,7 +58,7 @@
 4. **不含连续的 `--`**
 5. 与含 `SKILL.md` 的目录名一致
 
-> 即 `git-release` 合法，`-git` / `git-` / `git--release` / `Git-Release` 都会加载失败。
+> 官网给出的校验正则：`^[a-z0-9]+(-[a-z0-9]+)*$`。即 `git-release` 合法，`-git` / `git-` / `git--release` / `Git-Release` 都会加载失败。
 
 **最小示例**（`.opencode/skills/git-release/SKILL.md`）：
 

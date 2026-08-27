@@ -1,0 +1,30 @@
+flowchart LR
+    classDef default fill:#ffffff,stroke:#111111,stroke-width:2px,color:#111111,font-size:20px
+
+    I(["意图 Intent<br/>目标写在 loop.md，可验证"])
+    C["上下文 Context<br/>喂足项目规范与状态文件"]
+    A["行动 Action<br/>Agent 跑工具改代码"]
+    O["观察 Observation"]
+    J["调整 Adjustment<br/>对照意图改策略，回到起点再来一轮"]
+
+    I ==>|"写下可验证的目标"| C
+    C ==> A
+    A ==>|"产出真实世界的变化"| O
+    O ==>|"测试失败 / 类型错误 / 评论意见是新输入"| J
+    J ==>|"带着新观察重启循环"| I
+
+    subgraph SIG["环外缘：四种典型观察信号"]
+        direction LR
+        S1["测试结果"]
+        S2["编译错误"]
+        S3["review 评论"]
+        S4["运行时日志"]
+    end
+
+    S1 -.->|"驱动下一步"| O
+    S2 -.->|"驱动下一步"| O
+    S3 -.->|"驱动下一步"| O
+    S4 -.->|"驱动下一步"| O
+
+    style I fill:#ffffff,stroke:#111111,stroke-width:4px
+    style SIG fill:#fafafa,stroke:#777777,stroke-width:1.5px

@@ -1,0 +1,20 @@
+flowchart TB
+    classDef default fill:#ffffff,stroke:#111111,stroke-width:2px,color:#111111,font-size:20px
+
+    Q{"你想干嘛？"}
+
+    CC["Claude Code<br/>终端编程主力<br/>组件化工程化最全"]
+    OC["OpenCode<br/>开源自托管<br/>模型层透明可换"]
+    CX["Codex<br/>OpenAI 生态绑定<br/>GPT 系顺滑之选"]
+    CLAW["OpenClaw<br/>消息平台 AI 助手<br/>IM 即 Agent 入口"]
+    OBS["Obsidian<br/>个人知识库 AI 化<br/>本地笔记接 MCP/RAG"]
+    LOOP["loop工程<br/>长期自动化升级<br/>从提示到设计 Loop"]
+
+    Q ==>|"要在终端里写代码、当日常主力"| CC
+    Q ==>|"在意开源透明、想自己托管和换模型"| OC
+    Q ==>|"已经深度用 OpenAI 生态"| CX
+    Q ==>|"想在聊天软件里使唤 AI 干活"| CLAW
+    Q ==>|"想把本地笔记变成 AI 可用的知识库"| OBS
+    Q ==>|"想让任务无人值守长期自运行"| LOOP
+
+    style Q fill:#ffffff,stroke:#111111,stroke-width:3px

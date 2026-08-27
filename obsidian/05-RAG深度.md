@@ -1,8 +1,14 @@
 # RAG 深度：把 vault 变成可问答知识库
 
-> 配合 Smart Connections 源码 + Copilot 官方文档核实，核实日期 2026-07-07。部分内部参数官网未公开，已标存疑。
+> 配合 Smart Connections 源码 + Copilot 官方文档核实，核实日期 2026-08-27。部分内部参数官网未公开，已标存疑。
 
 Obsidian 生态有两条 RAG 路：**Smart Connections**（block-level、本地 embedding、隐私优先）和 **Copilot Vault QA**（对话式、可选 hybrid 检索）。这篇把 chunking、embedding 选型、召回调优、索引存储讲到源码级，最后给一个完整「问自己笔记」的实配流程。
+
+> **先记住三件事，再往下读**：
+> 1. **Smart Connections 按 Markdown 结构切块**（heading / 段落），不是常见的 token 滑窗——这是它和网上大多数 RAG 教程不一样的地方。
+> 2. **中文 vault 的 embedding 首选 BGE-M3**（8K 长上下文）；默认的 bge-micro-v2 是英文向的，中文召回差是普遍共识。
+> 3. **Copilot 切换 embedding 模型必须 Force Reindex**，否则维度不匹配，召回直接崩。
+> 方案级对比（Smart Connections vs Copilot Vault QA vs 自建）在 [03](./03-MCP与RAG知识库.md) §④，这篇钻到源码和参数。
 
 ## ① Chunking 策略（Smart Connections 源码级）
 
@@ -22,7 +28,7 @@ Smart Connections 按 **Markdown 结构切**（不按 token 滑窗、不按 sent
 - **chunk 无上限**——超长 block **截断**（OpenAI adapter 按比例从尾砍；transformers adapter 迭代砍 10%），**不是滑窗切第二块**
 - **breadcrumb 技巧**：embed 时在 block 文本前拼 heading 路径 `Folder > Note > Heading > Subheading\n内容`，让模型知道这段在结构里的位置
 
-**Copilot Vault QA 的 chunk**：官方未公开 chunk size/overlap，新版 UI 已**移除配置项**（[issue #2120](https://github.com/logancyang/obsidian-copilot/issues/2120)），Free 档实际是整篇塞 context 而非经典切块。
+**Copilot Vault QA 的 chunk**：官方未公开 chunk size/overlap，新版 UI 已**移除配置项**（[issue #2120](https://github.com/logancyang/obsidian-copilot/issues/2120)），Free 档实际是整篇塞 context 而非经典切块。v4 重写后语义检索改由自家本地索引引擎 **Miyo**（miyo.md）承担，检索质量提升但内部参数依旧不公开——调优空间集中在 embedding 选型和 Max Sources 上。
 
 > ⚠️ **纠偏**：网上流传的「1500–3000 tokens per chunk」来自 **eugeneyan 2023 同名独立原型**（`eugeneyan/obsidian-copilot`，OpenSearch + e5-small-v2），与 logancyang 官方插件**无代码关系，只是同名**。引用时务必区分。
 
@@ -37,19 +43,20 @@ Smart Connections 按 **Markdown 结构切**（不按 token 滑窗、不按 sent
 | **OpenAI text-embedding-3-small** | 1536 | 闭源 | 中 | ~62.3 | 云 | $0.02 | Copilot 默认推荐 |
 | **OpenAI text-embedding-3-large** | 3072 | 闭源 | 中-强 | ~64.6 | 云 | $0.13 | — |
 | **Cohere embed-v3 multilingual** | 1024/384 | 闭源 | 中-强 | 未公开 | 云 | $0.10 | [Cohere](https://cohere.com/blog/introducing-embed-v3) |
-| **Jina v2 base-zh**（SC 内置可选） | 768 | ~0.27GB | 中-强 | 未公开 | 本地 | 免费 | [HF](https://huggingface.co/jinaai/jina-embeddings-v2-base-zh) |
+| **Jina v2 base-zh**（SC 内置可选，源码里是 `Xenova/jina-embeddings-v2-base-zh`，8192 token 上下文） | 768 | ~0.27GB | 中-强 | 未公开 | 本地 | 免费 | [HF](https://huggingface.co/jinaai/jina-embeddings-v2-base-zh) |
 
 **选型要点**：
 - **中文 vault** → `BGE-M3`（多语言强、8K 长上下文）或 `Jina v2 base-zh`；默认的 bge-micro-v2 / all-MiniLM-L6-v2 都是英文为主，中文效果差是普遍共识（[Discussion #1004](https://github.com/brianpetro/obsidian-smart-connections/discussions/1004) 中国大陆用户反馈）
 - **本地零成本** → Ollama `nomic-embed-text` 或 `mxbai-embed-large`（Copilot 官方推荐 mxbai 优于 nomic，但 mxbai 上下文仅 512 token，长笔记要切）
 - **召回质量最优** → OpenAI `text-embedding-3-large`（社区共识 OpenAI 仍显著优于本地，但要花钱 + 笔记外发）
+- **SC 内置目录两个隐藏选项**（[transformers.js 源码](https://raw.githubusercontent.com/brianpetro/jsbrains/main/smart-embed-model/adapters/transformers.js)）：`andersonbcdefg/bge-small-4096`（384 维、4096 token——本地模型里少见的 4K 上下文，长段落不用切）、`onnx-community/embeddinggemma-300m-ONNX`（768 维、2048 token）
 
 ## ③ 召回调优
 
 | 手段 | Smart Connections | Copilot |
 |---|---|---|
 | **top-k** | Connections 视图默认 **20**（可调）；叫「Max Sources」概念在 Copilot | **Max Sources**（默认值未公开，可到 128） |
-| **Rerank / 高级 scoring** | **Pro 才有**（feedback-weighted、key+frontmatter 加权、rerank model） | **Plus 才有**（hybrid + rerank） |
+| **Rerank / 高级 scoring** | **Pro 才有**（feedback-weighted、key+frontmatter 加权、rerank model；Pro 还带 Bases 集成把检索结果喂进数据库视图） | **Plus 才有**（hybrid + rerank） |
 | **Hybrid（BM25 + 向量）** | 免费档纯 Cosine；官方提醒「语义查询不等于纯文本搜索，含精确词的笔记可能不出现」 | Plus 才有 hybrid（full-text + vector） |
 
 **Hybrid 的另一条路——走 MCP server**（主流 Obsidian 插件免费档都没有 hybrid）：
@@ -79,13 +86,15 @@ Smart Connections 按 **Markdown 结构切**（不按 token 滑窗、不按 sent
 
 **Copilot 索引**：`<vault>/.obsidian/copilot-index-<hash>.json`，底层 **Orama 数据库** + ChunkedStorage（早期 PouchDB 已废弃，2.7.0 后迁移到 Orama 解锁移动端）。
 
-**切 embedding 模型必须清缓存重建**（两插件都强制，否则向量维度不匹配召回雪崩）：
-- Smart Connections：Smart Env settings → Clear sources data → Reload sources
-- Copilot：Force Reindex Vault（README FAQ 加粗警告「Don't switch embedding models after indexing — it can break the results」）
+**切 embedding 模型的索引处理**（向量维度不匹配会让召回雪崩）：
+- Smart Connections：v4.7（Smart Environment v3）起**不同模型的存量向量共存，切换激活模型不用删数据**；但新模型首次启用仍要对全 vault 重算一遍 embedding。旧版或异常时：Smart Env settings → Clear sources data → Reload sources
+- Copilot：切模型后 Force Reindex Vault（README FAQ 加粗警告「Don't switch embedding models after indexing — it can break the results」）
 
 **增量索引**：SC 按文件 mtime 变了重新 import；Copilot **Auto-Index Strategy** 三档：`ON MODE SWITCH`（推荐）/ `ON STARTUP` / `NEVER`。
 
 ## ⑤ 完整「问自己笔记」实配（Copilot Vault QA + Ollama，零云端）
+
+> Ollama 的 CORS / num_ctx 基础配置和各插件接法见 [04-本地AI零云端](./04-本地AI零云端.md) §⑥，这里直接引用，不再重复。
 
 1. 终端：`ollama pull nomic-embed-text` + `ollama pull qwen2.5`
 2. 设 CORS + num_ctx：`OLLAMA_ORIGINS="app://obsidian.md*" ollama serve`；`ollama run qwen2.5` → `/set parameter num_ctx 32768` → `/save qwen2.5`

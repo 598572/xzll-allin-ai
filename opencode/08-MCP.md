@@ -4,11 +4,11 @@
 >
 > ← 回 [02-组件总览](./02-组件总览.md) | 完整命令见 [12-命令速查表](./12-命令速查表.md) | CC 的 MCP 见 [../claude-code/06-MCP.md](../claude-code/06-MCP.md)
 >
-> 基于 [opencode.ai/docs](https://opencode.ai/docs/mcp-servers/) 核实（核实日期 2026-07-09，以英文页为准），版本以官方为准。
+> 基于 [opencode.ai/docs/mcp-servers](https://opencode.ai/docs/mcp-servers/) 核实（核实日期 2026-08-27，以英文页为准），版本以官方为准。
 
 **是什么**：**Model Context Protocol**——一个把外部工具 / 服务（数据库、API、第三方系统）接给 AI 用的标准协议。官网 mcp-servers 页：「OpenCode supports both local and remote servers. Once added, MCP tools are automatically available to the LLM alongside built-in tools」。
 
-**为什么需要**：内置工具（read、edit、bash……）是通用的，但你团队可能有内部系统（Jira、内部文档库、私有数据库）想让 AI 直接调——MCP 就是那根管子。**关键**：MCP 是**跨工具标准协议**，OpenCode 和 Claude Code 用的同一套 MCP 规范，写一次 MCP server 两边都能用。
+**什么时候用**：内置工具（read、edit、bash……）是通用的，但你团队可能有内部系统（Jira、内部文档库、私有数据库）想让 AI 直接调——MCP 就是那根管子。**关键**：MCP 是**跨工具标准协议**，OpenCode 和 Claude Code 用的同一套 MCP 规范，写一次 MCP server 两边都能用。**我推荐**：先接 Context7 这类只读文档检索起步（搜库文档巨好用），再上你天天真用的系统——MCP 每多一个 server 就多一份 context 开销（见文末踩坑），不是越多越好。
 
 **两种传输类型**（官网 mcp-servers 页）：
 
@@ -99,6 +99,14 @@
 | `clientSecret` | String | 授权服务器要求时的 client secret |
 | `scope` | String | 授权时请求的 scope |
 
+**批量控制某 server 的工具**：MCP 工具名前缀就是 server 名，权限键按底层工具名做通配匹配，一条规则关掉整个 server 的工具——
+
+```json
+{ "permission": { "mymcpservername_*": "deny" } }
+```
+
+想局部放开：全局 `deny`，再在具体 agent 的 `permission` 里对该模式设 `allow`（见 [09-Agent](./09-Agent.md)）。**临时关 server 最省事的是 `enabled: false`**——直接不加载，不用记工具名前缀。
+
 > 对比英文官方页（[opencode.ai/docs/mcp-servers](https://opencode.ai/docs/mcp-servers/)）核实：`oauth` 字段、`{env:VAR}` 替换、动态客户端注册（RFC 7591）、`mcp-auth.json` token 存储路径，均为 2026-07-09 核实。中文官网（docs/zh-cn/mcp-servers）部分字段漏译，以英文页为准。
 
 **`{env:VAR}` 变量替换**：`headers`、`oauth.clientId`、`oauth.clientSecret` 等字段值支持 `{env:VAR}` 语法，从环境变量注入敏感值（API key 不硬编码进配置）。例如 `"Authorization": "Bearer {env:CONTEXT7_API_KEY}"`。
@@ -130,7 +138,9 @@
 | `opencode mcp auth <name>` | OAuth 远程 MCP 浏览器授权 |
 | `opencode mcp auth list` | 列所有 OAuth-capable server 及认证状态 |
 | `opencode mcp logout <name>` | 清除凭据（token 存 `~/.local/share/opencode/mcp-auth.json`） |
-| `opencode mcp debug <name>` | 调试连接和 OAuth 流（**排错第一步**） |
+| `opencode mcp debug <name>` | 显示认证状态 + 测试 HTTP 连通性 + 尝试 OAuth 发现流（**排错第一步**） |
+
+**第一次接一个 MCP（照着做）**：① 找到启动命令（本地 server 一般是 `npx -y xxx` 这类包）或远程 URL；② 跑 `opencode mcp add`，交互式选 local/remote 把参数填进去；③ `opencode mcp list` 看连接状态，绿了就能在对话里用。不想要了就 `enabled: false`，或直接从配置里删掉 `mcp` 段。
 
 **踩坑 / 注意**：
 
@@ -138,6 +148,6 @@
 - **MCP server 会显著增加 context**——GitHub MCP server 特别耗 token，工具多时容易超 context 上限，按需启用而非全开。
 - `enabled: false` 可临时禁用 MCP 而不删配置，便于排查。
 
-**最佳实践**：在 `AGENTS.md` 里写「需要搜文档时用 `context7` 工具」「线上 bug 先查 `sentry`」让 agent 自动用 MCP——MCP 装上不写规则，agent 可能想不到调用。
+**最佳实践**：在 `AGENTS.md` 里写「需要搜文档时用 `context7` 工具」「查代码示例搜 `gh_grep`」「线上 bug 先查 `sentry`」让 agent 自动用 MCP——官网也是这么示范的；MCP 装上不写规则，agent 可能想不到调用。Context7 的官方推荐触发话术就是「use context7」。
 
 > 完整 MCP 配置（stdio / SSE / HTTP、local / project / shared scope）见 [12-命令速查表](./12-命令速查表.md) 第 8 节。

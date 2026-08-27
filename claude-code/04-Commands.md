@@ -4,7 +4,7 @@
 >
 > ← 回 [02-组件总览](./02-组件总览.md) | 完整命令见 [12-命令速查表](./12-命令速查表.md) | Skills 见 [05-Skills](./05-Skills.md)
 >
-> 对照 [code.claude.com/docs/zh-CN/commands](https://code.claude.com/docs/zh-CN/commands) 核实，核实日期 2026-07-08；CC 版本以官方为准。
+> 对照 [code.claude.com/docs/en/commands](https://code.claude.com/docs/en/commands)（原 slash-commands 页已并入 commands 与 skills 两页）核实，核实日期 **2026-08-27**；CC 版本以官方为准。
 
 **① 一句话**：在 CC 输入框里打 `/` 开头的命令（如 `/help`、`/clear`、`/init`），相当于 CC 的「快捷菜单」。输入 `/` 看全部，输入 `/he` 即可过滤找 `/help`；命令名后的文本会作为参数传给它。
 
@@ -23,6 +23,9 @@
 | `/resume` | 恢复旧会话 | 续上次的活 |
 | `/login`、`/logout` | 切账号 | 多号切换 |
 
+> **速记**：记不住全部没关系，干活真正高频的就 6 个——`/init`（接入项目）、`/clear`（换任务）、`/compact`（省上下文）、`/plan`（大改先想清楚）、`/agents`（并行派活）、`/model`（切模型），其余当字典查。
+> **一句话决策**：大改动先用 `/plan` 再动手，是防返工性价比最高的一招；卡住先 `/doctor` 再问，多半是配置问题而不是模型问题。
+
 ---
 
 ## 按工作流阶段查命令（官网核心视角）
@@ -38,7 +41,7 @@
 | `/mcp` | 配置项目需要的 MCP server 与 OAuth |
 | `/agents` | 配置项目子代理（v2.1.198+ 提示改用 `/agents` 让 Claude 创建，或直接编辑 `.claude/agents/`） |
 | `/permissions` | 设置工具的允许/询问/拒绝规则（别名 `/allowed-tools`） |
-| `/add-dir <path>` | 给当前会话临时加一个工作目录（大多数 `.claude/` 配置不会从该目录发现） |
+| `/add-dir <path>` | 给当前会话临时加一个工作目录。官方口径：权限上「额外目录只授文件访问、不授配置发现」，但 skills/commands/subagents 是例外——会自动加载该目录的 `.claude/skills/`、`.claude/commands/`、`.claude/agents/`；CLAUDE.md 默认不加载（要加载设 `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1`）；settings 里的 `permissions.additionalDirectories` 则纯文件访问、啥配置都不加载 |
 
 ### 阶段 2 · 任务进行中
 
@@ -46,7 +49,7 @@
 |---|---|
 | `/plan [描述]` | 大改动前进 Plan Mode，可带任务直接开干（如 `/plan fix the auth bug`） |
 | `/model [模型]` | 切模型并存为新会话默认；行上按 `s` 仅本次切换 |
-| `/effort [low\|medium\|high\|xhigh\|max\|auto]` | 调推理工作量（档位视模型而定，`max` 仅本会话；无参数开滑块；立即生效） |
+| `/effort [level\|auto\|status]` | 调推理工作量：`low`~`xhigh`、`max`、`ultracode`、`auto`，`status` 打印当前档位（`max`/`ultracode` 仅本会话；无参数开滑块；立即生效） |
 | `/advisor [模型\|off]` | 开/关 advisor：任务关键点让第二个模型给建议（`opus`/`sonnet`/`fable` 或完整模型 ID；无参数开选择器；需 v2.1.98+） |
 | `/context [all]` | 彩色网格看上下文占用，给出优化建议；`all` 展开明细 |
 | `/compact [说明]` | 总结当前对话释放上下文（与 `/clear` 区别：保持同一对话继续） |
@@ -63,7 +66,8 @@
 | `/tasks` | 列出当前会话后台在跑的东西（别名 `/bashes`） |
 | `/background [提示]` | 把整个会话分离成后台 agent 跑，腾出终端（别名 `/bg`，用 `claude agents` 监视） |
 | `/branch [name]` | 在当前点给对话开分支，自己切进去试新方向，原对话 `/resume` 可回 |
-| `/fork <指令>` | 生成一个继承完整对话的后台子代理去干侧面任务（结果回灌主对话；区别于 `/branch` 是「自己在副本里干」） |
+| `/fork [指令]` | **把当前对话复制成一个独立后台会话**（agent view 里排队），本会话继续干活；带提示词则副本立刻开跑（副本改代码前会被告知自建 worktree）。和 `/subtask` 的区别见下 |
+| `/subtask <任务>` | 派一个**继承完整对话的分叉子代理**（forked subagent），后台跑侧面任务、结果回灌**本对话**——v2.1.212+；v2.1.161~2.1.211 上这个功能就叫 `/fork`（关掉 agent view 后 `/subtask` 不可用，`/fork` 保留分叉子代理行为） |
 | `/batch <指令>` | **__Skill__** 跨代码库的大规模并行改造：研究→拆成 5~30 个独立单元→审批→每个单元在隔离 worktree 起一个后台子代理，各自实现+测试+开 PR（如 `/batch migrate src/ from Solid to React`） |
 
 ### 阶段 4 · 发布前
@@ -74,7 +78,7 @@
 | `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [目标]` | **__Skill__** 审 diff 查正确性 bug + 重用/简化/效率清理；`--fix` 应用、`--comment` 发 PR 内联评论、`ultra` 跑云上多代理深度审查 |
 | `/ultrareview [PR]` | 云沙箱里跑深度多代理审查（Pro/Max 含 3 次免费；现推荐用 `/code-review ultra`，本命令保留为别名） |
 | `/simplify [目标]` | **__Skill__** 只做清理（重用/简化/效率/抽象层级）并应用，不查 bug（查 bug 用 `/code-review`） |
-| `/review [PR号]` | 本地审 GitHub PR；不带参数列开放 PR（云上深审用 `/code-review ultra`） |
+| `/review [level] [--fix] [--comment] [PR#\\|分支\\|路径]` | **v2.1.223 起是 `/code-review` 的别名**（同 effort 档位与 flags，如 `/review 1234`）；v2.1.223 之前才是独立的「单遍只读 GitHub PR 审查」命令。云上深审用 `/code-review ultra` |
 | `/security-review` | 审当前分支待提交改动的安全漏洞（注入、鉴权、数据泄露等） |
 
 ### 阶段 5 · 会话之间
@@ -95,10 +99,10 @@
 | 命令 | 作用 |
 |---|---|
 | `/rewind` | 回滚到检查点（同上，也用于「改坏了想退」） |
-| `/doctor` | 诊断安装和设置，按 `f` 让 Claude 修报告的问题 |
+| `/doctor` | 全身体检：重复安装、PATH、解析不了的 settings、没用上的 skills/MCP/plugin 相对上下文成本、慢 hook，还能瘦身 CLAUDE.md 并把常驻指导迁成 skill。**v2.1.205 起是捆绑 skill**：先报告发现、确认后才改；旧版是只读诊断屏+按 `f` 交 Claude 修。终端直接跑 `claude doctor` 可不开会话做只读检查（别名 `/checkup`） |
 | `/debug [描述]` | **__Skill__** 开本会话调试日志并排查（默认关闭，从执行点起开始捕获） |
 | `/feedback [报告]` | 提反馈/报 bug/分享对话（别名 `/bug`、`/share`） |
-| `/heapdump` | 写 JS 堆快照+内存分解到桌面，排查高内存 |
+| `/heapdump` | 写 JS 堆快照+内存分解到桌面，排查高内存。**藏在菜单里的命令**——输入部分名字不显示，必须打全名才运行（`.heapsnapshot` 含完整对话与凭据，别外发） |
 
 ---
 
@@ -108,7 +112,8 @@
 |---|---|
 | `/clear` | `/reset`、`/new` |
 | `/resume` | `/continue` |
-| `/branch` | `/fork`（设置 `CLAUDE_CODE_FORK_SUBAGENT` 后 `/fork` 改为生成子代理，不再当别名） |
+| `/branch` | 无别名。注意：**`/fork` 现在是独立命令**（复制对话成后台会话），不再是 `/branch` 的别名；分叉子代理用 `/subtask` |
+| `/review` | `/code-review` 的别名（v2.1.223+） |
 | `/background` | `/bg` |
 | `/rewind` | `/checkpoint`、`/undo` |
 | `/loop` | `/proactive` |
@@ -130,7 +135,7 @@
 
 | 命令 | 作用 |
 |---|---|
-| `/effort [low\|medium\|high\|xhigh\|max\|auto]` | 模型工作量档位（`max` 仅本会话；`auto` 回默认） |
+| `/effort [level\|auto\|status]` | 模型工作量档位（`max`/`ultracode` 仅本会话；`auto` 回默认） |
 | `/fast [on\|off]` | 切快速模式 |
 | `/plan [描述]` | 进 Plan Mode |
 | `/sandbox` | 切 sandbox 模式（仅支持平台） |
@@ -247,9 +252,9 @@
 
 ## 内置 Skill vs 内置命令（看标记就知道）
 
-- 官网命令表里标 **`__Skill__`** 的是**捆绑 skill**——和自写 skill 同机制（一个 prompt 交给 Claude，Claude 也可在相关时**自动调用**）。
-- 没标的是**内置命令**，逻辑写死在 CLI 里。
-- 本仓库标了 `__Skill__` 的命令：`/batch`、`/claude-api`、`/code-review`、`/dataviz`、`/debug`、`/deep-research`（workflow）、`/design-sync`、`/fewer-permission-prompts`、`/loop`、`/run`、`/run-skill-generator`、`/simplify`、`/verify` 等。
+- 官网命令表里标 **Skill** 的是**捆绑 skill**——和自写 skill 同机制（一个 prompt 交给 Claude，Claude 也可在相关时**自动调用**）。
+- 没标的是**内置命令**，逻辑写死在 CLI 里。另有少量条目标 **Workflow**——捆绑动态工作流（如 `/deep-research`），后台 fan-out 多子代理；`/deep-research` 与 `/verify` 只能手动触发（旧版允许 Claude 自动跑）。
+- 本仓库标了 `__Skill__` 的命令：`/batch`、`/claude-api`、`/code-review`、`/dataviz`、`/debug`、`/deep-research`（workflow）、`/design-sync`、`/doctor`（v2.1.205+）、`/fewer-permission-prompts`、`/loop`、`/run`、`/run-skill-generator`、`/simplify`、`/verify` 等。
 
 ## MCP prompts（来自 MCP server 的命令）
 
@@ -283,13 +288,13 @@ model: sonnet
 
 ## ⑤ 踩坑 / 注意
 
-- **核心内置命令无法被覆盖**：`/clear`、`/help`、`/compact`、`/doctor` 等受保护，自定义同名命令无效。
+- **同名字怎么解（官网现行规则）**：个人级盖项目级、企业级盖个人级；本地 skill 可**顶掉同名的捆绑 skill，但顶不掉它的别名**（自写 `code-review` 占住 `/code-review`，但 `/review` 永远是官方那个）；skill 与 `.claude/commands/` 同名时 skill 优先；内置命令和捆绑 skill 的名字对 claude.ai 同步下来的 skill 是保留名——撞名直接跳过不装。
 - **`$ARGUMENTS` 是单个字符串**，不是 argv 数组——多参数要在命令正文里自己解析（比如让 AI 自己 split）。
 - **命令名建议用英文**（避免某些版本的编码问题）；`description` 用中文没问题。
 - **子目录命令用命名空间调用**：`.claude/commands/dev/code-review.md` → `/dev:code-review`。
 - **YAML 缩进错会解析失败**：`allowed-tools:` 列表项必须 2 空格缩进，别用 Tab。
 - **`/clear` vs `/compact`**：`/clear` 开新对话留旧的给 `/resume`；`/compact` 是同一对话内总结释放、继续干。
-- **`/branch` vs `/fork`**：`/branch` 是你**自己切进副本**试新方向；`/fork` 是**派后台子代理**去干侧面任务、结果回灌。设 `CLAUDE_CODE_FORK_SUBAGENT` 后 `/fork` 不再当 `/branch` 别名。
+- **`/branch` vs `/fork` vs `/subtask`**：`/branch` 是你**自己切进副本**试新方向（原对话 `/resume` 可回）；`/fork` 是**把对话复制成独立后台会话**（agent view 接管）；`/subtask` 才是**分叉子代理干侧面活、结果回灌本对话**（v2.1.212+）。
 
 > **最佳实践**：项目特定、长期复用的工作流优先写成 Skill（见 [05-Skills](./05-Skills.md)）；只在「轻量包装一个 prompt」时才用 `.claude/commands/`。
 >
@@ -297,4 +302,4 @@ model: sonnet
 
 ---
 
-> **参考来源**：[Claude Code 官方文档 · 命令](https://code.claude.com/docs/zh-CN/commands)（对照核实日期 2026-07-08）。命令、参数、别名、`__Skill__` 标记、MCP prompts 命名格式均照官方；表格中的「使用时机」「类别归类」为本仓库原创说明。
+> **参考来源**：[Claude Code 官方文档 · 命令](https://code.claude.com/docs/en/commands)（对照核实日期 **2026-08-27**）。命令、参数、别名、Skill/Workflow 标记、MCP prompts 命名格式均照官方；表格中的「使用时机」「类别归类」为本仓库原创说明。

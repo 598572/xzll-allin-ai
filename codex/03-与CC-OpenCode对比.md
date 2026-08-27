@@ -1,10 +1,12 @@
 # Codex 与 Claude Code / OpenCode 的分工对比
 
-> 配合 OpenAI Codex 官方文档核实，版本以官方为准。
+> 能力面对比，逐项对照三家官方文档核实于 **2026-08-27**（Codex 文档按当月版）。本篇刻意不写性能与跑分类断言——那类结论保质期太短。
 
 ---
 
 ## 0. 先把话说在前面：三款编程 Agent 的通用选型视角
+
+先说你大概率遇到的情况：看到同事用某款工具改代码又快又稳，想跟风，但一搜发现三款都叫「AI 编程 agent」，不知道从哪下手。这篇就是干这个的——**按「你的工作流长什么样」而不是「谁的模型强」来分**。
 
 当前主流的编程 Agent 三款：**Claude Code（简称 CC，Anthropic 官方）**、**OpenCode（简称 OC，开源、模型层开放）**、**Codex（OpenAI 官方）**。三款工具定位互补：
 
@@ -25,7 +27,7 @@
 |------|-----------|-----------|
 | **Claude Code（CC）** | Anthropic 官方 CLI coding agent，覆盖 terminal / IDE / desktop / browser 多端 | 终端 + 多端接力、Hooks、Skills、MCP、Agent Teams |
 | **OpenCode（OC）** | 开源、多模型、可本地化的 AI coding agent（TUI + LSP-style 架构） | 多模型自由切换、本地优先、可程序化扩展 |
-| **Codex** | OpenAI 官方 coding agent，产品矩阵含 App / CLI / Web / Cloud / SDK | 桌面 App + Review 面板 + Cloud handoff |
+| **Codex** | OpenAI 官方 coding agent，产品矩阵含桌面应用（现随 ChatGPT desktop app 分发）/ CLI / Web / Cloud / SDK | 桌面可视化 Review + Cloud handoff + 多线程并行 |
 
 > CC + OC 在**终端工作流、多模型灵活性、可程序化扩展**上组合最完整，适合需要深度读老代码、跑老测试、改老配置的存量项目场景。Codex 的强项在桌面可视化 Review 和云端 handoff，是另一种工作哲学。
 
@@ -38,31 +40,37 @@
 | 维度 | Claude Code | OpenCode | Codex |
 |------|-------------|----------|-------|
 | 终端 CLI | ✅ 主入口 | ✅ 主入口（TUI） | ✅ `codex` |
-| 桌面 App | ✅ Desktop app | ❌（依赖终端 / IDE） | ✅ Windows / macOS（强项） |
-| IDE 集成 | ✅ VS Code / JetBrains 等 | ✅ LSP-style 集成 | ✅ VS Code / Cursor |
-| 浏览器 / Web | ✅（部分能力） | ❌ | ✅ Codex Web / Cloud |
-| SDK / 编程调用 | ✅ Claude Agent SDK | ✅ 可程序化 | ✅ Codex SDK（Python / Node） |
-| 后台 / Cloud | 通过 hooks / 计划任务实现 | 通过脚本 / CI 实现 | ✅ Codex Cloud（强项） |
+| 桌面应用 | ✅ Desktop app | ❌（依赖终端 / IDE） | ✅ macOS / Windows 正式版 + Linux 预览版（`.deb`/`.rpm`），即 ChatGPT desktop app |
+| IDE 集成 | ✅ VS Code / JetBrains 等 | ✅ LSP-style 集成 | ✅ 扩展 ID `openai.chatgpt` 通吃 VS Code / Cursor / Windsurf，另有 Xcode 编程智能与 JetBrains AI Assistant 内置 agent |
+| 浏览器 / Web | ✅（部分能力） | ❌ | ✅ Codex Web / Cloud（chatgpt.com/codex），可从 GitHub/GitLab(β)/Linear/Slack 派任务 |
+| SDK / 编程调用 | ✅ Claude Agent SDK | ✅ 可程序化 | ✅ Codex SDK（Python / Node） + 官方 GitHub Action `openai/codex-action` |
+| 后台 / Cloud | 通过 hooks / 计划任务实现 | 通过脚本 / CI 实现 | ✅ Codex Cloud（chats 并行、隔离环境，强项） |
+
+> 看完这行别平均用力：**三家差距最大的一格是「浏览器 / Cloud」**——只有 Codex 把「云端隔离环境跑任务 + 从 GitHub PR / GitLab MR / Linear / Slack 派活 + 改动回流本地审」做成了成品。如果你的团队已经重度用 GitHub 或 Slack 协作，这一格会直接影响要不要上 Codex。其他格子（终端 CLI、IDE）三家都有，选哪个不构成决策依据。
 
 ### 2.2 项目指令与配置
 
 | 维度 | Claude Code | OpenCode | Codex |
 |------|-------------|----------|-------|
-| 项目指令文件 | `CLAUDE.md` | `AGENTS.md` / opencode 配置 | `AGENTS.md` |
-| 用户全局配置 | `~/.claude/` | `~/.config/opencode/` | `~/.codex/config.toml` |
-| 权限 / 沙箱 | settings + permissions + hooks | 配置文件中的权限规则 | `-s` sandbox + `-a` approval + Rules |
+| 项目指令文件 | `CLAUDE.md` | `AGENTS.md` / opencode 配置 | `AGENTS.md`（全局→仓库根→子目录逐层合并，32KiB 上限） |
+| 用户全局配置 | `~/.claude/` | `~/.config/opencode/` | `~/.codex/config.toml`（0.134+ 起 profile 是独立文件） |
+| 权限 / 沙箱 | settings + permissions + hooks | 配置文件中的权限规则 | `-s` sandbox + `-a` approval + Rules + 权限 profile；平台实现 macOS Seatbelt / Linux bubblewrap(Landlock+seccomp) / Windows 原生沙箱 |
 | 自定义命令 | `.claude/commands/` | `AGENTS.md` / 自定义 prompt | Skills + App commands |
 | Hooks | ✅ 强（事件驱动，深度治理） | ✅ 有 | ✅ 有（事件、信任、配置口径按 Codex 文档） |
+
+> 配置层面别被术语吓到，一句话就能分清：**CC 和 Codex 的项目指令文件都遵循「越靠近你当前目录越优先」，只是名字不同（`CLAUDE.md` vs `AGENTS.md`）**。真正的坑在两边沙箱/审批模型不完全等价——CC 的 permissions + hooks 治理最深，Codex 的 `-s`/`-a` 两维更简单直接。把 CC 的权限规则原样抄进 Codex 是新手最常踩的雷，见 §8。
 
 ### 2.3 扩展生态
 
 | 维度 | Claude Code | OpenCode | Codex |
 |------|-------------|----------|-------|
 | MCP（外部工具） | ✅ 强生态 | ✅ 支持 | ✅ `codex mcp` 管理 |
-| Skills | ✅ `.claude/skills` | ✅ 自定义能力 | ✅ `.agents/skills` + App `/skills` |
+| Skills | ✅ `.claude/skills` | ✅ 自定义能力 | ✅ `.agents/skills` + `/skills` |
 | Plugins | ✅ | ✅ | ✅ Codex Plugins + marketplace |
-| Subagents / Agent Teams | ✅ 强（多 agent 协作） | ✅ | ✅ Codex Subagents |
-| 后台 / 周期任务 | Hooks + 计划任务 | 脚本 / CI | ✅ Automations（强项） |
+| Subagents / Agent Teams | ✅ 强（多 agent 协作） | ✅ | ✅ Subagents（`multi_agent` feature） |
+| 后台 / 周期任务 | Hooks + 计划任务 | 脚本 / CI | ✅ Scheduled tasks：桌面/网页可管，支持时间表与 Gmail/Slack/GitHub 事件触发（CLI/IDE 无管理端） |
+
+> 两个安全边界要记住：其一，定时任务无人值守时跑在 `approval_policy = "never"` 下（组织策略允许时），沙箱照常生效，所以给它配 worktree 或窄权限是标配动作；其二，**Cloud 任务默认在 agent 阶段断网**（环境配置脚本例外，要装依赖），要联网得在环境设置里显式开「On」，还能加域名白名单和只放行 GET/HEAD/OPTIONS。
 
 ### 2.4 审查与可视化
 
@@ -73,16 +81,18 @@
 | `/review` 命令 | ✅（自定义 command） | ✅（自定义） | ✅ 内建 `/review` |
 | 工作树 / worktree | ✅（命令支持） | ✅ | ✅（App worktree 线程） |
 
+> 这行是 Codex 相对 CC / OC 最实在的差异化：**App 的 Review 面板 = 可视化 diff + inline 评论 + worktree 线程**，把「改完自己看一眼再合」这个动作做得最顺。终端党可能觉得无所谓，但团队协作时「看得见改动」的价值比想象中大——新同学上手、代码评审、复盘都靠它。
+
 ### 2.5 多模型支持
 
 | 维度 | Claude Code | OpenCode | Codex |
 |------|-------------|----------|-------|
-| 默认模型 | Claude（Anthropic） | 多模型可选 | OpenAI 系列（gpt-5.x 等） |
-| 切换模型 | `-m` / 配置 | ✅ 强（OC 主打卖点） | `-m` / `--oss`（Ollama） |
-| 本地模型 | 通过 MCP / 代理 | ✅ 强（本地优先） | ✅ `--oss` 接 Ollama |
-| 多 provider | 主要 Anthropic | ✅ 强（多 provider 并存） | 主要 OpenAI（+ Ollama 本地） |
+| 默认模型 | Claude（Anthropic） | 多模型可选 | OpenAI 系列（现行文档默认示例 `gpt-5.6`，另有 Sol/Terra/Luna 等变体命名，随版本迭代快，以官方目录为准） |
+| 切换模型 | `-m` / 配置 | ✅ 强（OC 主打卖点） | `-m` / `--oss` / profile 文件 / 会话内 `/model` |
+| 本地模型 | 通过 MCP / 代理 | ✅ 强（本地优先） | ✅ `--oss --local-provider ollama\|lmstudio` |
+| 多 provider | 主要 Anthropic | ✅ 强（多 provider 并存） | 主要 OpenAI（+ 本地 Ollama/LM Studio） |
 
-> **OC 的多模型 / 多 provider 灵活性**，配合 CC 的深度治理能力，能在存量项目里做到"按任务选模型"。
+> 这一行的**决策价值最低**——因为「哪个模型最强」保质期太短，不该进选型表。真正值得记的是一句话：**想「按任务换模型」（Claude / GPT / Gemini / 本地）的人，选 OC；想用某家全家桶 + 桌面体验的人，选 CC 或 Codex**。剩下的交给工作流需求，别交给模型名。
 
 ---
 
@@ -105,6 +115,7 @@
 | **企业深度治理**（hooks 拦截、统一权限） | CC | CC 的 hooks + permissions + settings 治理最深 |
 | **接外部工具 / MCP**（GitHub、文档、数据库） | 三者均可 | 都支持 MCP，配置方式不同，按工具生态选 |
 | **PR 评论分类与修复闭环** | Codex | App PR context + Review 面板最顺 |
+| **在 GitHub PR 里直接派活**（不开 IDE 也不开终端） | Codex | PR 评论 `@codex review`（审查）、`@codex security review`（安全审查）、`@codex fix the CI failures`（起云端任务）；自动审查可在 Codex 设置里按仓库开关，GitHub 端只报 P0/P1，问题清零时回个 👍 |
 | **存量代码大规模重构**（跨多文件、需谨慎审批） | CC / OC | 审批链 + hooks 更细；Codex 也能做但偏可视化 |
 | **写完代码后做红队 / 一致性审查** | CC | 多 agent + hooks 自动化最合适 |
 | **新人入职 / 团队培训**（不想先教终端） | Codex | App 更易教学 |
@@ -119,6 +130,28 @@
 | 已有 Claude Code 重资产团队 | 继续用 CC，Codex 做小范围试点 | 不要立刻切主线，迁移成本高 |
 | 企业（强治理需求） | CC 主线（hooks + permissions） | 治理深度最强；Codex 作补充 |
 | 企业（强桌面 / Cloud 需求） | Codex 主线 | App + Cloud handoff 体验完整 |
+
+### 3.2 CI 里跑 Codex：官方 GitHub Action
+
+想在 PR 一提交就自动跑一轮 Codex，而不是手动开终端？用官方 **`openai/codex-action`**。最常用的姿势是「PR review bot」：pull_request 事件触发 → 签出代码 → 把 diff 喂给 Codex → 把结论贴回 PR 评论。最小配置长这样：
+
+```yaml
+- name: Run Codex
+  uses: openai/codex-action@v1
+  with:
+    openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+    permission-profile: ":workspace"
+    prompt: |
+      审查这个 PR 的改动，只看越权、注入、密钥泄漏这三类问题，输出结论。
+```
+
+**安全优先记这三条**：
+
+1. `safety-strategy` 默认 `drop-sudo`——跑 Codex 前先把 runner 默认用户的 sudo 撤掉，连 Docker 守护进程等 root 通道一起断。这默认值就是官方给的安全线，别随手改成 `unsafe`。
+2. `permission-profile`（如 `:workspace` / `:read-only`）描述文件系统和网络权限，**跟 `--sandbox` 互斥**，二选一；且 action 要求跑在 `actions/checkout@v5` 之后，否则 Codex 看不到仓库。
+3. `codex-version` 钉住 `@openai/codex` 版本，CI 最怕「昨天跑的模型和今天不一样」。
+
+**已知的坑**：Windows runner 目前必须 `safety-strategy: unsafe`，否则 action 直接失败——想在 Windows CI 上跑就得多想一层权限兜底。另外 `codex-home/config.toml` 和命名 profile 被视为可信配置，别让它们来自不可信签出。
 
 ---
 
@@ -212,7 +245,7 @@
 | 命令拦截 | Codex Rules / 权限 profile |
 | 事件脚本 | Codex Hooks |
 | 外部工具 | MCP 或 Plugin |
-| 周期任务 | Automations |
+| 周期任务 | Scheduled tasks（定时任务，桌面/网页端创建） |
 | 并行角色 | Subagents / `.codex/agents` |
 
 ### 第 3 步：先迁低风险流程
@@ -380,7 +413,9 @@
 
 ## 参考
 
-- Codex 官方文档：<https://developers.openai.com/codex>
+- Codex 官方文档（现行地址）：<https://learn.chatgpt.com/docs/cloud>（旧地址 <https://developers.openai.com/codex> 308 重定向至此；本文各表逐项核对于 2026-08-27）
+- Codex GitHub 集成与 `@codex` 触发：<https://learn.chatgpt.com/docs/third-party/github>
+- 官方 GitHub Action（CI 里跑 Codex）：<https://github.com/openai/codex-action>
 - Claude Code 官方文档：<https://docs.claude.com/en/docs/claude-code>
 - OpenCode 官网：<https://opencode.ai>（GitHub 仓库现为 <https://github.com/anomalyco/opencode>，旧地址 `sst/opencode` 会 301 重定向）
 - 安装 Codex 见 `01-安装与配置.md`

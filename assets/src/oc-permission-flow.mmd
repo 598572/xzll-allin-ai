@@ -1,0 +1,17 @@
+flowchart LR
+    classDef default fill:#ffffff,stroke:#111111,stroke-width:2px,color:#111111,font-size:20px
+    classDef block fill:#f2f2f2,stroke:#111111,stroke-width:2px,color:#111111
+
+    START(("工具调用<br/>read · edit · bash<br/>glob · grep · task …"))
+    START --> PARSE["解析成匹配对象<br/>bash 解析后的命令<br/>文件路径 · glob · 正则"]
+    PARSE --> MATCH["逐条匹配 permission 规则<br/>* 任意字符 · ? 恰好 1 字符<br/>最后匹配的规则胜出"]
+    MATCH --> LAST{"规则动作"}
+    LAST -->|"allow"| ALLOW["自动执行<br/>不问你"]
+    LAST -->|"ask"| ASK["弹窗问你<br/>三选项：once · always · reject"]
+    LAST -->|"deny"| DENY["直接拦截<br/>--auto 也拦 · CI 安全兜底"]
+    MATCH -.->|"无规则命中"| DEF["回落到键的默认值<br/>read 默认 allow · .env 类默认 deny<br/>external_directory 默认 ask<br/>doom_loop 默认 ask"]
+
+    style START fill:#ffffff,stroke:#111111,stroke-width:4px
+    style MATCH fill:#fafafa,stroke:#111111,stroke-width:3px
+    style DENY fill:#f2f2f2,stroke:#111111,stroke-width:3px
+    style DEF fill:#fafafa,stroke:#777777,stroke-width:1.5px

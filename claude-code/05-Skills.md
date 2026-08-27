@@ -4,7 +4,7 @@
 >
 > ← 回 [02-组件总览](./02-组件总览.md) | 完整命令见 [12-命令速查表](./12-命令速查表.md) | 命令对比见 [04-Commands](./04-Commands.md)
 >
-> 对照 [code.claude.com/docs/zh-CN/skills](https://code.claude.com/docs/zh-CN/skills)（+ [`/skills/configuring-skills`](https://code.claude.com/docs/zh-CN/skills/configuring-skills)）核实，2026-07-08。CC 版本以官方为准。
+> 对照 [code.claude.com/docs/en/skills](https://code.claude.com/docs/en/skills)（原 slash-commands 页已并入此页；自定义命令与 skill 同机制）核实，核实日期 **2026-08-27**。CC 版本以官方为准。
 
 **① 一句话**：把你反复要 AI 做的「多步流程」（比如「审查这次改动」「按公司模板写 commit message」）写成一个 `SKILL.md` 文件，AI 会在合适时机自动调用，你也可以 `/skill-name` 手动触发——相当于给 AI 装「技能包」。
 
@@ -33,24 +33,29 @@ description: 检查当前未提交的改动并标出风险。用户问「我改�
 
 **④ `SKILL.md` frontmatter 字段速查**：
 
+> 全部字段可选，仅 `description` 推荐写。布尔字段 v2.1.218 起还认 `yes/no/on/off/1/0`。Skills 遵循 [Agent Skills](https://agentskills.io) 开放标准——离开 CC 分发（claude.ai 上传、Skills API、`package_skill.py` 打包）时只认 6 个标准字段：`name`、`description`、`license`、`compatibility`、`metadata`、`allowed-tools`，多一个键直接报错。
+
 | 字段 | 必填 | 作用 |
 |---|---|---|
-| `name` | 否 | 显示名（默认取目录名；`/` 命令名始终来自目录/文件路径，不被此字段改写） |
-| `description` | 推荐 | **AI 靠它判断何时自动激活**；与 `when_to_use` 合计在技能清单里截断到 **1536 字符**，要把核心触发场景写在最前 |
+| `name` | 否 | 显示名（个人/项目级默认取目录名，`/` 命令名始终来自目录名；**插件级 skill 里 `name` 会替换命令最后一段**：`name: fancy` → `/my-plugin:fancy`，裸 `/fancy` 不撞名时也能用） |
+| `description` | 推荐 | **AI 靠它判断何时自动激活**；与 `when_to_use` 合计在技能清单里截断到 **1536 字符**，要把核心触发场景写在最前；不写则取正文第一段 |
 | `when_to_use` | 否 | 补充触发短语/示例请求，追加到 description |
-| `allowed-tools` | 否 | 该 skill 激活期间免确认可用工具（空格或逗号分隔，或 YAML 列表） |
-| `disallowed-tools` | 否 | 该 skill 激活期间临时移除的工具（下一条消息后恢复） |
-| `model` | 否 | 强制模型（`opus`/`sonnet`/`haiku`/`fable`/`inherit`） |
+| `allowed-tools` | 否 | 该 skill 激活期间免确认可用工具（空格或逗号分隔，或 YAML 列表）；授予的权限你发下一条消息就清空，再次调用才重新生效。可配合 `${CLAUDE_SKILL_DIR}` 写成 `Bash(${CLAUDE_SKILL_DIR}/scripts/render.sh *)` 让自带脚本免确认 |
+| `disallowed-tools` | 否 | 该 skill 激活期间临时移除的工具（下一条消息后恢复）；同 deny 规则一样不能移走 `EndConversation` |
+| `model` | 否 | 强制模型（`opus`/`sonnet`/`haiku`/`fable`/`inherit`）；只对本轮生效、不写入设置。配 `context: fork` 时是分叉子代理的模型 |
 | `effort` | 否 | 覆盖 effort（`low`/`medium`/`high`/`xhigh`/`max`） |
-| `disable-model-invocation` | 否 | `true` 时禁止自动激活，只能手动 `/`（v2.1.196+ 连定时任务也不会触发） |
-| `user-invocable` | 否 | `false` 时从 `/` 菜单隐藏（默认 `true`） |
+| `disable-model-invocation` | 否 | `true` 时禁止自动激活，只能手动 `/`（v2.1.196+ 连定时任务也不会触发；也不允许被子代理 `skills` 字段预载） |
+| `user-invocable` | 否 | `false` 时从 `/` 菜单隐藏且你打 `/name` 不会跑（默认 `true`） |
 | `argument-hint` | 否 | `/` 补全时的参数提示 |
 | `arguments` | 否 | 命名位置参数（如 `[issue, branch]`，对应 `$issue` `$branch`） |
 | `context` | 否 | 设为 `fork` 时在独立子代理上下文运行 |
 | `agent` | 否 | 配合 `context: fork` 指定代理类型（`Explore`/`Plan`/`general-purpose`/自定义） |
-| `paths` | 否 | glob 限定自动激活的文件范围 |
-| `hooks` | 否 | 仅在该 skill 生命周期内生效的 hooks |
-| `shell` | 否 | `bash`（默认）或 `powershell`（Windows 内联命令） |
+| `background` | 否 | 仅配 `context: fork` 有效；`false` 时本轮等子代理结果再继续（默认后台跑）。需 v2.1.218+ |
+| `paths` | 否 | glob 限定自动激活的文件范围（逗号分隔字符串或 YAML 列表） |
+| `hooks` | 否 | 调用时注册、**会话剩余时间一直生效**的 hooks（支持 `once: true` 只跑一次自卸载） |
+| `shell` | 否 | `` !`cmd` `` 注入命令用什么跑：`bash`（默认）或 `powershell` |
+| `metadata` | 否 | 自由 YAML 键值对，给自家工具链读的（目录字段、entitlement 等），CC 本身不看 |
+| `license` / `compatibility` | 否 | Agent Skills 标准字段；CC 收下但不处理（compatibility 最长 500 字符） |
 
 **⑤ Skill vs Command 怎么选**：
 
@@ -74,6 +79,7 @@ description: 检查当前未提交的改动并标出风险。用户问「我改�
 | `/batch` | 大改拆成 **5~30 个 worktree 隔离子代理，每个开 PR** | 子代理 + worktree 的打包用法（详见 [08-Subagent.md](./08-Subagent.md)） |
 | `/debug` | 系统化排错（先复现、再定位、再修） | — |
 | `/claude-api` | Claude API / Anthropic SDK 参考（模型 id、定价、参数、流式、tool use、MCP、caching、token 计数） | 涉及 Claude/Anthropic 名字时先读它再答，别凭记忆 |
+| `/doctor` | 配置体检：重复安装、PATH、解析不了的 settings、没用的 skills/MCP/plugin 相对上下文成本、慢 hook；先报发现、确认后才改 | v2.1.205 起是捆绑 skill；`disableBundledSkills` 关其它捆绑 skill 时 **`/doctor` 仍保留**（要用 `skillOverrides` 设 `"doctor": "off"` 才藏） |
 | `/run` | 启动并驱动本项目的 app，看改动是否真生效 | 需 **v2.1.145+** |
 | `/verify` | 构建并运行 app，确认代码改动按预期工作（不止回退到测试/类型检查） | 需 **v2.1.145+** |
 | `/run-skill-generator` | 教 `/run`、`/verify` 怎么构建/启动你的项目（每个项目跑一次；构建或启动流程变了再跑） | 需 **v2.1.145+** |
@@ -178,8 +184,10 @@ description: 检查当前未提交的改动并标出风险。用户问「我改�
 - **`description` 太模糊会激活不准**——别只写「代码注释工具」，要写「当用户要求添加注释或文档化代码时，自动为指定函数添加清晰中文注释」。
 - **SKILL.md 支持的字符串替换**：`$ARGUMENTS`（全部参数）、`$N`/`$ARGUMENTS[N]`（第 N 个，0-based）、`$name`（`arguments` 声明的命名参数）、`${CLAUDE_SKILL_DIR}`（skill 目录）、`${CLAUDE_PROJECT_DIR}`（项目根，v2.1.196+）、`${CLAUDE_SESSION_ID}`、`${CLAUDE_EFFORT}`。其中 `${CLAUDE_SKILL_DIR}` 最常用——引用同目录脚本/模板用它，跨平台稳定。
 - **改 frontmatter 立即生效**（热加载），改正文要等下次对话或 `/compact` 后生效。
-- **Skill 太大影响加载**，单个 `SKILL.md` 建议 < 1000 行；超了就拆 `scripts/` 和 `reference.md`（按需读取，省 token）。
+- **Skill 太大影响加载**，单个 `SKILL.md` 建议 < **500 行**（官方建议）；超了就拆 `scripts/` 和 `reference.md`（按需读取，省 token）。
 - **多个 Skill 触发场景重叠会冲突**，每个 Skill 用独特的 description。
+- **monorepo 子包可自带 skill**：CC 读了/改了 `packages/frontend/` 下文件，才加载该目录 `.claude/skills/` 里的 skill；同名时子包那个显示为目录限定名 `apps/web:deploy`——打 `/deploy` 跑根的那个，打 `/apps/web:deploy` 显式跑子包的。
+- **claude.ai 上启用的 skill 可同步到本机**：`CLAUDE_CODE_SYNC_SKILLS=1 claude -p "list skills"` 会下载到 `~/.claude/skills/synced/` 并留在磁盘；名字撞内置命令/捆绑 skill 的直接跳过不装。Cowork/云会话默认就加载你 claude.ai 账号启用的 skill。
 
 > **最佳实践**：渐进式披露三层——YAML 元数据常驻内存（极小）→ Markdown Body 激活时加载 → scripts/templates 按需读取。脚本输出用标准 JSON（`{ "success": true, "data": {...} }`），方便 Claude 解析。
 >

@@ -4,7 +4,7 @@
 >
 > ← 回 [02-组件总览](./02-组件总览.md) | 完整命令见 [12-命令速查表](./12-命令速查表.md)
 >
-> 对照 [code.claude.com/docs/zh-CN/hooks](https://code.claude.com/docs/zh-CN/hooks) 核实，核实日期 **2026-07-08**，CC 版本以官方为准。
+> 对照 [code.claude.com/docs/zh-CN/hooks](https://code.claude.com/docs/zh-CN/hooks) 核实，核实日期 **2026-08-27**，CC 版本以官方为准。
 
 **① 一句话**：Hooks 是「在 CC 执行特定动作的瞬间自动触发的处理器」——比如每次 CC 要跑 `Bash` 命令前，先过你的检查脚本，危险命令（`rm -rf /`）直接拦下。
 
@@ -41,6 +41,20 @@
 
 `.claude/hooks/block-rm.sh` 读 stdin 上的 JSON，发现命令含 `rm -rf` 就返回 `permissionDecision: deny`。从此 CC 想跑 `rm -rf` 会被硬拦。脚本要 `chmod +x`。
 
+## Hook 配在哪（作用域速查）
+
+| 位置 | 作用域 | 能共享吗 |
+|---|---|---|
+| `~/.claude/settings.json` | 本机所有项目 | 否 |
+| `.claude/settings.json` | 单个项目 | 是，可提交 Git |
+| `.claude/settings.local.json` | 单个项目 | 否（CC 写入时自动 gitignore） |
+| 托管策略（managed policy） | 全组织 | 是，管理员控 |
+| 插件 `hooks/hooks.json` | 插件启用处 | 是，随插件分发 |
+| Skill frontmatter `hooks:` | skill 被调用后的本会话 | 是，写在 SKILL.md 里 |
+| Subagent frontmatter `hooks:` | 该 subagent 运行期间 | 是，写在 agent 文件里 |
+
+> **我的推荐**：个人惯性用 `~/.claude/settings.json`，团队约束用项目 `.claude/settings.json` 提交 Git，跟着能力走用 Skill/Subagent frontmatter。`/hooks` 菜单只读，能看每个事件配了啥、来源是谁（User/Project/Local/Plugin/Session/Built-in），改配置还是改 JSON。
+
 ## 五种处理器 type（hook 执行什么）
 
 `type` 字段决定 hook 怎么跑。**生产环境优先用 `command`（稳定）；要 LLM 判断 / 读文件检查时再上 `prompt` / `agent`。**
@@ -53,7 +67,7 @@
 | `prompt` | 发提示给快速模型（默认 Haiku）做单轮 yes/no 判断 | 实验性 / 30s | 「该不该让它停」「提示是否合规」 |
 | `agent`（实验性） | 生成 subagent，能用 Read/Grep/Glob 查文件后返回判断 | 实验性 / 60s | 要看实际文件 / 测试输出才能判的复杂条件 |
 
-> `command` / `http` / `mcp_tool` 默认 600s；`prompt` 默认 30s；`agent` 默认 60s。`UserPromptSubmit` 把前三个压到 30s，`MessageDisplay` 压到 10s。**单位统一是秒**（http 也是秒，不是毫秒）。
+> `command` / `http` / `mcp_tool` 默认 600s；`prompt` 默认 30s；`agent` 默认 60s。`UserPromptSubmit` 把前三个压到 30s，`MessageDisplay` 压到 10s；`SessionEnd` 全事件**共享 1.5 秒预算**（单 hook 设了更长 timeout 会抬到该值，最高 60s）。**单位统一是秒**（http 也是秒，不是毫秒）。
 
 **MCP 工具 hook 字段**（`type: "mcp_tool"`）：
 
@@ -66,6 +80,8 @@
 注意：`SessionStart` / `Setup` 通常在 MCP 服务器连完前就触发，这两个事件上的 mcp_tool hook 首次跑容易「未连接」报错。
 
 **prompt / agent hook 字段**：`prompt`（必填，用 `$ARGUMENTS` 占位 hook 输入 JSON）、`model`（可选，默认快速模型）。LLM 返回 `{"ok": true/false, "reason": "..."}`，`ok:false` 等价于阻止。agent 比 prompt 多了多轮工具访问（最多 50 轮）。
+
+> **v2.1.210 起的 `continueOnBlock`**：`PreToolUse` / `PostToolUse` 上的 prompt hook 返回 `ok:false` 时，**默认直接结束本轮**、reason 以警告行亮给你；要让它把 reason 回喂给 Claude、让它调整后继续干，给 hook 加 `"continueOnBlock": true`。v2.1.210 之前是默认回喂继续的，升级后行为变了别踩。agent hook 不需要这个字段——它天生按 continueOnBlock 处理。
 
 ## 全部 Hook 事件表（30+ 个，按生命周期）
 
@@ -97,13 +113,16 @@
 | | `TeammateIdle` | agent team 队友即将空闲 | 是 | exit 2 让队友继续 |
 | **环境 / 配置** | `ConfigChange` | 会话期间配置文件改动 | 是（`policy_settings` 例外） | `decision:"block"` |
 | | `CwdChanged` | 工作目录变化（Claude 跑了 `cd`） | 否 | `watchPaths` 动态设监视列表 |
+| | `DirectoryAdded` | 会话中途新增工作目录（`/add-dir` 或 SDK `register_repo_root`） | 否 | 无（审计） |
 | | `FileChanged` | 监视的磁盘文件改动 | 否 | `watchPaths` 动态更新 |
 | | `WorktreeCreate` | `claude --worktree` 或 subagent `isolation:"worktree"` | 是（任何非零退出都中止） | 返回新建 worktree 绝对路径 |
 | | `WorktreeRemove` | worktree 被移除（退出 / subagent 结束） | 否 | 清理副作用 |
 | **MCP 引出** | `Elicitation` | MCP 服务器在工具调用中请求用户输入 | 是 | `action`：accept/decline/cancel + `content` |
 | | `ElicitationResult` | 用户回应 MCP 引出后、回包发回服务器前 | 是 | `action` 覆盖用户响应 |
 
-> **不是所有事件都支持五种 type**。支持全部五种的：`PreToolUse` / `PostToolUse` / `PostToolUseFailure` / `PostToolBatch` / `PermissionRequest` / `PermissionDenied` / `Stop` / `SubagentStop` / `UserPromptSubmit` / `UserPromptExpansion` / `TaskCreated` / `TaskCompleted` / `TeammateIdle`。仅支持 `command` / `http` / `mcp_tool` 的：`ConfigChange` / `CwdChanged` / `FileChanged` / `Notification` / `InstructionsLoaded` / `PreCompact` / `PostCompact` / `SessionEnd` / `StopFailure` / `SubagentStart` / `Elicitation` / `ElicitationResult` / `WorktreeCreate` / `WorktreeRemove`。`SessionStart` / `Setup` 只支持 `command` / `mcp_tool`（不支持 http / prompt / agent）。
+> **不是所有事件都支持五种 type**。支持全部五种的：`PreToolUse` / `PostToolUse` / `PostToolUseFailure` / `PostToolBatch` / `PermissionRequest` / `PermissionDenied` / `Stop` / `SubagentStop` / `UserPromptSubmit` / `UserPromptExpansion` / `TaskCreated` / `TaskCompleted` / `TeammateIdle`。仅支持 `command` / `http` / `mcp_tool` 的：`ConfigChange` / `CwdChanged` / `DirectoryAdded` / `FileChanged` / `Notification` / `InstructionsLoaded` / `PreCompact` / `PostCompact` / `SessionEnd` / `StopFailure` / `SubagentStart` / `Elicitation` / `ElicitationResult` / `WorktreeCreate` / `WorktreeRemove`。`SessionStart` / `Setup` 只支持 `command` / `mcp_tool`（不支持 http / prompt / agent）。
+
+> **Notification 的 matcher 就是通知类型**：`permission_prompt`（等你批权限约 6 秒）、`idle_prompt`（回完等约 60 秒）、`auth_success`（鉴权完成）、`elicitation_*`（MCP 引出对话框系列）、`agent_needs_input` / `agent_completed`（代理视图的后台会话，v2.1.198+）、`quota_auto_resume_*`（用量限额自动续跑系列，v2.1.234+）。最常用的桌面弹窗 hook 直接配 `matcher: ""` 全匹配。
 
 ## matcher：三套匹配规则（按字符分流）
 
@@ -112,7 +131,7 @@
 | matcher 值 | 当成什么 | 例子与坑 |
 |---|---|---|
 | `"*"` / `""` / 省略 | 全匹配 | 每次事件都触发 |
-| **只含**字母 / 数字 / `_` / `-` / 空格 / `,` / `|` | 精确字符串，或由 `\|` / `,` 分隔的精确列表 | `Bash` 只匹配 Bash；`Edit\|Write` 匹配二者；`code-reviewer` 只匹配该 agent（连字符精确匹配需 **v2.1.195+**，更早版本当未锚定正则，会误伤 `senior-code-reviewer`，旧版写 `^code-reviewer$`） |
+| **只含**字母 / 数字 / `_` / `-` / 空格 / `,` / `|` | 精确字符串，或由 `\|` / `,` 分隔的精确列表 | `Bash` 只匹配 Bash；`Edit\|Write` 匹配二者（`Edit, Write` 等价，逗号分隔 v2.1.191+）；`code-reviewer` 只匹配该 agent（连字符精确匹配需 **v2.1.195+**，更早版本当未锚定正则，会误伤 `senior-code-reviewer`，旧版写 `^code-reviewer$`） |
 | 含任何其他字符 | **JavaScript 正则，未锚定** | `^Notebook` 匹配 Notebook 开头；`mcp__memory__.*` 匹配 memory 服务器所有工具。**坑**：`Edit.*` 也会匹配 `NotebookEdit`，要全串匹配写 `^Edit$` |
 
 **匹配 MCP 工具**：工具名形如 `mcp__<server>__<tool>`。要匹配某服务器全部工具**必须加 `.*`**——`mcp__memory` 只含精确字符会按精确串比，啥都匹配不上；写 `mcp__memory__.*` 才对。
@@ -221,7 +240,7 @@ SessionStart 除了通用字段和 `additionalContext`，还能返回这些事�
 | `watchPaths` | 绝对路径数组，本会话期间监视 `FileChanged` |
 | `reloadSkills` | `true` 时让 CC 在 SessionStart hook 跑完后**重扫 skill / 命令目录**——hook 现装的 skill 同会话就能用 |
 
-matcher 值对应会话启动方式：`startup` / `resume` / `clear` / `compact`。
+matcher 值对应会话启动方式：`startup` / `resume` / `clear` / `compact` / `fork`（分叉子代理/`context: fork` 也走 SessionStart）。
 
 ## 异步 hook（不阻塞 Claude）
 
@@ -268,12 +287,16 @@ Windows 上单条 hook 可设 `"shell": "powershell"` 直接走 PowerShell（不
 
 ## 踩坑 / 注意
 
-- **timeout 默认值按 type 分**：command/http/mcp_tool 默认 **600 秒**，prompt 默认 **30 秒**，agent 默认 **60 秒**；`UserPromptSubmit` 把 command/http/mcp_tool 压到 30s，`MessageDisplay` 压到 10s。简单检查设 5-10s、格式化 30s、完整测试 120s；超了 CC 会杀进程。
+- **timeout 默认值按 type 分**：command/http/mcp_tool 默认 **600 秒**，prompt 默认 **30 秒**，agent 默认 **60 秒**；`UserPromptSubmit` 把 command/http/mcp_tool 压到 30s，`MessageDisplay` 压到 10s，`SessionEnd` 全体共享 1.5 秒预算。简单检查设 5-10s、格式化 30s、完整测试 120s；超了 CC 会杀进程。
 - **matcher 大小写敏感**：`"write"` 错、`"Write"` 对。
 - **`Edit.*` 会误伤 `NotebookEdit`**——含非字母数字等字符就走未锚定正则，要全串匹配用 `^Edit$`。
 - **要阻止必须 exit 2**：exit 1 / exit 3 都是非阻止错误，工具照样跑。
 - **PostToolUse Hook 无法向用户输出**——CC 只显示「Hook 执行成功」，要调试就写日志文件，别指望 `print` 进界面。但 PostToolUse 能用 `updatedToolOutput` 改 Claude 看到的工具结果。
 - **`CLAUDE_PROJECT_DIR` 是最可靠的环境变量**（项目根绝对路径）；`session_id` 等数据在 stdin JSON 里、不在环境变量里。
+- **`updatedInput` 有竞态**：多个 PreToolUse hook 都想改工具入参，**最后跑完的生效**——hook 并行执行、顺序不定，别让两个 hook 改同一个入参。
+- **Stop hook 连续拦 8 次会被 CC 强制放行**：本轮无进展时 CC 直接 override。要在脚本里读到 `stop_hook_active: true` 就 `exit 0`；真需要更多轮，调大 `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`。
+- **hook 输出不以 `{` 开头时 JSON 被当纯文本忽略**：shell 型 hook 会 source 你的 profile，profile 里若有无条件 `echo`，输出被前缀污染、解析直接失败且静默。把 profile 的 echo 包进 `[[ $- == *i* ]]` 只在交互 shell 跑。
+- **shell 型 vs exec 型**：默认 hook 走 `sh -c`（Windows 上 Git Bash 或 PowerShell）；加 `"args": []` 切 exec 型直接 spawn 脚本，免 shell 转义、profile 污染这类坑。
 - **macOS/Linux 脚本必须 `chmod +x`**；Windows 中文乱码在脚本开头加 `sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')`。
 - **Hook 先测试再启用**——配错的 Hook 会把每次工具调用都拦下，整场会话卡死。开发期用 `--debug-file` 多看日志，确认稳定再上线。
 - **团队共享**：`.claude/settings.json` 和 `.claude/hooks/` 加进 Git，但要保证脚本里不硬编码密码。

@@ -4,11 +4,11 @@
 >
 > ← 回 [02-组件总览](./02-组件总览.md) | 完整命令见 [12-命令速查表](./12-命令速查表.md) | CC 的 Hooks 见 [../claude-code/07-Hooks.md](../claude-code/07-Hooks.md)
 >
-> 基于 [opencode.ai/docs](https://opencode.ai/docs) 核实（核实日期 2026-07-06），版本以官方为准。
+> 基于 [opencode.ai/docs/plugins](https://opencode.ai/docs/plugins/) 核实（核实日期 2026-08-27），版本以官方为准。
 
 **是什么**：用 JS/TS 模块（npm 包或本地文件）**扩展 OpenCode 行为**的机制，能 hook 进各种事件（chat 开始、工具调用前后、permission 判断等）改默认行为。官网 plugins 页：「Plugins allow you to extend OpenCode by hooking into various events and customizing behavior」。
 
-**为什么需要**：MCP 是「给 AI 加工具」，Plugin 是「给 OpenCode 这个程序本身加行为」——比如自动记录每次会话到 Helicone 做可观测、发 Slack 通知、自定义 permission 决策逻辑。对应 Claude Code 的 Hooks，但 OpenCode 的 Plugin 是独立 npm 包，更工程化。
+**什么时候用**：想在每次会话结束弹个系统通知、想把工具调用日志全量记到公司监控、想在 AI 碰到 `.env` 前拦一道——这些 MCP 干不了（MCP 是「给 AI 加工具」），Plugin 干（「给 OpenCode 这个程序本身加行为」）。对应 Claude Code 的 Hooks，但 OpenCode 的 Plugin 是独立 npm 包，更工程化。
 
 **两种加载方式**：
 
@@ -24,6 +24,8 @@
   "plugin": ["opencode-helicone-session", "opencode-wakatime", "@my-org/custom-plugin"]
 }
 ```
+
+不想手改配置，直接 `opencode plugin <module>`（别名 `opencode plug`）装现成插件，它会自动更新 `opencode.json`。
 
 **npm 包安装与缓存**：启动时用 Bun 自动装，缓存在 `~/.cache/opencode/node_modules/`。本地插件要用外部包时，在配置目录加 `package.json`，OpenCode 启动跑 `bun install`：
 
@@ -75,6 +77,8 @@ export const CustomToolsPlugin: Plugin = async (ctx) => {
 }
 ```
 
+> **重名优先级**：插件自定义工具若与内置工具同名，**插件工具优先**（覆盖内置）。想给某个工具加前/后处理，用同名包装是个省事套路。
+
 **hook 事件类型速查**（按类别，官网 plugins 页 Events 段）：
 
 | 类别 | 事件 |
@@ -102,5 +106,7 @@ export const CustomToolsPlugin: Plugin = async (ctx) => {
 - 同名同版本 npm 包只装一次；本地与名称相似的 npm 插件**分别独立加载**（不会去重）。
 
 **最佳实践**：Plugin 是 OpenCode 的「进阶出口」——MCP / Skill / Command 能解决的需求，优先用这三个；只有需要 hook OpenCode 内部事件（如 session.idle、permission.asked）才上 Plugin，避免把团队约定锁死在代码里。
+
+**按深浅抄作业**：小白先装现成 npm 插件（`opencode plugin opencode-wakatime` 这类）；进阶写一个 `tool()` 自定义工具（上面示例复制改改）；资深才去 hook `tool.execute.before` 做权限拦截——注意它抛错会直接阻止该工具执行，拦截逻辑别误伤正常调用。
 
 > 完整 plugin 安装 / 开发 / hook 事件清单见 [12-命令速查表](./12-命令速查表.md) 第 9 节。

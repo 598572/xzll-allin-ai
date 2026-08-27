@@ -4,7 +4,7 @@
 >
 > ← 回 [02-组件总览](./02-组件总览.md) | 完整命令见 [12-命令速查表](./12-命令速查表.md) | Skills 与 MCP 精选见 [13-Skills与MCP精选](./13-Skills与MCP精选.md)
 >
-> 对照 [code.claude.com/docs/zh-CN/mcp](https://code.claude.com/docs/zh-CN/mcp) 核实，核实日期 2026-07-08；CC 版本以官方为准。
+> 对照 [code.claude.com/docs/zh-CN/mcp](https://code.claude.com/docs/zh-CN/mcp) 核实，核实日期 **2026-08-27**；CC 版本以官方为准。
 
 **① 一句话**：MCP（Model Context Protocol）是一个开放协议，让 CC 能连外部工具和数据源——数据库、GitHub、Figma、Sentry、Notion……相当于给 AI 装「USB 口」，想接什么插什么。（2025 年 12 月 Anthropic 已把 MCP 捐给 Linux 基金会，成行业标准。）
 
@@ -49,11 +49,15 @@ claude mcp get notion
 | Project | 项目根 `.mcp.json` | 团队共享 | 是 |
 | User | `~/.claude.json` 全局 | 个人跨项目常用 | 否 |
 
+> **优先级完整链**：Local → Project → User → 插件提供 → claude.ai connectors（高 → 低）。同名服务器取最高优先级来源的**整条配置**，字段不合并；插件/connector 之间按端点匹配。
+
 **⑤ 踩坑 / 注意**：
 
 - **密钥绝不硬编码进 `.mcp.json`**——用 `${GITHUB_PERSONAL_ACCESS_TOKEN}` 引用环境变量，敏感配置放 Local 作用域。团队共享的 `.mcp.json` 里只放变量名，真值每人各自 export。
 - **`${VAR}` 不生效**多半是：变量名大小写错 / 没 `export` / 终端没重启。先在 shell 里 `echo $VAR` 验证。
 - **`claude mcp test` 和 `claude mcp restart` 不存在**——测试用 `claude mcp get <name>`，重启就退出 CC 重开。
+- **`.mcp.json` 里 `url` 漏写 `"type"` 会静默跳过**——带 `url` 但没写 `"type": "http"/"sse"/"ws"` 的条目被当成 stdio 服务器读，连不上也不报错、只是跳过；补上 `type` 就好。
+- **服务器名别用官方保留名**：`workspace`、`claude-in-chrome`、`computer-use`、`Claude Preview`、`Claude Browser` 注册不上；名字也只允许字母、数字、连字符、下划线。
 - **传输类型对包管理器**：Node 服务用 `npx -y`，Python 服务用 `uvx`（如 SQLite MCP）；别串。
 - **配大量 MCP 时注意上下文**：让低频的走默认 ToolSearch 懒加载（省 95% 上下文），只有高频核心 MCP 设 `"alwaysLoad": true`。
 - **调试 MCP** 用 `npx @modelcontextprotocol/inspector node ./dist/index.js`，访问 `http://127.0.0.1:6274` 看每个工具的请求/响应。
@@ -64,7 +68,7 @@ claude mcp get notion
 
 ## 四种传输方式对照
 
-> 对照 [code.claude.com/docs/zh-CN/mcp](https://code.claude.com/docs/zh-CN/mcp) 核实，核实日期 2026-07-08。
+> 对照 [code.claude.com/docs/zh-CN/mcp](https://code.claude.com/docs/zh-CN/mcp) 核实，核实日期 **2026-08-27**。
 
 | 传输方式 | 命令 | 推荐度 | 重连策略 | 备注 |
 |---|---|---|---|---|
@@ -90,7 +94,7 @@ CC 给生成的 stdio 服务器**进程环境**注入 `CLAUDE_PROJECT_DIR`（指
 
 ## OAuth 登录（远程 HTTP/SSE 服务器必经）
 
-> 对照 [code.claude.com/docs/zh-CN/mcp](https://code.claude.com/docs/zh-CN/mcp) 核实，核实日期 2026-07-08。
+> 对照 [code.claude.com/docs/zh-CN/mcp](https://code.claude.com/docs/zh-CN/mcp) 核实，核实日期 **2026-08-27**。
 
 很多云 MCP 服务器（Notion、Sentry、Slack 等）要 OAuth。CC 见到 `401`/`403` 就把该服务器标成「需认证」，从 v2.1.193 起启动时也通知。
 
@@ -113,18 +117,20 @@ CC 给生成的 stdio 服务器**进程环境**注入 `CLAUDE_PROJECT_DIR`（指
 | `authServerMetadataUrl` | 覆盖默认元数据发现（默认先查 RFC 9728 `/.well-known/oauth-protected-resource`，回退 RFC 8414 `/.well-known/oauth-authorization-server`）；URL 须 `https://` |
 | `scopes` | 固定授权范围（空格分隔字符串，如 `"channels:read chat:write"`）；若服务器公开 `offline_access` 会自动附加以支持令牌刷新 |
 
-## 超时配置（4 层）
+## 超时配置（6 层）
 
 | 层 | 配置 | 作用 | 默认 / 备注 |
 |---|---|---|---|
 | 1. 启动超时 | `MCP_TIMEOUT`（env） | MCP 服务器**启动**连接超时 | — |
 | 2. 单工具超时 | `.mcp.json` 条目 `timeout`（毫秒） | 每个工具调用的硬时钟上限；进度通知**不**延长它 | **< 1000 会被忽略**回退默认；HTTP/SSE 首字节预算至少 60s |
-| 3. 输出 token 上限 | `MAX_MCP_OUTPUT_TOKENS`（env） | 单个工具输出最大 token 数 | **默认 25000**；超 10000 会给警告；声明 `anthropic/maxResultSizeChars` 的工具走自己的上限（文本内容不受此变量约束） |
-| 4. 空闲超时 | `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`（env，毫秒） | 远程服务器工具调用若 N 分钟没响应/进度就中止 | v2.1.187+，**默认 5 分钟**；仅 HTTP/SSE/ws/claude.ai connector；stdio 不受限；设 `0` 关掉 |
+| 3. 全局工具超时 | `MCP_TOOL_TIMEOUT`（env） | 所有 MCP 工具调用的全局上限，单服务器 `timeout` 盖掉它 | 默认约 28 小时（形同无上限）；值 ≥60s 会抬高 HTTP/SSE 首字节预算 |
+| 4. 输出 token 上限 | `MAX_MCP_OUTPUT_TOKENS`（env） | 单个工具输出最大 token 数 | **默认 25000**；超 10000 会给警告；声明 `anthropic/maxResultSizeChars` 的工具走自己的上限（文本内容不受此变量约束） |
+| 5. 空闲超时 | `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`（env，毫秒） | 工具调用若 N 分钟没响应/进度就中止 | v2.1.187+，**默认 5 分钟**（HTTP/SSE/ws/connector），**stdio 默认 30 分钟**；设 `0` 关掉 |
+| 6. 自动后台化 | `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS`（env，毫秒） | 主会话里长时间跑的 MCP 调用自动挪后台，不卡当前对话 | 默认 2 分钟；设 `0` 关掉（`CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` 一并关） |
 
 ## ToolSearch（懒加载，默认开启）
 
-> 对照 [code.claude.com/docs/zh-CN/mcp](https://code.claude.com/docs/zh-CN/mcp) 核实，核实日期 2026-07-08。
+> 对照 [code.claude.com/docs/zh-CN/mcp](https://code.claude.com/docs/zh-CN/mcp) 核实，核实日期 **2026-08-27**。
 
 默认 MCP 工具**懒加载**——启动只加载工具名和服务器说明，Claude 用搜索工具按需发现相关工具（省上下文）。CC 不限工具数，实际限是上下文窗口。
 
@@ -146,7 +152,7 @@ CC 给生成的 stdio 服务器**进程环境**注入 `CLAUDE_PROJECT_DIR`（指
 
 ## `headersHelper`（企业 SSO / Kerberos / 短期令牌）
 
-> 对照 [code.claude.com/docs/zh-CN/mcp](https://code.claude.com/docs/zh-CN/mcp) 核实，核实日期 2026-07-08。
+> 对照 [code.claude.com/docs/zh-CN/mcp](https://code.claude.com/docs/zh-CN/mcp) 核实，核实日期 **2026-08-27**。
 
 服务器用 OAuth 以外的认证（Kerberos、短期令牌、内部 SSO）时，用 `headersHelper` 在**每次连接**时跑命令生成请求头（v2.1.195+，所有传输类型；插件服务器要求 v2.1.195+）。
 

@@ -1,34 +1,37 @@
 # Obsidian + MCP + RAG：把 vault 变成 AI 知识库
 
-> 配合各 MCP server 的 GitHub README + 官方文档核实，核实日期 2026-07。MCP 生态更新极快，配置以仓库 README 最新版为准。
+> 配合各 MCP server 的 GitHub README + 官方文档核实，核实日期 2026-08-27。MCP 生态更新极快，配置以仓库 README 最新版为准。
 
-本篇是 Obsidian 和本仓库的 OpenCode/Claude Code 章节的**最强连接点**：通过 MCP，让 CC/OC 直接读写你的 vault；通过 RAG，让 vault 变成可问答的 AI 知识库。
+你已经把 Obsidian 用起来了，现在想让 Claude Code / OpenCode 直接读你的笔记，甚至让整库能被问答——这是这篇要解决的。它是 Obsidian 和本仓库 OpenCode/Claude Code 章节的**最强连接点**：通过 MCP，让 CC/OC 直接读写你的 vault；通过 RAG，让 vault 变成可问答的 AI 知识库。
+
+**这篇怎么读**：只想让 CC 读笔记，看 ③ 路线 A 抄配置就够（5 分钟跑通）；要对比所有 MCP server 再选型，看 ②；RAG 的 chunking / embedding 选型 / 索引格式 / 排错细节在 [05-RAG深度](./05-RAG深度.md)，这篇只给方案级结论，不重复展开。
 
 ## ① 三个关键结论（先记住）
 
-1. **Local REST API v4.0+ 自带 MCP 端点**——不再需要任何第三方 bridge。这是 2025 年以来的范式转移：过去所有「Obsidian MCP server」本质都是这个 REST API 的桥，现在桥被官方收编进了插件本体（[coddingtonbear/obsidian-local-rest-api](https://github.com/coddingtonbear/obsidian-local-rest-api)）。
+1. **Local REST API 插件自带 MCP 端点**（v4.0 起内置，现版 **v5.1.0**，2026-08-01 发布）——不再需要任何第三方 bridge。这是 2025 年以来的范式转移：过去所有「Obsidian MCP server」本质都是这个 REST API 的桥，现在桥被官方收编进了插件本体（[coddingtonbear/obsidian-local-rest-api](https://github.com/coddingtonbear/obsidian-local-rest-api)）。注意版本配套：5.0.0/5.0.1 曾要求当时还是 catalyst 抢先版的 Obsidian 1.13.1，5.0.2 一度下探到 1.8.7；如今 Obsidian 1.13 已全量公开，当前 5.1.0 要求 ≥1.13.1，直接升本体即可。
 2. **Copilot v4 原生集成 OpenCode / Claude Code / Codex**——Obsidian 不再只是「被 CC 读的客体」，而是 CC 的**宿主**。这是本仓库的 OpenCode/Claude Code 章节与 Obsidian 的天然桥梁。
 3. **`mark3dlabs/obsidian-mcp` 不存在**——多路搜索（GitHub / smithery）查无此仓库，应为记忆错误。真正主流的 MCP server 见 ②。
 
-## ② Obsidian MCP server 对比（核实存在性，2026-07）
+## ② Obsidian MCP server 对比（核实存在性，2026-08）
 
 | 仓库 / 形态 | 能力 | 前置 | 链接 |
 |---|---|---|---|
-| **coddingtonbear/obsidian-local-rest-api**（v4.0+，**官方 MCP 内置**） | 从 OpenAPI spec 动态生成 MCP tools：搜索/读/写 note、管理 tag、命令面板；16 个内置 tool | 无（插件本体，自签证书） | [GitHub](https://github.com/coddingtonbear/obsidian-local-rest-api) |
-| **cyanheads/obsidian-mcp-server**（npm/bun，TS） | **14 Tools + 3 Resources**：读/写/精改 note、tag、frontmatter、BM25 Omnisearch、JSONLogic、命令面板、folder 权限、human-in-the-loop 删确认；STDIO + Streamable HTTP + Docker + JWT/OAuth | Local REST API 插件 v4.0+ | [GitHub](https://github.com/cyanheads/obsidian-mcp-server) |
-| **MarkusPfundstein/mcp-obsidian**（uvx Python） | 7 个 tool：`list_files_in_vault/dir`、`get_file_contents`、`search`、`patch/append_content`、`delete_file` | Local REST API 插件 + API key | [GitHub](https://github.com/MarkusPfundstein/mcp-obsidian) |
-| **aaronsb/obsidian-mcp-plugin**（社区插件 "Semantic Notes Vault MCP"） | **8 个语义 tool 组**：vault/edit/view/graph/workflow/dataview/bases/system；强调**知识图谱遍历**而非单文件；多 vault 端口隔离 | 无外部进程（插件内嵌 HTTP server） | [GitHub](https://github.com/aaronsb/obsidian-mcp-plugin) |
-| **jacksteamdev/obsidian-mcp-tools**（社区插件） | vault 读、semantic search、Templater 模板执行 | Local REST API（必）；Smart Connections + Templater（推荐） | [GitHub](https://github.com/jacksteamdev/obsidian-mcp-tools) |
+| **coddingtonbear/obsidian-local-rest-api**（现版 v5.1.0，**官方 MCP 内置**，需 Obsidian ≥1.13.1） | 从 OpenAPI spec 动态生成 MCP tools：搜索/读/写 note、管理 tag、命令面板；16 个内置 tool（5.x 起：去掉 periodic notes 工具、新增 `vault_copy`）；开放扩展接口供其他插件挂自定义路由和 MCP tools | 无（插件本体，自签证书） | [GitHub](https://github.com/coddingtonbear/obsidian-local-rest-api) |
+| **cyanheads/obsidian-mcp-server**（npm/bun，TS，现版 v3.5.0，Apache-2.0） | **14 Tools** + Resources：读/写/精改 note、tag、frontmatter、BM25 Omnisearch、JSONLogic、human-in-the-loop 删确认、正则 `replace_in_note`；STDIO + Streamable HTTP + Docker + JWT/OAuth；folder 级读写权限（`OBSIDIAN_READ_PATHS`/`WRITE_PATHS`、`OBSIDIAN_READ_ONLY` 总闸）。⚠️ 命令面板两个工具默认关，要 `OBSIDIAN_ENABLE_COMMANDS=true` 显式开。⚠️ 兼容 Local REST API v4.0.0–v5.x（v6 出来前别盲升前置）；跑它要 Bun ≥1.3 或 Node ≥24 | Local REST API 插件 | [GitHub](https://github.com/cyanheads/obsidian-mcp-server) |
+| **MarkusPfundstein/mcp-obsidian**（uvx Python，注意拼写是 **Pfundstein**；Python ≥3.11） | 7 个 tool：`list_files_in_vault/dir`、`get_file_contents`、`search`、`patch_content`、`append_content`、`delete_file`。锁 `mcp` SDK `>=1.1.0,<2.0.0`（用的 1.x low-level Server API，装到 mcp 2.0 会 import 崩） | Local REST API 插件 + API key | [GitHub](https://github.com/MarkusPfundstein/mcp-obsidian) |
+| **aaronsb/obsidian-mcp-plugin**（官方目录名 "Semantic Notes Vault MCP"，MIT，2026-08 目录页显示下载 1.9 万） | **8 个语义 tool 组**：vault/edit/view/graph/workflow/dataview/bases/system；强调**知识图谱遍历**而非单文件；多 vault 端口隔离 | 无外部进程（插件内嵌 HTTP server，HTTP `:3001` / 自签 HTTPS `:3443`） | [GitHub](https://github.com/aaronsb/obsidian-mcp-plugin) · [目录页](https://community.obsidian.md/plugins/semantic-vault-mcp) |
+| **jacksteamdev/obsidian-mcp-tools**（社区插件） | ⚠️ **仓库已归档（archived），停止维护**——仅存量参考，不建议新装 | Local REST API（必）；Smart Connections + Templater（推荐） | [GitHub](https://github.com/jacksteamdev/obsidian-mcp-tools) |
 
 **选型**：
-- **最快跑通** → Local REST API v4.0+（无 bridge，原生）
+- **最快跑通** → Local REST API 内置 MCP（无 bridge，原生）
 - **最全功能 + 企业级权限/审计** → `cyanheads/obsidian-mcp-server`（folder 权限、Omnisearch、Docker）
-- **知识图谱语义导航** → `aaronsb/obsidian-mcp-plugin`（graph traversal）
-- **已在用 Smart Connections + Templater** → `jacksteamdev/obsidian-mcp-tools`
+- **知识图谱语义导航 / 把 Dataview、Bases 当 AI 接口** → `aaronsb/obsidian-mcp-plugin`（graph traversal + dataview/bases 工具组）
+
+> 官方注册表里 MCP 相关新面孔还有一批（2026-08 查目录）：ebullient 的 **Vault as MCP**（vault-as-mcp）、Sébastien Dubois 的 **REST and MCP server**（cli-rest-mcp）、allexcd 的 **MCP Vault Bridge**（mcp-vault-bridge）等——质量参差，装前看仓库活跃度。
 
 ## ③ MCP 配置示例（照 GitHub README）
 
-### 路线 A：Local REST API v4.0+ 原生 MCP（推荐，最简）
+### 路线 A：Local REST API 内置 MCP（v5.x 现行版，推荐，最简）
 
 前置：Obsidian 装 Local REST API 插件，复制 API key。
 
@@ -103,6 +106,8 @@ HTTP 模式：`MCP_TRANSPORT_TYPE=http OBSIDIAN_API_KEY=... bun run start:http`�
 
 ## ④ RAG / 向量方案对比
 
+> 这篇只给**方案级**选型结论；chunking 策略、embedding 选型大表、索引存储格式、召回调优与排错在 [05-RAG深度](./05-RAG深度.md)，两篇分开读、不重复。
+
 | 方案 | embedding 模型 | 本地/云 | 向量存储 | 链接 |
 |---|---|---|---|---|
 | **Smart Connections** | 默认本地（transformers.js / HuggingFace 经 `smart-embed-model` 适配器；可切 Jina-v2-small-2k） | 本地优先 | vault 内 `.smart-env/` 的 `.ajson`（可直接喂 ChatGPT） | [GitHub](https://github.com/brianpetro/obsidian-smart-connections) · [Smart Principles](https://smartconnections.app/smart-principles/) |
@@ -117,13 +122,16 @@ HTTP 模式：`MCP_TRANSPORT_TYPE=http OBSIDIAN_API_KEY=... bun run start:http`�
 
 ## ⑤ 端到端架构
 
+> 图里「RAG 增强层」两条路径的具体落地（模型选择、Ollama 命令、完整实配、排错表）见 [05-RAG深度](./05-RAG深度.md)。
+
 ```
 [Obsidian vault 本地 Markdown]
         │
         │ ① 插件层（三选一）
-        ├─ Local REST API v4.0+        ─→ 内置 MCP @ :27124/mcp（推荐）
+        ├─ Local REST API v5.x         ─→ 内置 MCP @ :27124/mcp（推荐）
         ├─ aaronsb/obsidian-mcp-plugin ─→ 内置 HTTP MCP @ :3001/mcp（语义图谱）
-        └─ Local REST API + 外挂 bridge ─→ cyanheads / MarkusPfundstein / jacksteamdev
+        └─ Local REST API + 外挂 bridge ─→ cyanheads（活跃）/ MarkusPfundstein
+                                             （jacksteamdev 已归档，别再选）
         │
         │ ② MCP 传输（stdio / Streamable HTTP）
         │
@@ -141,7 +149,7 @@ HTTP 模式：`MCP_TRANSPORT_TYPE=http OBSIDIAN_API_KEY=... bun run start:http`�
 ```
 
 **实战最小路径**（适合终端工作流读者）：
-1. Obsidian 装 Local REST API（v4.0+），复制 key
+1. Obsidian 升到 ≥1.13.1，装 Local REST API（v5.1.0），复制 key
 2. `claude mcp add --transport http obsidian https://127.0.0.1:27124/mcp --header "Authorization: Bearer <key>"`（配 `NODE_EXTRA_CA_CERTS` 信自签证书）
 3. 在 CC 里直接说「用 obsidian 工具搜我笔记里关于 X 的内容」→ CC 调 `obsidian_search_notes` → 拿原文当上下文 → 答
 
@@ -153,16 +161,18 @@ HTTP 模式：`MCP_TRANSPORT_TYPE=http OBSIDIAN_API_KEY=... bun run start:http`�
 
 1. **CC + MCP 直读 vault**（最轻量）：CC 在做项目时能 `@obsidian` 拉你的笔记当上下文——**把个人知识库变成项目的「长期记忆」**。例如接手一个存量项目时，CC 能直接搜你过去的项目复盘笔记。
 
-2. **Copilot v4 原生跑 CC/OC**（最强直连，2025 下半年起）：Copilot v4 把 **opencode、Claude Code、Codex** 当 agent 内嵌进 Obsidian，针对知识工作调优。来源：[obsidiancopilot.com/v4](https://www.obsidiancopilot.com/v4)、[Obsidian 论坛 Agent Client 插件](https://forum.obsidian.md/t/new-plugin-agent-client-bring-claude-code-codex-gemini-cli-inside-obsidian/108448)。
+2. **Copilot v4 原生跑 CC/OC**（v4.0.0 于 2026-08-11 正式发布）：Copilot v4 把 **Claude Code、Codex、opencode** 当 agent 内嵌进 Obsidian；**Agent Mode 已进免费开源核心**（BYOK），Plus 只锁 multi-agent 协作和发布等增强。来源：[obsidiancopilot.com/v4](https://www.obsidiancopilot.com/v4)、[v4.0.0 release notes](https://github.com/logancyang/obsidian-copilot/releases/tag/4.0.0)。
 
-3. **Agent Client 插件**（社区，MIT）：把 Claude Code / Codex / Gemini CLI / **OpenCode** / Qwen Code 等 ACP 兼容 agent 装进 Obsidian，加新 agent 只需单文件——与 OpenCode 终端工作流直接呼应。
+3. **Agent Client 插件**（社区，Apache-2.0，官方注册表下载已 24 万+）：把 Claude Code / Codex / Gemini CLI / **OpenCode**（预设 agent，走 `opencode acp`）/ Qwen Code 等 ACP 兼容 agent 装进 Obsidian 侧边栏——与 OpenCode 终端工作流直接呼应，详见 [06](./06-Local-REST-API实战与Agent-Client.md)。
 
-4. **`.mcp.json` 一致性**：CC 和 Claude Desktop 共用配置格式，本仓库讲 `.mcp.json` 的章节可直接用 Obsidian server 当实战案例。
+4. **Obsidian CLI 零插件方案**（1.12+）：不开任何 MCP、不装插件，CC 的 Bash 工具直接 `obsidian search query="..." format=json` 读 vault——适合只要「读笔记当上下文」的轻场景。详见 [01](./01-Obsidian是什么.md)。
+
+5. **`.mcp.json` 一致性**：CC 和 Claude Desktop 共用配置格式，本仓库讲 `.mcp.json` 的章节可直接用 Obsidian server 当实战案例。
 
 ## 参考来源
 
 **MCP server**
-- [coddingtonbear/obsidian-local-rest-api](https://github.com/coddingtonbear/obsidian-local-rest-api)（v4.0+ 原生 MCP）
+- [coddingtonbear/obsidian-local-rest-api](https://github.com/coddingtonbear/obsidian-local-rest-api)（v5.x 原生 MCP）
 - [cyanheads/obsidian-mcp-server](https://github.com/cyanheads/obsidian-mcp-server)
 - [MarkusPfundstein/mcp-obsidian](https://github.com/MarkusPfundstein/mcp-obsidian)
 - [aaronsb/obsidian-mcp-plugin](https://github.com/aaronsb/obsidian-mcp-plugin)
@@ -177,4 +187,4 @@ HTTP 模式：`MCP_TRANSPORT_TYPE=http OBSIDIAN_API_KEY=... bun run start:http`�
 **Agent 集成**
 - [Obsidian 论坛：Agent Client 插件](https://forum.obsidian.md/t/new-plugin-agent-client-bring-claude-code-codex-gemini-cli-inside-obsidian/108448)
 
-> 存疑：Copilot Vault QA 的具体向量库实现官方未点名（疑为 LangChain 本地 VectorStore，issue #1826 暗示 OpenAI 兼容抽象），本文表述为「本地索引库，基于 LangChain 向量抽象」；Local REST API v4.0 内置 MCP 的 tools 清单随版本变（从 OpenAPI spec 动态生成），连上看 `tools/list` 为准，不写死清单。
+> 存疑：Copilot Vault QA 的具体向量库实现官方未点名（疑为 LangChain 本地 VectorStore，issue #1826 暗示 OpenAI 兼容抽象），本文表述为「本地索引库，基于 LangChain 向量抽象」；v4 重写后语义检索由自家本地引擎 Miyo 承担、内部参数仍未公开。Local REST API 内置 MCP 的 tools 清单随版本变（从 OpenAPI spec 动态生成），连上看 `tools/list` 为准，不写死清单。

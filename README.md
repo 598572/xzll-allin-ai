@@ -37,6 +37,10 @@
 
 ## 怎么用
 
+![工具选型决策树](./assets/tool-picker.png)
+
+图：工具选型决策树——从「你想干嘛」出发，六条路径各通向一个工具：终端编程主力选 Claude Code，开源自托管选 OpenCode，OpenAI 生态绑定选 Codex，消息平台 AI 助手选 OpenClaw，个人知识库 AI 化选 Obsidian，想升级成长期自动化就进 loop工程。
+
 | 你是谁 / 想干嘛 | 走这条路 |
 |---|---|
 | 🆕 第一次接触 | [CC 安装](./claude-code/01-安装与配置.md) → [组件总览](./claude-code/02-组件总览.md) → 按需看组件 → [命令速查](./claude-code/12-命令速查表.md) |
