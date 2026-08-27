@@ -41,6 +41,8 @@
 
 `.claude/hooks/block-rm.sh` 读 stdin 上的 JSON，发现命令含 `rm -rf` 就返回 `permissionDecision: deny`。从此 CC 想跑 `rm -rf` 会被硬拦。脚本要 `chmod +x`。
 
+![图：一次 PreToolUse 从事件触发到放行／拦截的事件流](../assets/hooks-event-flow.png)
+
 ## Hook 配在哪（作用域速查）
 
 | 位置 | 作用域 | 能共享吗 |

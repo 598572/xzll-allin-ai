@@ -48,6 +48,8 @@
 | **多 Agent 路由** | 按 routing 规则让多个 agent 分渠道协作（文档 concepts/architecture 一带） |
 | **cron 与 webhook** | 定时任务和 webhook 触发的自动化原语 |
 
+![OpenClaw 网关架构：消息平台渠道 → 自托管网关（默认端口 18789）→ Agent 引擎 / ClawHub 插件生态 / 多 Agent 路由](../assets/openclaw-gateway.png)
+
 ## OpenClaw vs Hermes：技术路线差异
 
 | 维度 | OpenClaw | Hermes Agent |

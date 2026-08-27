@@ -1,0 +1,94 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="loop-cycle-ring-v2" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1120" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="Loop 五阶段闭环：让每一次失败都喂给下一轮" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="400" y="18" width="800" height="42" as="geometry"/>
+        </mxCell>
+
+        <!-- 中心圆 -->
+        <mxCell id="ctr" value="&lt;b&gt;Loop 五阶段闭环&lt;/b&gt;&lt;br&gt;&lt;br&gt;带着新观察&lt;br&gt;再来一轮" style="ellipse;whiteSpace=wrap;html=1;sketch=1;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="650" y="320" width="300" height="300" as="geometry"/>
+        </mxCell>
+
+        <!-- 环上六节点 -->
+        <mxCell id="n1" value="&lt;b&gt;① 意图 Intent&lt;/b&gt;&lt;br&gt;目标明确且可验证" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.5;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="690" y="126" width="220" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="n2" value="&lt;b&gt;② 上下文 Context&lt;/b&gt;&lt;br&gt;喂足规范与状态文件" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-2;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="276" width="220" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="n3" value="&lt;b&gt;③ 行动 Action&lt;/b&gt;&lt;br&gt;Agent 动手改代码" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="576" width="220" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="n4" value="&lt;b&gt;④ 观察 Observation&lt;/b&gt;&lt;br&gt;收集真实世界反馈" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.5;fillColor=#FAE8FF;strokeColor=#C026D3;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#701A75;" vertex="1" parent="1">
+          <mxGeometry x="690" y="726" width="220" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="n5" value="&lt;b&gt;⑤ 调整 Adjustment&lt;/b&gt;&lt;br&gt;对照意图换打法" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=2;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="240" y="576" width="220" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="n6" value="&lt;b&gt;⑥ 回环 Restart&lt;/b&gt;&lt;br&gt;带新观察开下一轮" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="240" y="276" width="220" height="88" as="geometry"/>
+        </mxCell>
+
+        <!-- 环形主链弧形箭头 -->
+        <mxCell id="e1" value="写下可验证的目标" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n1" target="n2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="产出真实世界的变化" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n3" target="n4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="失败与评论是新输入" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n4" target="n5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="对照意图改策略" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n5" target="n6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="带着新观察重启循环" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=3;strokeColor=#EF4444;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#991B1B;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n6" target="n1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 环外缘信号标题 -->
+        <mxCell id="sigh" value="环外缘 · 四种典型观察信号（驱动下一步的新输入）" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="360" y="906" width="880" height="34" as="geometry"/>
+        </mxCell>
+
+        <!-- 四张信号卡 -->
+        <mxCell id="s1" value="测试结果" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="196" y="960" width="260" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="编译错误" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="512" y="960" width="260" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="review 评论" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="828" y="960" width="260" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4" value="运行时日志" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="1144" y="960" width="260" height="84" as="geometry"/>
+        </mxCell>
+
+        <!-- 信号虚线汇入观察 -->
+        <mxCell id="se1" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#94A3B8;" edge="1" parent="1" source="s1" target="n4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="se2" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#94A3B8;" edge="1" parent="1" source="s2" target="n4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="se3" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#94A3B8;" edge="1" parent="1" source="s3" target="n4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="se4" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#94A3B8;" edge="1" parent="1" source="s4" target="n4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

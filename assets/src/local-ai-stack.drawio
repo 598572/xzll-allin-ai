@@ -1,0 +1,40 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="local-ai-stack-01" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t1" value="本地 AI 零云端：自底向上四层搭起来" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;fontSize=22;fontStyle=1;fontFamily=PingFang SC;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="440" y="30" width="720" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1" value="&lt;b&gt;零云端&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;数据不出本机 · 断网可用&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=2;fontSize=19;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1364" y="152" width="232" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1" value="&lt;b&gt;踩坑两行记牢&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;CORS 必设 · num_ctx 必设&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-2;fontSize=17;fontStyle=1;fontFamily=PingFang SC;fillColor=#FFEDD5;strokeColor=#FDBA74;fontColor=#7C2D12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="36" y="726" width="258" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="L4" value="&lt;span style='font-size:20px'&gt;&lt;b&gt;④ 桌面 App 层（Obsidian）&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;AI 插件对话 / 生成 / 检索入口 · CORS 与 num_ctx 配好即用&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;fontSize=15;fontFamily=PingFang SC;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="340" y="150" width="1010" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="L3" value="&lt;span style='font-size:20px'&gt;&lt;b&gt;③ vault 文件层&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;Markdown 笔记与附件 · 纯文本本机存储&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;fontSize=15;fontFamily=PingFang SC;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="340" y="342" width="1010" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="L2" value="&lt;span style='font-size:20px'&gt;&lt;b&gt;② 本地 embedding / RAG 层&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;nomic-embed-text / bge-m3 向量 · Vault QA · Smart Connections&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;fontSize=15;fontFamily=PingFang SC;fillColor=#CCFBF1;strokeColor=#0D9488;fontColor=#134E4A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="340" y="534" width="1010" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="L1" value="&lt;span style='font-size:20px'&gt;&lt;b&gt;① 本地模型层 · Ollama&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;ollama serve · qwen2.5 / llama3.3 / mistral 对话模型&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;fontSize=15;fontFamily=PingFang SC;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="340" y="726" width="1010" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" value="OpenAI 兼容端点 :11434/v1" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#EF4444;fontSize=15;fontStyle=1;fontFamily=PingFang SC;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="L1" target="L2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" value="向量索引 · 语义检索本机完成" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="L2" target="L3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" value="读写不出机器" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="L3" target="L4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

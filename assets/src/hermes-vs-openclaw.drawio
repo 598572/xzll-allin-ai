@@ -1,0 +1,86 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="hvso-2026b2" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="1140" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="T" value="&lt;b&gt;广度 × 深度：OpenClaw 接得广，Hermes 学得深——两个都要&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="340" y="18" width="1000" height="58" as="geometry"/>
+        </mxCell>
+
+        <!-- 左右门面卡 -->
+        <mxCell id="HL" value="&lt;b&gt;OpenClaw&lt;/b&gt;&lt;br&gt;生态优先 · 先把渠道接好&lt;br&gt;自托管 AI 助手 / 消息网关" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="60" y="96" width="560" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="HR" value="&lt;b&gt;Hermes Agent&lt;/b&gt;&lt;br&gt;学习优先 · 先让 Agent 变聪明&lt;br&gt;个人长期陪伴型智能体" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=1;fillColor=#FAE8FF;strokeColor=#C026D3;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontColor=#701A75;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="96" width="560" height="112" as="geometry"/>
+        </mxCell>
+
+        <!-- 左列 OpenClaw 广度 -->
+        <mxCell id="L1" value="&lt;b&gt;自托管 AI 助手&lt;/b&gt;&lt;br&gt;多渠道消息网关" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FFEDD5;strokeColor=#FDBA74;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#7C2D12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="252" width="560" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="L2" value="&lt;b&gt;ClawHub 现成技能&lt;/b&gt;&lt;br&gt;社区市场复制粘贴即用" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FFEDD5;strokeColor=#FDBA74;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#7C2D12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="388" width="560" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="L3" value="&lt;b&gt;会话按通道隔离&lt;/b&gt;&lt;br&gt;持久化在网关侧" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FFEDD5;strokeColor=#FDBA74;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#7C2D12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="524" width="560" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="L4" value="&lt;b&gt;自动化中枢跑法&lt;/b&gt;&lt;br&gt;Docker · 守护进程" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FFEDD5;strokeColor=#FDBA74;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#7C2D12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="660" width="560" height="96" as="geometry"/>
+        </mxCell>
+
+        <!-- 右列 Hermes 深度 -->
+        <mxCell id="R1" value="&lt;b&gt;长期陪伴型智能体&lt;/b&gt;&lt;br&gt;自我进化 Self-Evolving" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#831843;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="252" width="560" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="R2" value="&lt;b&gt;技能用中自生长&lt;/b&gt;&lt;br&gt;任务完成自动提炼改进" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#831843;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="388" width="560" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="R3" value="&lt;b&gt;跨会话持久记忆&lt;/b&gt;&lt;br&gt;FTS5 全文检索历史" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#831843;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="524" width="560" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="R4" value="&lt;b&gt;无服务器部署&lt;/b&gt;&lt;br&gt;Daytona / Modal 休眠省成本" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#831843;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="660" width="560" height="96" as="geometry"/>
+        </mxCell>
+
+        <!-- 中下：迁移命令卡 -->
+        <mxCell id="MIG" value="&lt;b&gt;hermes claw migrate&lt;/b&gt;&lt;br&gt;记忆 · 技能 · 白名单 一键搬过来&lt;br&gt;--dry-run 先预览再动手" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="590" y="812" width="500" height="104" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部一句话总结 -->
+        <mxCell id="S" value="&lt;b&gt;一句话总结&lt;/b&gt;&lt;br&gt;OpenClaw ＝ AI 自动化中枢，把聊天软件和工具串起来&lt;br&gt;Hermes ＝ 会进化的数字伙伴，会学习、会记住、会成长" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="100" y="956" width="1480" height="96" as="geometry"/>
+        </mxCell>
+
+        <!-- 迁移关键路径：OpenClaw → claw migrate → Hermes -->
+        <mxCell id="m1" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#EF4444;exitX=0.3;exitY=1;entryX=0;entryY=0.45;" edge="1" parent="1" source="L4" target="MIG">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#EF4444;exitX=1;exitY=0.45;entryX=0.15;entryY=1;" edge="1" parent="1" source="MIG" target="R4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 双开互备：双向箭头 -->
+        <mxCell id="bk" value="坏了一个，另一个顶上" style="startArrow=block;endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.85;entryX=0;entryY=0.85;" edge="1" parent="1" source="HL" target="HR">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="244"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 门面卡与首行之间的接线（可选视觉引流） -->
+        <mxCell id="v1" style="endArrow=open;html=1;rounded=1;curved=1;sketch=1;strokeWidth=1.5;strokeColor=#94A3B8;dashed=1;dashPattern=2 4;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="HL" target="L1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" style="endArrow=open;html=1;rounded=1;curved=1;sketch=1;strokeWidth=1.5;strokeColor=#94A3B8;dashed=1;dashPattern=2 4;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="HR" target="R1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

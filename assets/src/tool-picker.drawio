@@ -1,0 +1,121 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="tool-picker-01" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1960" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ===== 六张工具面板容器（不旋转，先画置底） ===== -->
+        <mxCell id="PA" value="" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=18;fillColor=#FFFFFF;strokeColor=#3B82F6;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="34" y="170" width="332" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="PB" value="" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=18;fillColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="352" y="170" width="332" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="PC" value="" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=18;fillColor=#FFFFFF;strokeColor=#8B5CF6;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="170" width="332" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="PD" value="" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=18;fillColor=#FFFFFF;strokeColor=#DB2777;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="988" y="170" width="332" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="PE" value="" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=18;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1306" y="170" width="332" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="PF" value="" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=18;fillColor=#FFFFFF;strokeColor=#0891B2;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1624" y="170" width="332" height="500" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 顶部路由决策 ===== -->
+        <mxCell id="n_root" value="你想干嘛？" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=14;rotation=-1;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="780" y="40" width="400" height="88" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 列一：Claude Code（蓝系） ===== -->
+        <mxCell id="n_a1" value="要在终端里写代码、&lt;br&gt;当日常主力" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=15;fillColor=#FFFFFF;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="210" width="300" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_a2" value="Claude Code" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1.2;fontFamily=PingFang SC;fontSize=20;fontStyle=1;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="50" y="340" width="300" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_a3" value="&lt;b&gt;终端编程主力&lt;/b&gt;&lt;br&gt;组件化工程化最全" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=15;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="460" width="300" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 列二：OpenCode（绿系） ===== -->
+        <mxCell id="n_b1" value="在意开源透明、想自己&lt;br&gt;托管和换模型" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=15;fillColor=#FFFFFF;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="368" y="210" width="300" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_b2" value="OpenCode" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1.2;fontFamily=PingFang SC;fontSize=20;fontStyle=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="368" y="340" width="300" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_b3" value="&lt;b&gt;开源自托管&lt;/b&gt;&lt;br&gt;模型层透明可换" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=15;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="368" y="460" width="300" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 列三：Codex（紫系） ===== -->
+        <mxCell id="n_c1" value="已经深度用 OpenAI 生态" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=15;fillColor=#FFFFFF;strokeColor=#8B5CF6;fontColor=#4C1D95;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="686" y="210" width="300" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_c2" value="Codex" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1.2;fontFamily=PingFang SC;fontSize=20;fontStyle=1;fillColor=#EDE9FE;strokeColor=#8B5CF6;fontColor=#4C1D95;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="686" y="340" width="300" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_c3" value="&lt;b&gt;OpenAI 生态绑定&lt;/b&gt;&lt;br&gt;GPT 系顺滑之选" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=15;fillColor=#EDE9FE;strokeColor=#8B5CF6;fontColor=#4C1D95;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="686" y="460" width="300" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 列四：OpenClaw（粉系） ===== -->
+        <mxCell id="n_d1" value="想在聊天软件里使唤 AI 干活" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=15;fillColor=#FFFFFF;strokeColor=#DB2777;fontColor=#831843;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1004" y="210" width="300" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_d2" value="OpenClaw" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1.2;fontFamily=PingFang SC;fontSize=20;fontStyle=1;fillColor=#FCE7F3;strokeColor=#DB2777;fontColor=#831843;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1004" y="340" width="300" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_d3" value="&lt;b&gt;消息平台 AI 助手&lt;/b&gt;&lt;br&gt;IM 即 Agent 入口" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=15;fillColor=#FCE7F3;strokeColor=#DB2777;fontColor=#831843;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1004" y="460" width="300" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 列五：Obsidian（琥珀系） ===== -->
+        <mxCell id="n_e1" value="想把本地笔记变成&lt;br&gt;AI 可用的知识库" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=15;fillColor=#FFFFFF;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1322" y="210" width="300" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_e2" value="Obsidian" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1.2;fontFamily=PingFang SC;fontSize=20;fontStyle=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1322" y="340" width="300" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_e3" value="&lt;b&gt;个人知识库 AI 化&lt;/b&gt;&lt;br&gt;本地笔记接 MCP/RAG" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=15;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1322" y="460" width="300" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 列六：loop工程（青系） ===== -->
+        <mxCell id="n_f1" value="想让任务无人值守长期自运行" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=15;fillColor=#FFFFFF;strokeColor=#0891B2;fontColor=#164E63;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="210" width="300" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_f2" value="loop工程" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1.2;fontFamily=PingFang SC;fontSize=20;fontStyle=1;fillColor=#CFFAFE;strokeColor=#0891B2;fontColor=#164E63;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="340" width="300" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_f3" value="&lt;b&gt;长期自动化升级&lt;/b&gt;&lt;br&gt;从提示到设计 Loop" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=15;fillColor=#CFFAFE;strokeColor=#0891B2;fontColor=#164E63;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="460" width="300" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 连线 ===== -->
+        <mxCell id="e_r_a" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;exitX=0.04;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_root" target="n_a1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_r_b" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;exitX=0.23;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_root" target="n_b1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_r_c" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;exitX=0.41;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_root" target="n_c1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_r_d" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;exitX=0.59;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_root" target="n_d1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_r_e" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;exitX=0.77;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_root" target="n_e1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_r_f" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;exitX=0.96;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_root" target="n_f1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

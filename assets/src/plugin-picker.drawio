@@ -1,0 +1,79 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="plugin-picker-01" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t1" value="Obsidian AI 插件怎么选：先问你最想要什么" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;fontSize=22;fontStyle=1;fontFamily=PingFang SC;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="470" y="28" width="660" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1" value="你最想要什么？" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.5;fontSize=21;fontStyle=1;fontFamily=PingFang SC;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="640" y="104" width="320" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="d1" value="相关笔记自动浮现" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=10;rotation=1.2;fontSize=16;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="48" y="296" width="256" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="d2" value="全能对话副驾" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=10;rotation=-1.2;fontSize=16;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="360" y="296" width="256" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="d3" value="模板化重复生成" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=10;rotation=0.8;fontSize=16;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="672" y="296" width="256" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="d4" value="终端 agent 进侧边栏" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=10;rotation=-0.8;fontSize=16;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="984" y="296" width="256" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="d5" value="外部 agent 直读 vault" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=10;rotation=1;fontSize=16;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1296" y="296" width="256" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1" value="&lt;span style='font-size:19px'&gt;&lt;b&gt;Smart Connections&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;本地 embedding 零配置&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.5;fontSize=15;fontFamily=PingFang SC;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="48" y="430" width="256" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2" value="&lt;span style='font-size:19px'&gt;&lt;b&gt;Copilot&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;v4 Agent Mode 免费&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fontSize=15;fontFamily=PingFang SC;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="360" y="430" width="256" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3" value="&lt;span style='font-size:19px'&gt;&lt;b&gt;Text Generator&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;模板引擎+Dataview&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;fontSize=15;fontFamily=PingFang SC;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="672" y="430" width="256" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4" value="&lt;span style='font-size:19px'&gt;&lt;b&gt;Agent Client&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;Claude Code 等搬进来&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.6;fontSize=15;fontFamily=PingFang SC;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="984" y="430" width="256" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="p5" value="&lt;span style='font-size:19px'&gt;&lt;b&gt;Local REST API&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;REST+MCP 直读写 vault&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fontSize=15;fontFamily=PingFang SC;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1296" y="430" width="256" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="f1" value="&lt;b&gt;互不冲突，可组合安装&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;装前看最近 release 冷热&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;fontSize=17;fontStyle=1;fontFamily=PingFang SC;fillColor=#CCFBF1;strokeColor=#0D9488;fontColor=#134E4A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="480" y="640" width="640" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="er1" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="r1" target="d1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="er2" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="r1" target="d2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="er3" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="r1" target="d3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="er4" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="r1" target="d4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="er5" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="r1" target="d5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ed1" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="d1" target="p1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ed2" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="d2" target="p2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ed3" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="d3" target="p3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ed4" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="d4" target="p4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ed5" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="d5" target="p5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

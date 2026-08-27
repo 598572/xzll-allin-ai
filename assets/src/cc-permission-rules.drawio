@@ -1,0 +1,139 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="cc-perm-01" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1620" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ===== 主链起点 ===== -->
+        <mxCell id="n_start" value="一次工具调用&lt;br&gt;Bash · Read · Edit 请求" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=14;rotation=-1;fontFamily=PingFang SC;fontSize=19;fontStyle=1;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="290" y="36" width="320" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_cp" value="命中关键路径？&lt;br&gt;rm · rmdir 于 根目录 / 一级子目录 / 主目录" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=16;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="240" y="186" width="420" height="104" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 右侧熔断支路（红系） ===== -->
+        <mxCell id="n_fuse" value="关键路径熔断&lt;br&gt;allow 规则与 hook 都无权放行" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-2;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="186" width="360" height="104" as="geometry"/>
+        </mxCell>
+        <mxCell id="FZONE" value="熔断时 · 各模式处置" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=18;fontStyle=1;verticalAlign=top;spacingTop=8;fontColor=#991B1B;fillColor=#FFFFFF;strokeColor=#EF4444;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="330" width="400" height="544" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_f1" value="Manual 类模式&lt;br&gt;弹窗问你" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=15;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1F2937;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="392" width="340" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_f2" value="auto 模式&lt;br&gt;交后台分类器审" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1.5;fontFamily=PingFang SC;fontSize=15;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1F2937;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="516" width="340" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_f3" value="dontAsk&lt;br&gt;一律直接拒" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1.5;fontFamily=PingFang SC;fontSize=15;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1F2937;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="640" width="340" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_f4" value="bypassPermissions&lt;br&gt;仍要人确认" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=15;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1F2937;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="764" width="340" height="84" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 三色评估瀑布 ===== -->
+        <mxCell id="n_denyq" value="① deny 命中？" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="240" y="360" width="420" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_deny" value="直接拦截&lt;br&gt;裸名 deny 会把工具移出上下文" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1.5;fontFamily=PingFang SC;fontSize=16;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="360" width="360" height="96" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_askq" value="② ask 命中？" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="240" y="560" width="420" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_ask" value="弹窗问你&lt;br&gt;批准后按当前模式放行" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=16;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="560" width="360" height="96" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_allwq" value="③ allow 命中？" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1.2;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="240" y="760" width="420" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_allw" value="自动放行&lt;br&gt;免提示直达执行" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1.2;fontFamily=PingFang SC;fontSize=16;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="760" width="360" height="96" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_fb" value="无规则命中 · 回落模式默认&lt;br&gt;Manual 问你 · auto 交分类器 · 只读白名单直通" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=16;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="170" y="960" width="560" height="112" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 底部模式条 ===== -->
+        <mxCell id="MODE" value="Shift+Tab 模式条 · 循环内四档切换" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=19;fontStyle=1;verticalAlign=top;spacingTop=10;fontColor=#3730A3;fillColor=#FFFFFF;strokeColor=#6366F1;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="1130" width="1320" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_m1" value="default · Manual&lt;br&gt;仅读取" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=16;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="170" y="1196" width="290" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_m2" value="acceptEdits&lt;br&gt;读 + 编辑 + 常用命令" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=16;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1196" width="290" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_m3" value="plan&lt;br&gt;只读规划" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-0.8;fontFamily=PingFang SC;fontSize=16;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="830" y="1196" width="290" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_m4" value="auto&lt;br&gt;全自动 + 分类器" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1.4;fontFamily=PingFang SC;fontSize=16;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="1196" width="290" height="96" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_b1" value="bypassPermissions&lt;br&gt;仅启动参数指定 · 不进循环" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=15;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1F2937;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="1460" width="420" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_b2" value="dontAsk 仅 CLI&lt;br&gt;不在 allow 就拒 · 永不等待输入" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=15;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1F2937;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="840" y="1460" width="420" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 连线 ===== -->
+        <mxCell id="e_start_cp" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="n_start" target="n_cp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_cp_fuse" value="是" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#EF4444;fontFamily=PingFang SC;fontSize=16;fontStyle=1;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="n_cp" target="n_fuse">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_cp_deny" value="否 · 进入三色评估" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_cp" target="n_denyq">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_deny_hit" value="是 · 首个命中即终局" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="n_denyq" target="n_deny">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ask_hit" value="是" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="n_askq" target="n_ask">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_allw_hit" value="是" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="n_allwq" target="n_allw">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_deny_next" value="否" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_denyq" target="n_askq">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ask_next" value="否" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_askq" target="n_allwq">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_allw_next" value="否" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_allwq" target="n_fb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_fb_mode" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;dashed=1;strokeWidth=2;strokeColor=#64748B;exitX=0.5;exitY=1;entryX=0.23;entryY=0;" edge="1" parent="1" source="n_fb" target="MODE">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_m12" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="n_m1" target="n_m2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m23" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="n_m2" target="n_m3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m31" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="n_m3" target="n_m1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m34" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="n_m3" target="n_m4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m4b1" value="不循环" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;dashed=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.35;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_m4" target="n_b1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m4b2" value="不循环 · 仅 CLI" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;dashed=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.65;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_m4" target="n_b2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

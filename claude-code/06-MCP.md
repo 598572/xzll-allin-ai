@@ -64,6 +64,8 @@ claude mcp get notion
 
 > **最佳实践**：含 Key 放 Local，团队必需放 Project，个人常用放 User。配 5 个以上就要开始用懒加载管理上下文预算。
 
+![图：MCP 三种传输方式与三种作用域](../assets/mcp-transport.png)
+
 ---
 
 ## 四种传输方式对照

@@ -1,0 +1,102 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="cc-subagent-01" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ===== 四张分支面板容器（不旋转，先画置底） ===== -->
+        <mxCell id="P1" value="① 子代理 Subagent" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=18;fontStyle=1;verticalAlign=top;spacingTop=8;fontColor=#14532D;fillColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="49" y="336" width="350" height="566" as="geometry"/>
+        </mxCell>
+        <mxCell id="P2" value="② 代理视图 · 后台会话" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=18;fontStyle=1;verticalAlign=top;spacingTop=8;fontColor=#1E3A8A;fillColor=#FFFFFF;strokeColor=#3B82F6;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="433" y="336" width="350" height="566" as="geometry"/>
+        </mxCell>
+        <mxCell id="P3" value="③ 代理团队 · 实验性" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=18;fontStyle=1;verticalAlign=top;spacingTop=8;fontColor=#831843;fillColor=#FFFFFF;strokeColor=#DB2777;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="817" y="336" width="350" height="566" as="geometry"/>
+        </mxCell>
+        <mxCell id="P4" value="④ 动态工作流" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=18;fontStyle=1;verticalAlign=top;spacingTop=8;fontColor=#7C2D12;fillColor=#FFFFFF;strokeColor=#FDBA74;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1201" y="336" width="350" height="566" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 顶部决策区 ===== -->
+        <mxCell id="n_no" value="不并行 · 单会话直接干&lt;br&gt;没必要强行并行" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1.5;fontFamily=PingFang SC;fontSize=16;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1F2937;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="36" width="380" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_root" value="要不要并行跑活？" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=14;rotation=1;fontFamily=PingFang SC;fontSize=20;fontStyle=1;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="610" y="36" width="380" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_q1" value="问1 · 选谁去协调？" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-0.8;fontFamily=PingFang SC;fontSize=19;fontStyle=1;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="550" y="164" width="500" height="84" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 面板一：子代理（绿系） ===== -->
+        <mxCell id="n_p1q" value="追问 · 会碰同一批文件？" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=16;fontStyle=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="79" y="392" width="290" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_p1w" value="会 · 各自独立 worktree&lt;br&gt;分叉代理继承全上下文" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1.5;fontFamily=PingFang SC;fontSize=16;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="79" y="556" width="290" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_p1ok" value="不会 · 直接用" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=16;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="79" y="764" width="290" height="88" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 面板二：代理视图（蓝系） ===== -->
+        <mxCell id="n_p2a" value="自动迁入 worktree&lt;br&gt;每个后台会话独立目录" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=16;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="463" y="400" width="290" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_p2b" value="撞文件风险&lt;br&gt;框架已内置化解" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1.5;fontFamily=PingFang SC;fontSize=16;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="463" y="604" width="290" height="128" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 面板三：代理团队（粉系） ===== -->
+        <mxCell id="n_p3t1" value="&lt;b&gt;适配场景&lt;/b&gt;&lt;br&gt;队友要互发消息协作" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=16;fillColor=#FCE7F3;strokeColor=#DB2777;fontColor=#831843;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="847" y="380" width="290" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_p3t2" value="&lt;b&gt;硬约束 · 人工分区&lt;/b&gt;&lt;br&gt;各拿不同文件集不自动隔离" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=16;fillColor=#FCE7F3;strokeColor=#DB2777;fontColor=#831843;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="847" y="512" width="290" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_p3ok" value="两条满足 · 团队成立&lt;br&gt;共享任务列表直接互助" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1.2;fontFamily=PingFang SC;fontSize=16;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="847" y="644" width="290" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_p3no" value="任一不满足 · 退回①②&lt;br&gt;更省心" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1.2;fontFamily=PingFang SC;fontSize=16;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1F2937;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="847" y="776" width="290" height="92" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 面板四：动态工作流（橙系） ===== -->
+        <mxCell id="n_p4a" value="每个子代理都能由脚本&lt;br&gt;配独立 worktree" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=16;fillColor=#FFEDD5;strokeColor=#FDBA74;fontColor=#7C2D12;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1231" y="400" width="290" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_p4b" value="交叉验证结果&lt;br&gt;脚本驱动到收尾" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=16;fillColor=#FFEDD5;strokeColor=#FDBA74;fontColor=#7C2D12;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1231" y="604" width="290" height="128" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 连线 ===== -->
+        <mxCell id="e_root_no" value="否" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="n_root" target="n_no">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_root_q1" value="是" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_root" target="n_q1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_q1_p1" value="同对话委派" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.1;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_q1" target="P1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_q1_p2" value="交后台代办" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.37;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_q1" target="P2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_q1_p3" value="组建协作组" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.63;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_q1" target="P3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_q1_p4" value="写成脚本跑" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.9;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_q1" target="P4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_p1w" value="会" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_p1q" target="n_p1w">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_p1ok" value="不会" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.06;exitY=1;entryX=0.08;entryY=0;" edge="1" parent="1" source="n_p1q" target="n_p1ok">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

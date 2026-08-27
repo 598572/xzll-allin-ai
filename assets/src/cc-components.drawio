@@ -1,0 +1,122 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="cc-comp-01" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ===== 分区容器（不旋转，先画置底） ===== -->
+        <mxCell id="L1" value="入口层 · 从哪里进入 Claude Code" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=19;fontStyle=1;verticalAlign=top;spacingTop=10;fontColor=#1E3A8A;fillColor=#FFFFFF;strokeColor=#3B82F6;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="36" width="1320" height="196" as="geometry"/>
+        </mxCell>
+        <mxCell id="L2" value="权限门 · 每个动作先过安全闸" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=19;fontStyle=1;verticalAlign=top;spacingTop=10;fontColor=#991B1B;fillColor=#FFFFFF;strokeColor=#EF4444;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="322" width="1320" height="196" as="geometry"/>
+        </mxCell>
+        <mxCell id="L3" value="约束与供给 · 告诉内核做什么、不许做什么" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=19;fontStyle=1;verticalAlign=top;spacingTop=10;fontColor=#78350F;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="608" width="1480" height="196" as="geometry"/>
+        </mxCell>
+        <mxCell id="L5" value="能力复用 · 把重复动作沉淀成可复用件" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=19;fontStyle=1;verticalAlign=top;spacingTop=10;fontColor=#14532D;fillColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1116" width="1520" height="204" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== L1 入口层（蓝系） ===== -->
+        <mxCell id="n_repl" value="REPL 终端&lt;br&gt;交互式主入口" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1.5;fontFamily=PingFang SC;fontSize=17;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="240" y="92" width="340" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_ide" value="IDE 插件&lt;br&gt;编辑器内嵌使用" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=17;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="92" width="340" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_head" value="headless -p 自动化&lt;br&gt;脚本 / CI 无界面调用" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=17;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="92" width="340" height="116" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== L2 权限门（红系） ===== -->
+        <mxCell id="n_perm" value="permission 规则&lt;br&gt;allow / ask / deny" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1.5;fontFamily=PingFang SC;fontSize=17;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="240" y="378" width="340" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_sett" value="settings 层级&lt;br&gt;企业 → 用户 → 项目 → 本地" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=17;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="378" width="340" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_sand" value="沙箱隔离&lt;br&gt;Seatbelt / bubblewrap" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=17;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="378" width="340" height="116" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== L3 约束与供给（琥珀系） ===== -->
+        <mxCell id="n_cmd_md" value="CLAUDE.md 记忆&lt;br&gt;跨会话项目说明书" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=2;fontFamily=PingFang SC;fontSize=17;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="110" y="664" width="310" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_plan" value="Plan Mode&lt;br&gt;只读规划 先想后动" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1.5;fontFamily=PingFang SC;fontSize=17;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="465" y="664" width="310" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_chkpt" value="Checkpoints&lt;br&gt;快照回滚任意节点" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=17;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="820" y="664" width="310" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_hooks" value="Hooks 门禁&lt;br&gt;事件前后脚本拦截" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=17;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1175" y="664" width="310" height="116" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 内核（紫系焦点） ===== -->
+        <mxCell id="n_kernel" value="Tool Loop 内核&lt;br&gt;读上下文 → 选工具 → 执行 → 回填 · 循环至完成" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=14;rotation=-0.8;fontFamily=PingFang SC;fontSize=20;fontStyle=1;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="530" y="894" width="540" height="132" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== L5 能力复用（绿系） ===== -->
+        <mxCell id="n_slash" value="Slash Commands&lt;br&gt;固定操作一键触发" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=16;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="78" y="1176" width="264" height="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_skill" value="Skills 工作流&lt;br&gt;SKILL.md 按需加载" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1.5;fontFamily=PingFang SC;fontSize=16;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="373" y="1176" width="264" height="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_suba" value="Subagents 子代理&lt;br&gt;独立上下文跑任务" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1.2;fontFamily=PingFang SC;fontSize=16;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="668" y="1176" width="264" height="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_plug" value="Plugins 插件包&lt;br&gt;能力合集一键装齐" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=16;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="963" y="1176" width="264" height="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_mcp" value="MCP 外接口&lt;br&gt;接外部世界的 USB 口" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1.5;fontFamily=PingFang SC;fontSize=16;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1258" y="1176" width="264" height="124" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 连线 ===== -->
+        <mxCell id="e1" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="n_repl" target="n_perm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="n_ide" target="n_sett">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="n_head" target="n_sand">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" value="项目记忆" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;dashed=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.2;entryY=0;" edge="1" parent="1" source="n_cmd_md" target="n_kernel">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="先想后动" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;dashed=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.4;entryY=0;" edge="1" parent="1" source="n_plan" target="n_kernel">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="快照回滚" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;dashed=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.6;entryY=0;" edge="1" parent="1" source="n_chkpt" target="n_kernel">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="前后拦截" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;dashed=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.8;entryY=0;" edge="1" parent="1" source="n_hooks" target="n_kernel">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e8" value="斜杠触发" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.1;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_kernel" target="n_slash">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="按需展开" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.3;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_kernel" target="n_skill">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" value="任务分流" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_kernel" target="n_suba">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e11" value="打包分发" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.7;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_kernel" target="n_plug">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e12" value="外部协议" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.9;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_kernel" target="n_mcp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

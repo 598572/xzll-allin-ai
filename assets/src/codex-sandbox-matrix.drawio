@@ -1,0 +1,95 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="codex-sandbox-matrix-01" name="Page-1">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- 标题 -->
+        <mxCell id="title" value="Codex 双保险九宫格：审批模式 × 沙箱档位" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=2;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;fontSize=22;fontStyle=1;fontFamily=PingFang SC;" vertex="1" parent="1">
+          <mxGeometry x="60" y="36" width="1480" height="58" as="geometry"/>
+        </mxCell>
+        <!-- 副标题 -->
+        <mxCell id="subtitle" value="心智模型：沙箱管「能碰哪里」，审批管「要不要问你」——两维独立，交叉处就是你的安全姿势" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;strokeWidth=1;dashed=1;fillColor=#EEF2FF;strokeColor=#A5B4FC;fontColor=#334155;fontSize=16;fontFamily=PingFang SC;" vertex="1" parent="1">
+          <mxGeometry x="60" y="104" width="1480" height="44" as="geometry"/>
+        </mxCell>
+        <!-- 左上角轴例 -->
+        <mxCell id="corner" value="沙箱 ↓　审批 →" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=1;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;fontSize=15;fontStyle=1;fontFamily=PingFang SC;" vertex="1" parent="1">
+          <mxGeometry x="60" y="168" width="250" height="60" as="geometry"/>
+        </mxCell>
+        <!-- 列头：审批 -->
+        <mxCell id="ch1" value="&lt;b&gt;-a untrusted&lt;/b&gt;&lt;br&gt;不可信输入 / 敏感项目" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=1;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;fontSize=16;fontFamily=PingFang SC;" vertex="1" parent="1">
+          <mxGeometry x="340" y="168" width="370" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ch2" value="&lt;b&gt;-a on-request&lt;/b&gt;&lt;br&gt;越界才问，日常低摩擦" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=1;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;fontSize=16;fontFamily=PingFang SC;" vertex="1" parent="1">
+          <mxGeometry x="755" y="168" width="370" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ch3" value="&lt;b&gt;-a never&lt;/b&gt;&lt;br&gt;全自动不问，CI 无人值守" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=1;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;fontSize=16;fontFamily=PingFang SC;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="168" width="370" height="60" as="geometry"/>
+        </mxCell>
+        <!-- 行头：沙箱 -->
+        <mxCell id="rh1" value="&lt;b&gt;-s read-only&lt;/b&gt;&lt;br&gt;只读：分析和审查" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=1;fillColor=#CCFBF1;strokeColor=#0D9488;fontColor=#134E4A;fontSize=16;fontFamily=PingFang SC;" vertex="1" parent="1">
+          <mxGeometry x="60" y="248" width="250" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="rh2" value="&lt;b&gt;-s workspace-write&lt;/b&gt;&lt;br&gt;工作区内读写" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=1;fillColor=#CCFBF1;strokeColor=#0D9488;fontColor=#134E4A;fontSize=16;fontFamily=PingFang SC;" vertex="1" parent="1">
+          <mxGeometry x="60" y="438" width="250" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="rh3" value="&lt;b&gt;-s danger-full-access&lt;/b&gt;&lt;br&gt;全开：文件与网络不设防" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=1;fillColor=#CCFBF1;strokeColor=#0D9488;fontColor=#134E4A;fontSize=16;fontFamily=PingFang SC;" vertex="1" parent="1">
+          <mxGeometry x="60" y="628" width="250" height="158" as="geometry"/>
+        </mxCell>
+        <!-- 第一行格子 -->
+        <mxCell id="n1" value="问得多、又写不动&lt;br&gt;重度审计偶尔一用" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.5;strokeWidth=1.5;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;fontSize=16;fontFamily=PingFang SC;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="340" y="248" width="370" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="H2" value="★ 只读摸盘，改不了东西&lt;br&gt;审阅代码 · 架构分析" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;strokeWidth=2.5;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;fontSize=17;fontStyle=1;fontFamily=PingFang SC;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="755" y="248" width="370" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="chip2" value="codex -s read-only" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=40;absoluteArcSize=1;strokeWidth=1.5;fillColor=#FFFFFF;strokeColor=#3B82F6;fontColor=#1E3A8A;fontSize=15;fontFamily=PingFang SC;" vertex="1" parent="1">
+          <mxGeometry x="835" y="356" width="210" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="n3" value="批量只读跑批可用&lt;br&gt;零打扰扫全库" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.5;strokeWidth=1.5;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;fontSize=16;fontFamily=PingFang SC;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="248" width="370" height="158" as="geometry"/>
+        </mxCell>
+        <!-- 第二行格子 -->
+        <mxCell id="n4" value="敏感项目收紧档&lt;br&gt;动前必问、圈定工作区" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;strokeWidth=1.5;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;fontSize=16;fontFamily=PingFang SC;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="340" y="438" width="370" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="H5" value="★ 日常开发＝官方 Auto 默认档&lt;br&gt;工作区撒欢，越界先报备" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.8;strokeWidth=2.5;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontSize=17;fontStyle=1;fontFamily=PingFang SC;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="755" y="438" width="370" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="chip5" value="-s workspace-write -a on-request" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=40;absoluteArcSize=1;strokeWidth=1.5;fillColor=#FFFFFF;strokeColor=#16A34A;fontColor=#14532D;fontSize=15;fontFamily=PingFang SC;" vertex="1" parent="1">
+          <mxGeometry x="780" y="546" width="320" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="H6" value="★ CI 无人值守＋exec 全自动&lt;br&gt;放开审批，改动锁工作区" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.9;strokeWidth=2.5;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=17;fontStyle=1;fontFamily=PingFang SC;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="438" width="370" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="chip6" value="codex exec -a never -s workspace-write" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=40;absoluteArcSize=1;strokeWidth=1.5;fillColor=#FFFFFF;strokeColor=#D97706;fontColor=#78350F;fontSize=15;fontFamily=PingFang SC;" vertex="1" parent="1">
+          <mxGeometry x="1188" y="546" width="334" height="40" as="geometry"/>
+        </mxCell>
+        <!-- 第三行格子 -->
+        <mxCell id="n7" value="拧巴组合&lt;br&gt;全域能写还要挨个点头" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;strokeWidth=1.5;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;fontSize=16;fontFamily=PingFang SC;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="340" y="628" width="370" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="n8" value="高危活靶子&lt;br&gt;没沙箱兜底的假放心" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.9;strokeWidth=1.5;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;fontSize=16;fontFamily=PingFang SC;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="755" y="628" width="370" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="H9" value="⚠ 危险全放行＝--yolo&lt;br&gt;仅限外部加固的隔离环境" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.1;strokeWidth=2.5;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;fontSize=17;fontStyle=1;fontFamily=PingFang SC;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="628" width="370" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="chip9" value="codex --yolo · 加固后才考虑" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=40;absoluteArcSize=1;strokeWidth=1.5;fillColor=#FFFFFF;strokeColor=#EF4444;fontColor=#991B1B;fontSize=15;fontFamily=PingFang SC;" vertex="1" parent="1">
+          <mxGeometry x="1198" y="736" width="314" height="40" as="geometry"/>
+        </mxCell>
+        <!-- 底部横轴箭头 -->
+        <mxCell id="axisH" value="审批轴向右逐级放权" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontStyle=1;fontColor=#475569;fontFamily=PingFang SC;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="350" y="818" as="sourcePoint"/>
+            <mxPoint x="1520" y="818" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <!-- 底部总结条 -->
+        <mxCell id="take" value="官方预设三件套：日常 Auto＝-s workspace-write -a on-request · 只读摸盘＝-s read-only · CI 无人值守＝-s workspace-write -a never&lt;br&gt;想上 --yolo 前先回答一句：这个环境真的被外部加固过了吗？没有就回去用窄权限" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;strokeWidth=2;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;fontSize=16;fontStyle=1;fontFamily=PingFang SC;" vertex="1" parent="1">
+          <mxGeometry x="60" y="852" width="1480" height="76" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

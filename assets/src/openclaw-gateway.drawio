@@ -1,0 +1,111 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="oc-gw-2026a1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="T" value="&lt;b&gt;OpenClaw 网关架构：聊天入口连上自己机器上的 Agent&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="960" height="52" as="geometry"/>
+        </mxCell>
+
+        <!-- 右侧容器：你自己机器 -->
+        <mxCell id="FR" value="你自己机器上干活" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=10;fillColor=none;strokeColor=#94A3B8;dashed=1;dashPattern=8 6;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=16;fontColor=#475569;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="86" width="410" height="478" as="geometry"/>
+        </mxCell>
+
+        <!-- 左列：消息平台渠道 -->
+        <mxCell id="cA" value="WhatsApp · Telegram" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-2;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="50" y="110" width="270" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="cB" value="Slack · Discord" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=2;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="50" y="196" width="270" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="cC" value="微信 · 飞书" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="50" y="282" width="270" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="cD" value="iMessage · Signal" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="50" y="368" width="270" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="cE" value="Matrix · Teams · LINE" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-2;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="50" y="454" width="270" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="cF" value="IRC · SMS 等 30+ 渠道" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="50" y="540" width="270" height="62" as="geometry"/>
+        </mxCell>
+
+        <!-- 左列下方备注：微信飞书的接法差异 -->
+        <mxCell id="N" value="微信＝外部 weixin 插件&lt;br&gt;飞书走官方适配插件" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=1;fillColor=#FFEDD5;strokeColor=#FDBA74;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=15;fontColor=#7C2D12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="626" width="290" height="76" as="geometry"/>
+        </mxCell>
+
+        <!-- 中间：网关 -->
+        <mxCell id="GW" value="&lt;b&gt;OpenClaw 网关&lt;/b&gt;&lt;br&gt;自托管 Gateway 进程&lt;br&gt;默认端口 &lt;b&gt;18789&lt;/b&gt;&lt;br&gt;各渠道共用同一进程" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=19;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="560" y="252" width="360" height="232" as="geometry"/>
+        </mxCell>
+
+        <!-- 右侧：干活的三大件 -->
+        <mxCell id="EN" value="&lt;b&gt;Agent 引擎&lt;/b&gt;&lt;br&gt;活在你自己机器上" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="134" width="330" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="PL" value="&lt;b&gt;ClawHub 插件生态&lt;/b&gt;&lt;br&gt;clawhub.ai 即插即用" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="246" width="330" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="RT" value="&lt;b&gt;多 Agent 路由&lt;/b&gt;&lt;br&gt;按 routing 规则分渠道" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=17;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="358" width="330" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="AG1" value="Agent A" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-2;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=16;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="464" width="150" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="AG2" value="Agent B" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=2;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=16;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="464" width="150" height="56" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部横幅：一句话定位 -->
+        <mxCell id="BAN" value="&lt;b&gt;本地优先 · Self-hosted&lt;/b&gt;&lt;br&gt;入口是你天天在用的聊天软件&lt;br&gt;活在你自己机器上，数据不进别人的云" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=1.5;fontFamily=PingFang SC;fontSize=16;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="250" y="736" width="1060" height="92" as="geometry"/>
+        </mxCell>
+
+        <!-- 渠道 → 网关 -->
+        <mxCell id="e1" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;entryX=0;entryY=0.15;exitX=1;exitY=0.5;" edge="1" parent="1" source="cA" target="GW">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;entryX=0;entryY=0.35;exitX=1;exitY=0.5;" edge="1" parent="1" source="cB" target="GW">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;entryX=0;entryY=0.55;exitX=1;exitY=0.5;" edge="1" parent="1" source="cC" target="GW">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;entryX=0;entryY=0.72;exitX=1;exitY=0.5;" edge="1" parent="1" source="cD" target="GW">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;entryX=0.08;entryY=1;exitX=1;exitY=0.5;" edge="1" parent="1" source="cE" target="GW">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;entryX=0.25;entryY=1;exitX=1;exitY=0.5;" edge="1" parent="1" source="cF" target="GW">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 网关 → 干活侧 -->
+        <mxCell id="g1" value="把活交给它" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.18;" edge="1" parent="1" source="GW" target="EN">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="g2" value="取现成能力" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;" edge="1" parent="1" source="GW" target="PL">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="g3" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.82;" edge="1" parent="1" source="GW" target="RT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 路由 → 多 Agent -->
+        <mxCell id="r1" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=1.5;strokeColor=#94A3B8;" edge="1" parent="1" source="RT" target="AG1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=1.5;strokeColor=#94A3B8;" edge="1" parent="1" source="RT" target="AG2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,84 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="ci-path-01" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ===== 三张路线面板容器（不旋转，先画置底） ===== -->
+        <mxCell id="PA" value="" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=18;fillColor=#FFFFFF;strokeColor=#3B82F6;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="480" height="550" as="geometry"/>
+        </mxCell>
+        <mxCell id="PB" value="" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=18;fillColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="220" width="480" height="550" as="geometry"/>
+        </mxCell>
+        <mxCell id="PC" value="" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=10;fontFamily=PingFang SC;fontSize=18;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="220" width="480" height="550" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 顶部路由决策 ===== -->
+        <mxCell id="n_root" value="你在哪跑 Claude Code 自动化？" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=14;rotation=-1;fontFamily=PingFang SC;fontSize=20;fontStyle=1;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="430" y="36" width="740" height="84" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 路线一：裸 CLI（蓝系） ===== -->
+        <mxCell id="n_ah" value="① 裸 claude -p&lt;br&gt;当命令行工具用" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1.5;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="70" y="236" width="420" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_a1" value="&lt;b&gt;触发&lt;/b&gt;&lt;br&gt;脚本 · cron · 流水线直接调" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=16;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="378" width="420" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_a2" value="&lt;b&gt;认证&lt;/b&gt;&lt;br&gt;ANTHROPIC_API_KEY 一条路" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=16;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="508" width="420" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_a3" value="&lt;b&gt;推荐&lt;/b&gt;&lt;br&gt;-p --bare --output-format json" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1.2;fontFamily=PingFang SC;fontSize=16;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="70" y="638" width="420" height="112" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 路线二：GitHub Action（绿系） ===== -->
+        <mxCell id="n_bh" value="② 官方 GitHub Action&lt;br&gt;claude-code-action@v1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="590" y="236" width="420" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_b1" value="&lt;b&gt;触发&lt;/b&gt;&lt;br&gt;PR · issue 评论里 @claude" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=16;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="590" y="378" width="420" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_b2" value="&lt;b&gt;认证&lt;/b&gt;&lt;br&gt;API_KEY 或 OAUTH_TOKEN" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1.2;fontFamily=PingFang SC;fontSize=16;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="590" y="508" width="420" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_b3" value="&lt;b&gt;推荐&lt;/b&gt;&lt;br&gt;配 claude_args + 两道安全闸" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1.2;fontFamily=PingFang SC;fontSize=16;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="590" y="638" width="420" height="112" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 路线三：GitLab beta（琥珀系） ===== -->
+        <mxCell id="n_ch" value="③ GitLab beta 集成&lt;br&gt;webhook + pipeline 触发" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="236" width="420" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_c1" value="&lt;b&gt;触发&lt;/b&gt;&lt;br&gt;push · MR 事件跑 pipeline" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=16;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="378" width="420" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_c2" value="&lt;b&gt;认证&lt;/b&gt;&lt;br&gt;API_KEY 或云厂商变量" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-1.2;fontFamily=PingFang SC;fontSize=16;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="508" width="420" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_c3" value="&lt;b&gt;推荐&lt;/b&gt;&lt;br&gt;pipeline 调 -p --bare dontAsk" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=1;fontFamily=PingFang SC;fontSize=16;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="638" width="420" height="112" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 底部提示条（中性注记） ===== -->
+        <mxCell id="n_note" value="三条路需求不重叠 · 按场景选其一，不要同时都搭" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fillStyle=solid;arcSize=12;rotation=-0.6;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1F2937;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="842" width="1120" height="76" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 连线 ===== -->
+        <mxCell id="e_r_a" value="自家服务器 · 本地脚本" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.1;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_root" target="n_ah">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_r_b" value="PR · issue 评论 @ 一句" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_root" target="n_bh">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_r_c" value="人在 GitLab" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;fillStyle=solid;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.9;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_root" target="n_ch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

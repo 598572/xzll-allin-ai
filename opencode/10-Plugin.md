@@ -79,6 +79,8 @@ export const CustomToolsPlugin: Plugin = async (ctx) => {
 
 > **重名优先级**：插件自定义工具若与内置工具同名，**插件工具优先**（覆盖内置）。想给某个工具加前/后处理，用同名包装是个省事套路。
 
+![图：OpenCode 插件 hooks 数据流](../assets/plugin-hooks-flow.png)
+
 **hook 事件类型速查**（按类别，官网 plugins 页 Events 段）：
 
 | 类别 | 事件 |

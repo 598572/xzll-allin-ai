@@ -47,6 +47,8 @@ claude
 
 **④ 加载优先级（高 → 低）**——CC 从当前目录**向上遍历**目录树，把沿途每个目录的 `CLAUDE.md`/`CLAUDE.local.md` **全部拼接**进上下文（不是覆盖），靠工作目录近的最后读：
 
+![图：CLAUDE.md 四层记忆的优先级、查找顺序与 @path 导入](../assets/claudemd-layers.png)
+
 | 作用域 | 路径 | 用途 | 是否进 Git |
 |---|---|---|---|
 | 企业策略（managed） | macOS：`/Library/Application Support/ClaudeCode/CLAUDE.md`<br>Linux/WSL：`/etc/claude-code/CLAUDE.md`<br>Windows：`C:\Program Files\ClaudeCode\CLAUDE.md`<br>或在 `managed-settings.json` 写 `claudeMd` 键内联 | 组织级强制规则（仅由 IT/DevOps 管，个人设置里写 `claudeMd` 无效） | 由 IT 管 |
