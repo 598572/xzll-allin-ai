@@ -13,8 +13,8 @@
 | 阶段 | 核心思想 | 关注点 | 本仓库对应 |
 |---|---|---|---|
 | Prompt Engineering | 怎么问 AI | 单条提示词 | 各工具文档中的 Prompt 示例 |
-| Context Engineering | 给 AI 什么信息 | 上下文 / 知识库 / RAG | `CLAUDE.md` + [`拓展/obsidian/`](../obsidian/)（RAG） |
-| Harness Engineering | 如何组织能力 | 工具 / 流程 / MCP 编排 | [`claude-code/`](../../claude-code/) + [`opencode/`](../../opencode/) 组件 |
+| Context Engineering | 给 AI 什么信息 | 上下文 / 知识库 / RAG | `CLAUDE.md` + [`obsidian/`](../obsidian/)（RAG） |
+| Harness Engineering | 如何组织能力 | 工具 / 流程 / MCP 编排 | [`claude-code/`](../claude-code/) + [`opencode/`](../opencode/) 组件 |
 | **Loop Engineering** | **让 AI 持续创造结果** | **设计自运行系统** | **本目录** |
 
 ## Loop 的核心循环（五阶段闭环）

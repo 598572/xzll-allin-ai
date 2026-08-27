@@ -11,7 +11,11 @@ AI 开发工具中文指南：Claude Code / OpenCode / Codex / Hermes / OpenClaw
 ```
 ├── claude-code/    CC：安装 + 组件总览 + 组件详解 + 速查 + 精选
 ├── opencode/       OC：安装 + 组件总览 + 组件详解 + CC迁移 + 速查 + 配置 + 快捷键 + CLI/SDK
-├── 拓展/           codex/ · hermes/(含 OpenClaw) · obsidian/ · loop工程/ · 推荐开源项目/
+├── codex/          Codex：安装 + 速查 + 与 CC/OC 对比选型
+├── hermes/         Hermes（含 OpenClaw）：安装 + 配置 + 实战
+├── obsidian/       Obsidian：本体 + AI 插件 + MCP/RAG
+├── loop工程/       /loop + cron + Routines 长期自动化
+├── 推荐开源项目/   开源项目速查 + GitHub 月榜
 ├── README.md       全局导航地图
 └── LICENSE
 ```
