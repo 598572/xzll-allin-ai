@@ -67,6 +67,30 @@ irm https://claude.ai/install.ps1 | iex
 4. 🚪 [从 CC 迁移 OpenCode](./opencode/11-从CC迁移.md) —— 已有 Claude Code 习惯？一张对照表平滑切换
 5. ♻️ [Loop 工程实战](./loop工程/01-loop工程实战.md) —— 任务跑完还想让它自己接着跑？从这里开始
 
+## 📝 掘金精选
+
+仓库里的文档是沉淀版，掘金上是持续更新的实战直播——同一套打法，两种形态：
+
+**AI 编程 & Agent**
+
+| 文章 | 热度 |
+|---|---|
+| 🔥 [别再裸用 Claude Code 了！32 个亲测 Skills + 8 个 MCP，开发效率直接拉满！](https://juejin.cn/post/7620060655607857178) | 836 赞 · 8.7w 阅读 |
+| [用好 CC，事半功倍！Claude Code 命令大全：黄金命令、多模型配置、Hooks 与踩坑记录](https://juejin.cn/post/7636949170260328475) | 170 赞 · 1.4w 阅读 |
+| [零基础用 AI 写 App？兄弟 😂 醒醒吧，那只是个玩具罢了！](https://juejin.cn/post/7644029980892905518) | 113 赞 · 1w 阅读 |
+| [OpenClaw 从零配置指南：接入飞书 + 常用命令 + 原理图解](https://juejin.cn/post/7613330850830843954) | 6.9k 阅读 |
+| [AI Agent 扫盲：16 个概念 + 11 张图 + 38 个开源项目推荐](https://juejin.cn/post/7652201148236283923) | 与「推荐开源项目」目录同源 |
+| [从 8 年 Java 开发到 AI 工程师的进阶规划 💪🏻](https://juejin.cn/post/7597989474971238450) | 转型路线图 |
+
+**全栈 & IM 硬核**
+
+| 文章 | 热度 |
+|---|---|
+| [nginx 一把梭！（超详细讲解+实操）](https://juejin.cn/post/7306041273822527514) | 1079 赞 · 5.8w 阅读 |
+| [我花两年业余时间做了个 IM 系统，然后呢 😂？？](https://juejin.cn/post/7641229739895357486) | XZLL-IM 的起点 |
+
+👉 **[还有 97 篇，去掘金主页继续逛 →](https://juejin.cn/user/1239904847403927/posts)**
+
 <details>
 <summary><b>🖼️ 先看看里面的内容长什么样</b></summary>
 <br/>
