@@ -1,0 +1,62 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="engine-routing-01" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t1" value="双引擎双路线：汇入 Claude Code 与 OpenCode" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;fontSize=22;fontStyle=1;fontFamily=PingFang SC;fillColor=#FAE8FF;strokeColor=#C026D3;fontColor=#701A75;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="440" y="30" width="720" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="cloud" value="&lt;b&gt;云端旗舰引擎&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;订阅或 API · 长链推理稳&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fontSize=19;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="140" y="130" width="440" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="local" value="&lt;b&gt;本地吞吐引擎&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;Ollama / vLLM · 廉价量大&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fontSize=19;fontStyle=1;fontFamily=PingFang SC;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="130" width="440" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="routeA" value="&lt;b&gt;路线 A · 兼容端点&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;改环境变量零改造&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fontSize=19;fontStyle=1;fontFamily=PingFang SC;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="140" y="370" width="440" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="routeB" value="&lt;b&gt;路线 B · provider 层&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;配置文件引擎随便换&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fontSize=19;fontStyle=1;fontFamily=PingFang SC;fillColor=#CCFBF1;strokeColor=#0D9488;fontColor=#134E4A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="370" width="440" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="cc" value="&lt;b&gt;Claude Code&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;主攻跨模块与疑难 bug&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fontSize=19;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="140" y="620" width="440" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="oc" value="&lt;b&gt;OpenCode&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;批量注释与格式转换&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fontSize=19;fontStyle=1;fontFamily=PingFang SC;fillColor=#FAE8FF;strokeColor=#C026D3;fontColor=#701A75;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="620" width="440" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="router" value="&lt;b&gt;混合路由&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;任务派给谁写进表&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;fontSize=17;fontStyle=1;fontFamily=PingFang SC;fillColor=#FFEDD5;strokeColor=#FDBA74;fontColor=#7C2D12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="660" y="620" width="280" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="兼容端点" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontStyle=1;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="cloud" target="routeA">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="本地 API" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontStyle=1;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="local" target="routeB">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="三个环境变量" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontStyle=1;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="routeA" target="cc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="opencode.json" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontStyle=1;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="routeB" target="oc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="API 也是 provider" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;dashed=1;fontSize=15;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="cloud" target="routeB">
+          <mxGeometry x="-0.4" relative="1" as="geometry">
+            <mxPoint as="offset" x="0" y="-20"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="端点也可指本地" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;dashed=1;fontSize=15;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="local" target="routeA">
+          <mxGeometry x="-0.4" relative="1" as="geometry">
+            <mxPoint as="offset" x="0" y="-20"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="派主攻活" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontStyle=1;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="router" target="cc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="派批量活" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontStyle=1;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="router" target="oc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="context-budget-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="title" value="上下文预算三分区：常驻 · 按需 · 清空" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=2;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;" vertex="1" parent="1"><mxGeometry x="380" y="26" width="840" height="48" as="geometry"/></mxCell>
+
+        <!-- 入口 -->
+        <mxCell id="entry" value="每条内容进场前&lt;br&gt;先过一遍三问" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fillColor=#FAE8FF;strokeColor=#C026D3;fontColor=#701A75;" vertex="1" parent="1"><mxGeometry x="585" y="100" width="430" height="56" as="geometry"/></mxCell>
+
+        <!-- 三区分区头 -->
+        <mxCell id="z1h" value="① 常驻区 ｜ 每轮必付的房租" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=2;fontFamily=PingFang SC;fontSize=19;fontStyle=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;" vertex="1" parent="1"><mxGeometry x="50" y="200" width="430" height="52" as="geometry"/></mxCell>
+        <mxCell id="z2h" value="② 按需区 ｜ 用到的时候才入场" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=2;fontFamily=PingFang SC;fontSize=19;fontStyle=1;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;" vertex="1" parent="1"><mxGeometry x="585" y="200" width="430" height="52" as="geometry"/></mxCell>
+        <mxCell id="z3h" value="③ 释放区 ｜ 会话是消耗品" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=2;fontFamily=PingFang SC;fontSize=19;fontStyle=1;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;" vertex="1" parent="1"><mxGeometry x="1120" y="200" width="430" height="52" as="geometry"/></mxCell>
+
+        <!-- 常驻区：三问自检 -->
+        <mxCell id="q1" value="&lt;b&gt;第一问：用得上吗&lt;/b&gt;&lt;br&gt;特定任务才用就去按需" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;strokeWidth=1;fontFamily=PingFang SC;fontSize=16;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;" vertex="1" parent="1"><mxGeometry x="50" y="292" width="430" height="76" as="geometry"/></mxCell>
+        <mxCell id="q2" value="&lt;b&gt;第二问：会变吗&lt;/b&gt;&lt;br&gt;基本不变才够格常驻" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;strokeWidth=1;fontFamily=PingFang SC;fontSize=16;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;" vertex="1" parent="1"><mxGeometry x="50" y="408" width="430" height="76" as="geometry"/></mxCell>
+        <mxCell id="q3" value="&lt;b&gt;第三问：够短吗&lt;/b&gt;&lt;br&gt;两百行以内才常驻" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;strokeWidth=1;fontFamily=PingFang SC;fontSize=16;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;" vertex="1" parent="1"><mxGeometry x="50" y="524" width="430" height="76" as="geometry"/></mxCell>
+        <mxCell id="pass" value="&lt;b&gt;三问全过才常驻&lt;/b&gt;&lt;br&gt;系统提示＋记忆文件" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;" vertex="1" parent="1"><mxGeometry x="50" y="640" width="430" height="76" as="geometry"/></mxCell>
+        <mxCell id="red" value="&lt;b&gt;红线：合计超 15%&lt;/b&gt;&lt;br&gt;先分流再干活" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;strokeWidth=1;fontFamily=PingFang SC;fontSize=16;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;" vertex="1" parent="1"><mxGeometry x="50" y="756" width="430" height="76" as="geometry"/></mxCell>
+
+        <!-- 按需区：三种形态 -->
+        <mxCell id="a1" value="&lt;b&gt;子目录 CLAUDE.md&lt;/b&gt;&lt;br&gt;读到该目录才注入" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;strokeWidth=1;fontFamily=PingFang SC;fontSize=16;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;" vertex="1" parent="1"><mxGeometry x="585" y="292" width="430" height="76" as="geometry"/></mxCell>
+        <mxCell id="a2" value="&lt;b&gt;rules 规则文件&lt;/b&gt;&lt;br&gt;路径命中才加载" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;strokeWidth=1;fontFamily=PingFang SC;fontSize=16;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;" vertex="1" parent="1"><mxGeometry x="585" y="408" width="430" height="76" as="geometry"/></mxCell>
+        <mxCell id="a3" value="&lt;b&gt;普通文档＋指名读取&lt;/b&gt;&lt;br&gt;大段结论按需再读" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;strokeWidth=1;fontFamily=PingFang SC;fontSize=16;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;" vertex="1" parent="1"><mxGeometry x="585" y="524" width="430" height="76" as="geometry"/></mxCell>
+        <mxCell id="a4" value="&lt;b&gt;大件原文不进对话&lt;/b&gt;&lt;br&gt;只留结论，落盘存档" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;" vertex="1" parent="1"><mxGeometry x="585" y="640" width="430" height="76" as="geometry"/></mxCell>
+
+        <!-- 释放区：压缩与清空 -->
+        <mxCell id="b1" value="&lt;b&gt;压缩：同任务继续做&lt;/b&gt;&lt;br&gt;先小结归档再紧凑化" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;strokeWidth=1;fontFamily=PingFang SC;fontSize=16;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;" vertex="1" parent="1"><mxGeometry x="1120" y="292" width="430" height="76" as="geometry"/></mxCell>
+        <mxCell id="b2" value="&lt;b&gt;清空：换任务或塌方&lt;/b&gt;&lt;br&gt;结论落盘后重开" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;strokeWidth=1;fontFamily=PingFang SC;fontSize=16;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;" vertex="1" parent="1"><mxGeometry x="1120" y="408" width="430" height="76" as="geometry"/></mxCell>
+        <mxCell id="b3" value="&lt;b&gt;留准三件事&lt;/b&gt;&lt;br&gt;做过 · 定了 · 接下来" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;" vertex="1" parent="1"><mxGeometry x="1120" y="524" width="430" height="76" as="geometry"/></mxCell>
+        <mxCell id="b4" value="&lt;b&gt;沉淀物才是资产&lt;/b&gt;&lt;br&gt;清空的勇气是免费的" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;strokeWidth=1;fontFamily=PingFang SC;fontSize=16;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;" vertex="1" parent="1"><mxGeometry x="1120" y="640" width="430" height="76" as="geometry"/></mxCell>
+
+        <!-- 底部收束 -->
+        <mxCell id="bar" value="&lt;b&gt;清空不丢东西&lt;/b&gt;&lt;br&gt;前提是资产已落盘" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fillColor=#CCFBF1;strokeColor=#0D9488;fontColor=#134E4A;" vertex="1" parent="1"><mxGeometry x="50" y="872" width="1500" height="64" as="geometry"/></mxCell>
+
+        <!-- 判断流向 -->
+        <mxCell id="e1" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="entry" target="q1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="是" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="q1" target="q2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="是" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="q2" target="q3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="是" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="q3" target="pass"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="否" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;dashed=1;dashPattern=2 4;fontFamily=PingFang SC;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="q1" target="a1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="否" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;dashed=1;dashPattern=2 4;fontFamily=PingFang SC;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="q2" target="a2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="否" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;dashed=1;dashPattern=2 4;fontFamily=PingFang SC;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="q3" target="a3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="变笨变慢" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="a4" target="b1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="换新任务" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="a4" target="b2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" value="先落盘" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b2" target="b3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" value="归档" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b3" target="b4"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="local-3axis-01" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t1" value="本地化三轴决策：三道闸汇入形态阶梯" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;fontSize=22;fontStyle=1;fontFamily=PingFang SC;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="440" y="30" width="720" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="axis1" value="&lt;b&gt;轴一 · 数据敏感度&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;数据能否出网络边界&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-2;fontSize=19;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="50" y="150" width="310" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="axis2" value="&lt;b&gt;轴二 · 调用规模&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;高频批量才值得自建&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fontSize=19;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="50" y="370" width="310" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="axis3" value="&lt;b&gt;轴三 · 可用性要求&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;断网隔离还得干活吗&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fontSize=19;fontStyle=1;fontFamily=PingFang SC;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="50" y="590" width="310" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="hub" value="&lt;b&gt;三轴自检 · 命中几项&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;条款与数字才算真需求&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=2;fontSize=19;fontStyle=1;fontFamily=PingFang SC;fillColor=#FAE8FF;strokeColor=#C026D3;fontColor=#701A75;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="500" y="370" width="270" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="cloud" value="&lt;b&gt;留在云端&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;订阅与免费额度用满&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-2;fontSize=19;fontStyle=1;fontFamily=PingFang SC;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="500" y="620" width="270" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="step1" value="&lt;b&gt;一档 · 工位机&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;个人尝鲜 · 单人低频&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fontSize=17;fontStyle=1;fontFamily=PingFang SC;fillColor=#CCFBF1;strokeColor=#0D9488;fontColor=#134E4A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="680" width="340" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="step2" value="&lt;b&gt;二档 · 私有内网部署&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;团队共享推理服务&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fontSize=17;fontStyle=1;fontFamily=PingFang SC;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="430" width="340" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="step3" value="&lt;b&gt;三档 · 企业网关&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;敏感本地 · 余量上云&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fontSize=17;fontStyle=1;fontFamily=PingFang SC;fillColor=#E0E7FF;strokeColor=#6366F1;fontColor=#3730A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="180" width="340" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="axis1" target="hub">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="axis2" target="hub">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="axis3" target="hub">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="命中 0 项" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontStyle=1;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="hub" target="cloud">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="命中一项进阶梯" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontStyle=1;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="hub" target="step1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="调用量上来" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontStyle=1;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="step1" target="step2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="交付与多环境" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontStyle=1;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="step2" target="step3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

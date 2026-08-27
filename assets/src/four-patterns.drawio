@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="four-patterns-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="title" value="结构化提示词四模式：把话拆进固定槽位" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=2;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;" vertex="1" parent="1"><mxGeometry x="300" y="26" width="1000" height="48" as="geometry"/></mxCell>
+
+        <!-- 中央竖排丝带 -->
+        <mxCell id="ribbon" value="四 大 基 本 功" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;horizontal=0;arcSize=12;strokeWidth=2;fontFamily=PingFang SC;fontSize=20;fontStyle=1;fillColor=#CCFBF1;strokeColor=#0D9488;fontColor=#134E4A;" vertex="1" parent="1"><mxGeometry x="750" y="120" width="100" height="462" as="geometry"/></mxCell>
+
+        <!-- 象限一：角色设定 -->
+        <mxCell id="h1" value="模式一 · 角色设定" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=2;fontFamily=PingFang SC;fontSize=20;fontStyle=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;" vertex="1" parent="1"><mxGeometry x="70" y="120" width="620" height="52" as="geometry"/></mxCell>
+        <mxCell id="b1" value="一次性划定注意力边界&lt;br&gt;&lt;b&gt;口诀：只挑漏洞，不夸人&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;strokeWidth=1;fontFamily=PingFang SC;fontSize=18;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;" vertex="1" parent="1"><mxGeometry x="70" y="196" width="620" height="110" as="geometry"/></mxCell>
+
+        <!-- 象限二：约束前置 -->
+        <mxCell id="h2" value="模式二 · 约束前置" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=2;fontFamily=PingFang SC;fontSize=20;fontStyle=1;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;" vertex="1" parent="1"><mxGeometry x="910" y="120" width="620" height="52" as="geometry"/></mxCell>
+        <mxCell id="b2" value="负面清单可判定、可机检&lt;br&gt;&lt;b&gt;口诀：一条约束一条检查&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;strokeWidth=1;fontFamily=PingFang SC;fontSize=18;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;" vertex="1" parent="1"><mxGeometry x="910" y="196" width="620" height="110" as="geometry"/></mxCell>
+
+        <!-- 象限三：输出契约 -->
+        <mxCell id="h3" value="模式三 · 输出契约" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=2;fontFamily=PingFang SC;fontSize=20;fontStyle=1;fillColor=#FAE8FF;strokeColor=#C026D3;fontColor=#701A75;" vertex="1" parent="1"><mxGeometry x="70" y="396" width="620" height="52" as="geometry"/></mxCell>
+        <mxCell id="b3" value="格式即接口，程序可消费&lt;br&gt;&lt;b&gt;口诀：脚本不靠人眼跑通&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;strokeWidth=1;fontFamily=PingFang SC;fontSize=18;fillColor=#FAE8FF;strokeColor=#C026D3;fontColor=#701A75;" vertex="1" parent="1"><mxGeometry x="70" y="472" width="620" height="110" as="geometry"/></mxCell>
+
+        <!-- 象限四：少样本 -->
+        <mxCell id="h4" value="模式四 · 少样本" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;strokeWidth=2;fontFamily=PingFang SC;fontSize=20;fontStyle=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;" vertex="1" parent="1"><mxGeometry x="910" y="396" width="620" height="52" as="geometry"/></mxCell>
+        <mxCell id="b4" value="好示例胜过十行描述&lt;br&gt;&lt;b&gt;口诀：反例带注释最值钱&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;strokeWidth=1;fontFamily=PingFang SC;fontSize=18;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;" vertex="1" parent="1"><mxGeometry x="910" y="472" width="620" height="110" as="geometry"/></mxCell>
+
+        <!-- 底部收束 -->
+        <mxCell id="bar" value="发送前过一遍四个槽位&lt;br&gt;&lt;b&gt;缺哪个，补哪个&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;" vertex="1" parent="1"><mxGeometry x="70" y="652" width="1460" height="64" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

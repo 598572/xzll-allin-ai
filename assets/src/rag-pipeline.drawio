@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="rag-pipeline-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="RAG 五件套管道：距离藏在每环的决定点" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="310" y="20" width="980" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 阶段标注 -->
+        <mxCell id="ph1" value="—— 离线索引 · 写入时一次 ——" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="80" y="146" width="840" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ph2" value="—— 在线查询 · 每次提问 ——" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="980" y="146" width="540" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- 主管道五件套 -->
+        <mxCell id="p1" value="&lt;b&gt;① 切片&lt;/b&gt;&lt;br&gt;切法决定检索天花板" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="80" y="200" width="240" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2" value="&lt;b&gt;② 向量化&lt;/b&gt;&lt;br&gt;选嵌入模型，一次定死" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="380" y="200" width="240" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3" value="&lt;b&gt;③ 入库&lt;/b&gt;&lt;br&gt;元数据写入时想好" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#FAE8FF;strokeColor=#C026D3;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#701A75;" vertex="1" parent="1">
+          <mxGeometry x="680" y="200" width="240" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4" value="&lt;b&gt;④ 检索&lt;/b&gt;&lt;br&gt;双路召回再统一重排" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="980" y="200" width="240" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="p5" value="&lt;b&gt;⑤ 生成&lt;/b&gt;&lt;br&gt;排序 · 来源 · 宁缺毋滥" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="200" width="240" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- 管道主链 -->
+        <mxCell id="e1" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1" target="p2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2" target="p3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3" target="p4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p4" target="p5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 中部提示 -->
+        <mxCell id="mid" value="换切片、换模型、加重排——&lt;br&gt;任何改动都先过「评测闭环」" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="380" y="500" width="520" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- 三个决定点气泡：虚线上指对应环节 -->
+        <mxCell id="d1" value="&lt;b&gt;决定点 · 切片策略&lt;/b&gt;&lt;br&gt;语义完整优先" style="ellipse;whiteSpace=wrap;html=1;sketch=1;rotation=-1.5;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontStyle=1;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="70" y="480" width="260" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="d2" value="&lt;b&gt;决定点 · 混合检索&lt;/b&gt;&lt;br&gt;双路召回＋重排" style="ellipse;whiteSpace=wrap;html=1;sketch=1;rotation=1.5;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontStyle=1;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="970" y="480" width="260" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="d3" value="&lt;b&gt;决定点 · 评测闭环&lt;/b&gt;&lt;br&gt;先评测后合并" style="ellipse;whiteSpace=wrap;html=1;sketch=1;rotation=-1;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontStyle=1;fontColor=#831843;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="480" width="260" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="da1" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#D97706;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="d1" target="p1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="da2" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#D97706;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="d2" target="p4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="da3" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#D97706;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3" target="p5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;评测集先于一切调参&lt;/b&gt;：跑不进脚本的评价体系，两周后必死" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.5;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="80" y="700" width="1440" height="60" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

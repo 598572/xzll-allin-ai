@@ -1,0 +1,69 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="minimal-agent-loop-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="最小可用 Agent：环形循环 + 两道护栏" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="380" y="20" width="840" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 环上五节点 -->
+        <mxCell id="n1" value="&lt;b&gt;① 目标入列&lt;/b&gt;&lt;br&gt;任务目标交给模型" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.5;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="690" y="110" width="220" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="ctr" value="&lt;b&gt;② 模型推理&lt;/b&gt;&lt;br&gt;&lt;br&gt;答话，或出工具意图&lt;br&gt;整个循环绕着它转" style="ellipse;whiteSpace=wrap;html=1;sketch=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="640" y="290" width="320" height="320" as="geometry"/>
+        </mxCell>
+        <mxCell id="n5" value="&lt;b&gt;⑤ 完成交卷&lt;/b&gt;&lt;br&gt;模型答话，循环出口" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="160" y="400" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="n3" value="&lt;b&gt;③ 工具意图&lt;/b&gt;&lt;br&gt;想调的工具与参数" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#FAE8FF;strokeColor=#C026D3;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#701A75;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="400" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="n4" value="&lt;b&gt;④ 执行回填&lt;/b&gt;&lt;br&gt;你的代码动手干活" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="690" y="700" width="220" height="96" as="geometry"/>
+        </mxCell>
+
+        <!-- 环形主链 -->
+        <mxCell id="e1" value="目标交给模型" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n1" target="ctr">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="模型给出调用意图" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ctr" target="n3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="真正动手的是你的代码" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n3" target="n4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="结果喂回 · 再来一圈" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=3;strokeColor=#EF4444;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#991B1B;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="n4" target="ctr">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="模型答话 · 交卷退出" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ctr" target="n5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 环外两道护栏：红色虚线兜住循环 -->
+        <mxCell id="g1" value="&lt;b&gt;护栏一 · 最大步数硬顶&lt;/b&gt;&lt;br&gt;触顶强制收工，不许静默失败" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="160" y="910" width="480" height="104" as="geometry"/>
+        </mxCell>
+        <mxCell id="g2" value="&lt;b&gt;护栏二 · 工具白名单&lt;/b&gt;&lt;br&gt;名单外礼貌拒绝，拒绝也回传" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="960" y="910" width="480" height="104" as="geometry"/>
+        </mxCell>
+        <mxCell id="ge1" value="防失控" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#EF4444;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#991B1B;labelBackgroundColor=#ffffff;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="g1" target="ctr">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ge2" value="防越权" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#EF4444;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#991B1B;labelBackgroundColor=#ffffff;exitX=0.3;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="g2" target="n4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;四十行里没有一行是智能&lt;/b&gt;：递话、动手、记账——智能全在模型那边" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="160" y="1080" width="1280" height="64" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

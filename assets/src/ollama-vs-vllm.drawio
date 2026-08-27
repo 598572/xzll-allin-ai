@@ -1,0 +1,74 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="ollama-vs-vllm-01" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t1" value="Ollama 与 vLLM：中间一道升格分界" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;fontSize=22;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="440" y="30" width="720" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="lh" value="&lt;span style='font-size:20px'&gt;&lt;b&gt;Ollama · 桌面低频体验&lt;/b&gt;&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;fontSize=20;fontStyle=1;fontFamily=PingFang SC;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="150" width="560" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="l1" value="&lt;b&gt;定位：本机体验优先&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;桌面级推理工具常驻&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fontSize=17;fontStyle=1;fontFamily=PingFang SC;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="60" y="250" width="560" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="l2" value="&lt;b&gt;擅长：单人低频试模型&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;快速拉取 · 随起随停&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fontSize=17;fontStyle=1;fontFamily=PingFang SC;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="60" y="380" width="560" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="l3" value="&lt;b&gt;心智：一条命令即用&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;不用懂驱动与资源账&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fontSize=17;fontStyle=1;fontFamily=PingFang SC;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="60" y="510" width="560" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="l4" value="&lt;b&gt;位置：开发机&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;起草与本地验证主场&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fontSize=17;fontStyle=1;fontFamily=PingFang SC;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="60" y="640" width="560" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="mh" value="&lt;b&gt;升格分界&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;fontSize=19;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="720" y="150" width="180" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1" value="显卡空转等请求" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-2;fontSize=16;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="720" y="250" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2" value="用户排队等显卡" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=2;fontSize=16;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="720" y="380" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3" value="上下文挤爆显存" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-2;fontSize=16;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="720" y="510" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="m4" value="&lt;b&gt;两条腿走路&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;引擎可共存&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;fontSize=17;fontStyle=1;fontFamily=PingFang SC;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="720" y="640" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="rh" value="&lt;span style='font-size:20px'&gt;&lt;b&gt;vLLM · 并发生产服务&lt;/b&gt;&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;fontSize=20;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="960" y="150" width="580" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1" value="&lt;b&gt;定位：吞吐服务化优先&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;省显存 · 请求不打散&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fontSize=17;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="960" y="250" width="580" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" value="&lt;b&gt;擅长：多用户高并发&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;团队共享推理服务&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fontSize=17;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="960" y="380" width="580" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" value="&lt;b&gt;心智：要算资源三笔账&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;权重 · KV 缓存 · 余量&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fontSize=17;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="960" y="510" width="580" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r4" value="&lt;b&gt;配套：正经微服务运维&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:15px'&gt;鉴权 · 压测 · 版本固化&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fontSize=17;fontStyle=1;fontFamily=PingFang SC;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="960" y="640" width="580" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="低频遇上天花板" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontStyle=1;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="lh" target="mh">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="0" y="22"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="升格 · 吞吐优先" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontStyle=1;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="mh" target="rh">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="0" y="22"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="起草 · 本地验证" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="m4" target="l4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="扛正式流量" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontFamily=PingFang SC;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="m4" target="r4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
