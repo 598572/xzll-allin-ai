@@ -1,56 +1,89 @@
-# XZLL · AI 开发工具中文指南
-
 <div align="center">
 
-**All in AI**  ·  Claude Code · OpenCode · Codex · Hermes · OpenClaw · Obsidian · Loop · 开源项目
+<img src="./assets/banner.png" alt="XZLL · AI 开发工具中文指南"/>
 
-一套**中文工具指南**：安装、组件、命令速查、配置、踩坑。每条命令/参数/配置字段都对照官方文档核实并标注核实日期——**无废话，源自官网**。
+**All in AI** —— 把 AI 编程工具一次性讲透的中文仓库
+
+[![口号](https://img.shields.io/badge/无废话-源自官网核实-DC2626)](#-质量红线) [![License](https://img.shields.io/badge/License-MIT-green)](./LICENSE) [![ stars](https://img.shields.io/github/stars/598572/xzll-allin-ai?style=social&label=%E7%82%B9%E4%B8%AAStar)](https://github.com/598572/xzll-allin-ai/stargazers)
+
+每条命令、每个参数都对照官方文档核实并标注日期——查得到出处，用得放心。
 
 </div>
 
-## 本仓库是什么
+---
 
-面向 AI 开发工具的中文速查与深度指南。覆盖：
+## ⚡ 30 秒上手
 
-| 目录 | 内容 |
+不想看字？复制这条命令，装完就能干活：
+
+```bash
+# macOS / Linux / WSL —— 装 Claude Code（原生二进制，无需 Node）
+curl -fsSL https://claude.ai/install.sh | bash
+
+# Windows PowerShell
+irm https://claude.ai/install.ps1 | iex
+```
+
+进你的项目目录敲 `claude`，浏览器登一次账号即可开始对话。想看完整安装姿势（多系统 / 国产模型配置 / 登录排错）→ [Claude Code 安装与配置](./claude-code/01-安装与配置.md)。
+
+## 🧰 七大武器库
+
+| | 目录 | 一句话介绍 |
+|---|---|---|
+| 🤖 | [**Claude Code**](./claude-code/) | 终端编程主力：安装 → 18 篇组件详解 → 662 行命令速查 |
+| 🔓 | [**OpenCode**](./opencode/) | 开源自托管首选：16 篇详解 + 从 Claude Code 平滑迁移 |
+| 🦾 | [**Codex**](./codex/) | OpenAI 官方编程 Agent：速查 + 三工具选型横评 |
+| 🧬 | [**Hermes & OpenClaw**](./hermes/) | 自我改进型 Agent + 消息平台 AI 助手 |
+| 🧠 | [**Obsidian**](./obsidian/) | 本地知识库 AI 化：插件全景 / MCP+RAG / 本地零云端 |
+| ♾️ | [**Loop 工程**](./loop工程/) | 把一次性任务升级成长期自动化 |
+| 🌟 | [**推荐开源项目**](./推荐开源项目/) | AI Agent 方向 38 个开源项目 + GitHub 月榜盘点 |
+
+<div align="center">
+
+<img src="./assets/tool-picker.png" width="700" alt="工具选型决策树"/>
+
+<sub>不知道从哪个开始？从「你想干嘛」出发，一图定工具。</sub>
+
+</div>
+
+## 💎 这里和官网的区别
+
+官网教你「怎么装」，这里还告诉你「怎么选、别踩什么坑」：
+
+| 官网不会给你的 | 直达 |
 |---|---|
-| [`claude-code/`](./claude-code/) | Claude Code 安装 + 组件总览 + 18 篇详解 + 命令速查（对照 [code.claude.com/docs](https://code.claude.com/docs) 核实） |
-| [`opencode/`](./opencode/) | OpenCode 安装 + 组件 + 配置 + 快捷键 + CLI/SDK + 从 CC 迁移（对照 [opencode.ai/docs](https://opencode.ai/docs) 核实） |
-| [`codex/`](./codex/) | OpenAI Codex（编程 Agent）：安装 + 命令速查 + 与 CC/OC 对比选型 |
-| [`hermes/`](./hermes/) | Hermes Agent（自我改进型）+ OpenClaw（消息平台 AI 助手） |
-| [`obsidian/`](./obsidian/) | Obsidian：AI 时代本地知识库（本体 + AI 插件 + MCP/RAG） |
-| [`loop工程/`](./loop工程/) | `/loop` + cron + Routines 长期自动化工程 |
-| [`推荐开源项目/`](./推荐开源项目/) | AI Agent 方向 38 个开源项目 + GitHub 月榜盘点 |
+| **三工具横评选型**（该用哪个？何时混用？） | [Codex 与 CC/OC 对比](./codex/03-与CC-OpenCode对比.md) |
+| **亲测精选**（真正好用的 Skill + MCP 清单） | [Skills 与 MCP 精选](./claude-code/13-Skills与MCP精选.md) |
+| **中文聚合直达**（七个工具一个仓库看全） | 上方「七大武器库」按需进入 |
+| **开源生态雷达**（这个月大家在用什么） | [GitHub 月榜盘点](./推荐开源项目/02-GitHub月榜盘点.md) |
 
-### 本仓库不重复官网
+## 🎁 必读五篇
 
-教程是地基：安装、组件、命令——这些官网都有，这里给你中文速查。
+刚进来不知道看啥？先吃这五篇最干的：
 
-对比、精选、踩坑才是特色：
+1. 🏗️ [Claude Code 组件总览](./claude-code/02-组件总览.md) —— 九大组件一图看懂全局
+2. 🔐 [设置与权限](./claude-code/14-设置与权限.md) —— 一次工具调用的三色评估，权限机制彻底讲透
+3. 🛡️ [Hooks](./claude-code/07-Hooks.md) —— 让规则变成硬约束，而不是建议
+4. 🚪 [从 CC 迁移 OpenCode](./opencode/11-从CC迁移.md) —— 已有 Claude Code 习惯？一张对照表平滑切换
+5. ♻️ [Loop 工程实战](./loop工程/01-loop工程实战.md) —— 任务跑完还想让它自己接着跑？从这里开始
 
-| 官网给不了你的 | 在这里 |
-|---|---|
-| **工具横向选型**（"按任务选模型"） | [Codex 与 CC/OC 对比](./codex/03-与CC-OpenCode对比.md) |
-| **中文聚合**（一个地方看 CC/OC/Codex/Hermes/OpenClaw/Obsidian/Loop） | 本页全局导航 |
-| **亲测精选**（实操过的 Skill + MCP） | [CC Skills 与 MCP 精选](./claude-code/13-Skills与MCP精选.md) |
-| **开源生态趋势**（月榜盘点） | [GitHub 月榜](./推荐开源项目/02-GitHub月榜盘点.md) |
+<details>
+<summary><b>🖼️ 先看看里面的内容长什么样</b></summary>
+<br/>
 
-## 怎么用
+<img src="./assets/cc-components.png" width="720" alt="Claude Code 组件全景"/>
 
-![工具选型决策树](./assets/tool-picker.png)
+<sub>↑ Claude Code 组件全景——全仓 19 张这种手绘彩图，处处是这种一眼抓住重点的图。</sub>
 
-图：工具选型决策树——从「你想干嘛」出发，六条路径各通向一个工具：终端编程主力选 Claude Code，开源自托管选 OpenCode，OpenAI 生态绑定选 Codex，消息平台 AI 助手选 OpenClaw，个人知识库 AI 化选 Obsidian，想升级成长期自动化就进 loop工程。
+<br/>
 
-| 你是谁 / 想干嘛 | 走这条路 |
-|---|---|
-| 🆕 第一次接触 | [CC 安装](./claude-code/01-安装与配置.md) → [组件总览](./claude-code/02-组件总览.md) → 按需看组件 → [命令速查](./claude-code/12-命令速查表.md) |
-| 🔍 查命令 | [CC 命令速查](./claude-code/12-命令速查表.md) 或 [OC 命令速查](./opencode/12-命令速查表.md) |
-| 🧩 装精选 Skill/MCP | [CC Skills 与 MCP 精选](./claude-code/13-Skills与MCP精选.md) |
-| 🏗️ 搭工作台 | 从各工具组件详解组装你自己的配置 |
-| ⚖️ 工具选型 | [Codex 与 CC/OC 对比](./codex/03-与CC-OpenCode对比.md) |
-| 🧠 挖 AI 硬核 | 按需进 [`codex/`](./codex/) / [`hermes/`](./hermes/) / [`obsidian/`](./obsidian/) / [`loop工程/`](./loop工程/) / [`推荐开源项目/`](./推荐开源项目/) |
+<img src="./assets/codex-sandbox-matrix.png" width="720" alt="审批模式×沙箱档位九宫格"/>
 
-## 质量红线
+<sub>↑ Codex 审批×沙箱九宫格——四个推荐落点直接标好命令，照抄就能用。</sub>
+
+</details>
+
+## 📖 质量红线
 
 每条命令 / 参数 / 配置字段 / 文件路径**对照官方文档核实并标注核实日期**。工具更新较快，本仓库尽量跟随，但**以官方文档为最终权威**。
 
