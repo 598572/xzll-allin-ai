@@ -1,0 +1,75 @@
+# Plugins（插件）
+
+> 打包好的能力合集——一个插件里可同时装 Skills/Subagent/Hooks/MCP，一键装齐。
+>
+> ← 回 [02-组件总览](./02-组件总览.md) | 完整命令见 [12-命令速查表](./12-命令速查表.md) | Skills 与 MCP 精选见 [13-Skills与MCP精选](./13-Skills与MCP精选.md)
+>
+> 对照 [code.claude.com/docs](https://code.claude.com/docs) 核实，CC 版本以官方为准。
+
+**① 一句话**：插件是「打包好的能力合集」——一个插件里可以同时装几个 Skills、几个 Subagent、几个 Hooks、几个 MCP 服务，你一键装上就全有。
+
+**② 为什么需要**：Skills / Hooks / MCP 单个配太碎。社区或官方把一整套方案（比如「GitHub 全家桶」：GitHub MCP + PR 审查 skill + commit 工作流）打包成插件，你装一个就齐活，省去逐个配置。
+
+**③ 第一次怎么用**：官方插件市场（`claude-plugins-official`）默认就在 CC 里。直接装：
+
+```
+/plugin install github@claude-plugins-official
+/reload-plugins
+```
+
+想看有什么可装，`/plugin` 进 Discover 标签页，或上 [claude.com/plugins](https://claude.com/plugins)。
+
+**④ Plugin 最小目录结构**（自己造插件时）：
+
+```
+my-plugin/
+├── .claude-plugin/
+│   └── plugin.json      # 必需：元数据清单（注意在 .claude-plugin/ 子目录里）
+├── .mcp.json            # 可选：带的 MCP
+├── commands/*.md        # 可选：带的命令
+├── skills/*/SKILL.md    # 可选：带的 Skills
+├── agents/*.md          # 可选：带的子代理
+└── hooks/*.py           # 可选：带的 Hooks
+```
+
+`.claude-plugin/plugin.json`：
+
+```json
+{
+  "name": "hello-world-plugin",
+  "description": "一个最小示例插件",
+  "version": "1.0.0",
+  "author": { "name": "Your Name" }
+}
+```
+
+本地开发调试：
+
+```bash
+claude --plugin-dir ./.claude/plugins/my-plugin --debug
+```
+
+**⑤ Plugin 操作速查**：
+
+| 操作 | 命令 |
+|---|---|
+| 浏览市场 | `/plugin` 或 [claude.com/plugins](https://claude.com/plugins) |
+| 安装 | `/plugin install <name>@<market>` |
+| 本地加载 | `claude --plugin-dir <path>` |
+| 重新加载 | `/reload-plugins`（含 MCP 变更加 `--force`） |
+| 更新本地克隆 | `cd .claude/plugins/<name> && git pull` |
+| 卸载本地 | `rm -rf .claude/plugins/<name>` |
+| 调试 | `claude --plugin-dir <path> --debug` |
+
+**⑥ 踩坑 / 注意**：
+
+- **`plugin.json` 必须在 `.claude-plugin/` 子目录里**，不是插件根目录——放错位置 CC 找不到。
+- **Plugin 内 Skill 会加命名空间前缀** `/plugin-name:skill-name`，避免和你的本地 Skill 撞名。
+- **`author` 推荐写成对象** `{ "name": "..." }`，不是字符串——某些版本解析字符串会出错。
+- **同时加载别超过 5 个**——每个 Plugin 都占上下文，多了会拖慢会话启动、挤占 token。
+- **多 Plugin 同名命令冲突**：后加载覆盖先加载；用 `--plugin-dir` 顺序控制优先级。
+- **Plugin 不绕过权限系统**——里面的 Skill/Hook 仍受 `settings.json` 的 allow/deny 约束。
+
+> **最佳实践**：Plugin 是 Skills/Commands/Hooks/MCP/LSP/bin/settings 的**超集**（`Plugin = manifest + runtime resources + 文档`）。单一职责（每个 Plugin 专注一个领域）、清晰 README、版本用 SemVer、最小依赖、不硬编码密钥。
+>
+> 插件市场、社区市场、LSP 代码智能插件（pyright-lsp、gopls-lsp 等让 CC 实时看类型错误）见 [`12-命令速查表.md` 第 10 节](./12-命令速查表.md#10-plugins插件)。
