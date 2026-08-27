@@ -1,8 +1,8 @@
-# AI 开发工具中文指南
+# XZLL · AI 开发工具中文指南
 
 <div align="center">
 
-### Claude Code · OpenCode · Codex · Hermes · OpenClaw · Obsidian · Loop · 开源项目
+**All in AI**  ·  Claude Code · OpenCode · Codex · Hermes · OpenClaw · Obsidian · Loop · 开源项目
 
 一套**中文工具指南**：安装、组件、命令速查、配置、踩坑。每条命令/参数/配置字段都对照官方文档核实并标注核实日期——**无废话，源自官网**。
 
