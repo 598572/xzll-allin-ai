@@ -1,0 +1,172 @@
+# 03 工具调用与 LCEL 链
+
+> 对照本篇各官方来源核实于 2026-08-28；框架迭代较快，遇不一致以官方为准。
+
+> [agent开发](../agent开发/) 看的是手法，本目录看的是封装：同样一套流程，框架各替你做了什么、又刻意留下了什么。
+
+## 这一篇解决什么问题
+
+[agent开发/01 最小可用 Agent](../agent开发/01-最小可用Agent.md) 手写过工具循环：四十行以内，四步走——声明工具、绑定模型、解析调用意图、执行回填。当时每一步都是亲手写的：手写 JSON Schema、手拼请求参数、手读各家形状不同的响应块、手维护「名字 → 实现」的注册表。这篇看 LangChain 把这四步各自标准化成了什么；以及工具循环之外，LCEL 管道语法为什么值得学。
+
+先上总账。手造四步与框架对应物一一对照，本篇每一节都在展开其中一格：
+
+| 手造四步（agent开发/01） | LangChain 对应物 | 框架替你干了什么 |
+|---|---|---|
+| ① 声明工具：手写 name / description / input_schema 三字段 | `@tool` 装饰器 | 函数签名与类型注解自动推参数 schema，docstring 直接当工具描述 |
+| ② 绑定：请求里手工带上 tools 参数 | `model.bind_tools(tools)` | 把工具清单绑定到模型，返回能发起调用的模型 |
+| ③ 解析意图：读 tool_use 块 / function_call 条目 | 返回 AIMessage 上的 `.tool_calls` | 统一成 name / args / id / type 的字典结构 |
+| ④ 执行回填：REGISTRY 查表执行、结果喂回 | 工具本身是 Runnable，`tool.invoke(args)` | 没被接管——执行权还在你的循环手里 |
+
+读法提示：前三步是框架做减法（少写代码），第四步它刻意不碰——谁执行、执不执行、结果要不要喂回，全由你的代码说了算。手造过的价值就在这儿：一眼分清哪些是便利，哪些是边界。
+
+**怎么验证**：读完本篇回头把表格右列遮住，凭记忆填一遍，填不出的格子就是还没读懂的地方。
+
+## 一、@tool：docstring 即工具描述
+
+**为什么**：手造版最繁琐的是第一步——为一个函数手写一段 JSON Schema，name、description、input_schema 三字段平级，参数类型全靠手敲。这段样板和函数本身是重复信息：签名里明明写着 `a: int, b: int`。`@tool` 装饰器把这个重复干掉了：读函数签名与类型注解自动推导参数 schema，docstring 整段充当工具描述。
+
+**怎么做**：官方概念页给出的最小形状（来源见文末官方源，下同）：
+
+```python
+from langchain_core.tools import tool
+
+@tool
+def multiply(a: int, b: int) -> int:
+    """Multiply a and b."""
+    return a * b
+```
+
+三条约定值得单独点出：类型注解决定参数 schema 里每个参数的类型；docstring 不是注释，是提示词——模型就是靠这段话决定要不要调这个工具；函数体还是普通 Python，单元测试照写。另外，被装饰的工具实现了 Runnable 接口，可以脱离模型直接执行：
+
+```python
+multiply.invoke({"a": 2, "b": 3})
+```
+
+**怎么验证**：单独 invoke 一次拿到 6，说明工具本身就是手造版里 REGISTRY 指向的那个函数，只是多了一层自动生成的 schema。再把 docstring 删掉或改成含糊一句，问模型同一个问题，观察它还知不知道该调它、参数给得对不对——「docstring 即提示词」这句话，一试便知。
+
+## 二、bind_tools 与 tool_calls：意图结构化，执行在你手里
+
+**为什么**：手造版第二、三步最磨人。绑定是把工具清单塞进请求；解析要读响应——Anthropic 在 content 里给 tool_use 块，OpenAI 给 function_call 条目，两家形状还不一样（agent开发/01 有张对照表）。LangChain 给了两个统一入口：绑定用 bind_tools，解析读返回对象上的 tool_calls。
+
+**怎么做**：官方把工具调用的推荐流程归成四步——Tool Creation（@tool 声明）、Binding（bind_tools 绑定）、Calling（模型给出调用意图）、Execution（你执行）。四步一轮，完整可跑：
+
+```python
+# tool_round.py —— 声明、绑定、解析、手动执行，四步一轮
+# 依赖：pip install -U langchain langchain-anthropic（用 OpenAI 则换 langchain-openai）；API Key 配置以官方文档为准
+from langchain.chat_models import init_chat_model
+from langchain_core.tools import tool
+
+@tool
+def multiply(a: int, b: int) -> int:
+    """Multiply a and b."""
+    return a * b
+
+model = init_chat_model("anthropic:claude-3-5-sonnet-latest", temperature=0)
+
+model_with_tools = model.bind_tools([multiply])              # ② 绑定
+result = model_with_tools.invoke("用工具算一下 2 乘 3")        # ③ 模型出意图
+print(result.tool_calls)
+# [{'name': 'multiply', 'args': {'a': 2, 'b': 3}, 'id': 'xxx', 'type': 'tool_call'}]
+
+call = result.tool_calls[0]                                  # ④ 执行仍在你手里
+print(multiply.invoke(call["args"]))                         # 本地执行，得到 6
+# 预期效果：第一行打印模型给出的调用意图（name/args/id/type 四字段）；第二行打印本地执行结果 6。
+```
+
+result 仍是 AIMessage——模型没有执行任何东西，它只是在消息里留了一段结构化意图：name 调哪个工具，args 是填好的参数，id 是这次调用的编号（回填结果时靠它对账），type 标明条目类型。拿它和手造版逐字段对一眼：这就是 Anthropic 的 tool_use 块与 OpenAI 的 function_call 条目在框架层的合流形态。
+
+三个配套细节：
+
+（1）**tool_choice 强制出手**。让模型必须调用指定的工具。调试与评测时很好用——把「模型今天想不想调工具」这个变量从实验里排掉。
+
+（2）**与结构化输出同用有顺序约束**。先 bind_tools 再 with_structured_output；官方明说反着来会触发 tool resolution errors。with_structured_output 本体见 [02 篇](./02-模型接入与提示词模板.md)。
+
+（3）**第四步框架没接管**。工具是 Runnable，tool.invoke(args) 直接执行；组织结果、喂回消息列表、循环与护栏，仍然是你的代码。05 篇会看到，AgentExecutor 与 LangGraph 做的正是把这最后一层自动化——自动化之前，先看清手动版。
+
+**怎么验证**：打印 result.tool_calls 核对四字段；再问一个与工具无关的问题，确认 tool_calls 里空空如也——「模型出意图、不强制出手」这个心智模型就闭环了。
+
+## 三、LCEL：竖线把组件串成链
+
+**为什么**：工具循环解决「模型长出手」，但真实应用更常见的形态是流水线：模板填好 → 交给模型 → 输出再加工。LCEL 给了一根竖线，官方文档的管道示例原文就一行：chain = prompt | chat_model | output_parser。竖线背后是统一协议——所有组件都是 Runnable，runnable1 | runnable2 等价于 RunnableSequence([runnable1, runnable2])；不习惯运算符重载，就写 runnable1.pipe(runnable2)。
+
+统一协议的回报是：链写一遍，几种调用形态全都有，不用为每个组件单独实现一遍：
+
+| 方法 | 语义 |
+|---|---|
+| invoke | 单输入进，单输出出 |
+| batch | 输入列表进，输出列表出，按输入顺序返回；默认线程池并行，RunnableConfig 的 max_concurrency 控并发；另有 batch_as_completed，完成即返、带输入索引 |
+| stream | 单输入进，generator 逐段 yield |
+
+![LCEL 管道：prompt | model | parser 三组件竖线串成链，下挂 invoke / batch / stream 三种统一调用形态](../assets/lcel-pipeline.png)
+
+图解：竖线只是语法糖，等价 RunnableSequence，每一段都是 Runnable——所以链写一遍，invoke 单进单出、batch 列表进出保序、stream 逐段吐字三种形态全部白送，异步再加 a 前缀即可。
+
+异步版本全套加 a 前缀：ainvoke、abatch、astream、abatch_as_completed、astream_events。
+
+**怎么做**：一条三组件链，末段放一个普通函数做输出加工——表达式里的函数会被自动转成 RunnableLambda：
+
+```python
+# lcel_stream.py —— prompt | model | 加工函数，三组件链 + 流式
+# 依赖：pip install -U langchain langchain-anthropic（用 OpenAI 则换 langchain-openai）；API Key 配置以官方文档为准
+from langchain.chat_models import init_chat_model
+from langchain_core.prompts import ChatPromptTemplate
+
+prompt = ChatPromptTemplate([
+    ("system", "你是一个极简答问助手，回答不超过一句话。"),
+    ("user", "{question}"),
+])
+model = init_chat_model("anthropic:claude-3-5-sonnet-latest", temperature=0)
+
+chain = prompt | model | (lambda msg: msg.content)     # 函数自动转 RunnableLambda
+
+for chunk in chain.stream({"question": "一句话解释什么是工具调用"}):
+    print(chunk, end="", flush=True)
+
+print(chain.batch(["什么是 RAG？", "什么是 Agent？"]))    # 批量：按输入顺序返回列表
+# 预期效果：答案一截一截蹦出来，而不是等全量返回；batch 一行拿到两个问题的回答列表。
+```
+
+生产里末段更常放现成的输出解析器，有哪些可选以官方文档为准；这里用函数，是为了让「每一段都是 Runnable」看得见摸得着。并行原语顺带一句：RunnableParallel 构造时传字典，如 RunnableParallel({"answer": answer_chain, "keywords": keyword_chain})；直接写在表达式里的字典同样自动转成 RunnableParallel——竖线管道因此也能塞进「分叉」这种形状。
+
+**怎么验证**：跑上面的脚本，亲眼看 stream 逐段出字；换成 invoke 对比「等全量」与「边出边看」的体感。再给 batch 塞五个问题，确认返回仍是按输入顺序的列表——并行是白送的，顺序也没乱。组件之间接不接得上，官方 runnables 概念页给了输入输出速查：Prompt 吃 dictionary、吐 PromptValue；ChatModel 吐 ChatMessage；OutputParser 吐什么取决于具体 parser。链能拼起来，正是因为上一段的输出接得上下一段的输入。
+
+## 四、链与图的边界：单向用链，拐弯上图
+
+**为什么**：竖线用顺手了，容易产生「什么都能拼」的错觉。拼不出来的是控制流：链是流水线，数据直着流；一旦流程要拐弯——工具结果要喂回模型再决定下一步、失败要走另一条路、多个角色要协调、中间要卡住问人——竖线就不够了，那是状态机的活，归 LangGraph。判断口诀一句话：**单向用链，拐弯上图。**
+
+展开成自查表：
+
+| 你的流程 | 用什么 |
+|---|---|
+| 模板 → 模型 → 解析，数据单向流 | LCEL 链 |
+| 一次输入并行出多路结果 | LCEL + RunnableParallel |
+| 工具循环：结果喂回、模型再决定下一步 | LangGraph（或 05 篇的 AgentExecutor） |
+| 分支、失败换路、多角色协调、人审卡点 | LangGraph |
+
+顺手把边界外的事交代一句：不绑框架的动态编排与批量并行工程怎么做，我在新书《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》里各用一章展开，这里不抢戏。框架语境下记住分工就够：LangChain 管组件，LangGraph 管编排，链与图各管一段。
+
+**怎么验证**：把流程画成箭头——所有箭头从左到右不回头，链；只要有一支箭头绕回模型（「把结果再喂给它」），就是图。拿这条口诀去看 05 篇的 AgentExecutor：它其实是把「回头箭头」封装成了黑盒，这也是它被图编排取代的原因。
+
+## 官方源
+
+- LangChain 文档：https://python.langchain.com
+- LangChain GitHub：https://github.com/langchain-ai/langchain
+- LangGraph 文档：https://langchain-ai.github.io/langgraph
+- LangGraph GitHub：https://github.com/langchain-ai/langgraph
+- 工具调用概念页：https://python.langchain.com/docs/concepts/tool_calling/ （@tool、bind_tools、四步流程、tool_calls 形状出于此）
+- LCEL 概念页：https://python.langchain.com/docs/concepts/lcel/ （| 与 RunnableSequence、字典与函数的自动转换出于此）
+- Runnable 概念页：https://python.langchain.com/docs/concepts/runnables/ （invoke / batch / stream 语义与输入输出类型出于此）
+- 结构化输出概念页：https://python.langchain.com/docs/concepts/structured_outputs/ （bind_tools 与 with_structured_output 的顺序约束出于此）
+- ChatPromptTemplate API 参考：https://python.langchain.com/api_reference/core/prompts/langchain_core.prompts.chat.ChatPromptTemplate.html
+- init_chat_model API 参考：https://python.langchain.com/api_reference/langchain/chat_models/langchain.chat_models.base.init_chat_model.html
+
+## 关联篇目
+
+- [01 最小可用 Agent](../agent开发/01-最小可用Agent.md)：手造四步原文——本篇对照表的左列。
+- [02 模型接入与提示词模板](./02-模型接入与提示词模板.md)：init_chat_model、ChatPromptTemplate、with_structured_output 的正传。
+- [04 RAG 全家桶实战](./04-RAG全家桶实战.md)：组件最大集散地。
+- [05 从 AgentExecutor 到 LangGraph](./05-从AgentExecutor到LangGraph.md)：把第四步自动化的两条路——黑盒与图。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

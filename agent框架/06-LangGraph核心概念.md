@@ -1,0 +1,229 @@
+> 对照本篇各官方来源核实于 2026-08-28；框架迭代较快，遇不一致以官方为准。
+
+# 06 LangGraph 核心概念
+
+## 这一篇解决什么问题
+
+LangChain 回答“怎么调模型”，LangGraph 回答“怎么把一整个 Agent 流程编排起来”。官方对图的定位一句话说尽：State 是共享数据结构，节点是“编码 Agent 逻辑的函数”，节点干活、边决定下一步——“nodes do the work, edges tell what to do next”。它的学习曲线几乎全压在五个概念上：**状态、节点、边、条件边、检查点**，外加一个把图真正跑起来的执行环节（compile 与步数上限）。本篇逐个过，每个概念都按“为什么、怎么做、怎么验证”三段走。
+
+读法只有一个建议：对照着读。读过 [agent开发/03 记忆与状态管理](../agent开发/03-记忆与状态管理.md)，你手上有个手造版“工作记忆”；读过 [02 ReAct 循环与工具编排](../agent开发/02-ReAct循环与工具编排.md)，你手上有那行“有 tool_calls 走工具否则结束”的 if。每个概念一节，节末都有一句“手造对应物”，把这些熟脸一个个钉到框架概念上——框架没有新魔法，只是把你手写过的心智模型产品化了。
+
+读完的自测标准一并给出：不查文档写出“一个带循环和条件分支的多节点图”，并能说清每个字段的合并规则。文末的三节点 demo 就是这份自测卷。
+
+## State：唯一真相源，两种合并
+
+**为什么**：多个节点协作，总得有块公共黑板。流程状态要是散在各函数的局部变量里，图就“声明式”不起来了——条件边的路由要看状态，检查点要存状态，stream 要吐状态，全都指着这一个结构。所以官方把 State 定义为“图的 schema 加 reducer 函数”：schema 声明有哪些字段，reducer 声明新值来了怎么并。
+
+**怎么做**：schema 用 TypedDict 或 Pydantic model 都可以——TypedDict 是纯类型注解，轻；Pydantic 是真模型，字段校验这些常规能力照常在，按团队习惯选就行，本篇统一用 TypedDict 演示。字段可以挂 reducer；不挂的字段默认覆盖，官方原话：“所有对该 key 的更新都视为覆盖旧值”。
+
+```python
+from operator import add
+from typing import Annotated, TypedDict
+
+from langgraph.graph.message import add_messages  # 消息专用 reducer
+
+
+class State(TypedDict):
+    foo: int                                              # 不挂 reducer：覆盖
+    bar: Annotated[list[str], add]                        # 挂 operator.add：追加
+    messages: Annotated[list[AnyMessage], add_messages]   # 对话历史：追加
+```
+
+两种合并方式一张表说清：
+
+| 写法 | 合并行为 | 适合放什么 |
+|---|---|---|
+| `foo: int` | 覆盖：新值直接替换旧值 | 当前阶段、最新裁决、最终稿 |
+| `bar: Annotated[list[str], add]` | 追加：`operator.add` 把新列表拼到旧列表后 | 过程日志、每轮产物留痕 |
+| `messages: Annotated[list[AnyMessage], add_messages]` | 追加：为消息流定制的 reducer | 对话历史 |
+
+选覆盖还是追加，不是语法偏好，是字段语义问题：这个字段的最新值就是全部真相吗？是，就覆盖；历史本身就是信息——审计留痕、对话轮次、过程产物——就追加。合并方式定错，bug 往往要到第 N 轮循环才浮出来，而且症状是“值莫名其妙丢了”，排查起来极绕。
+
+**怎么验证**：两个节点都返回 `{"foo": 1}`，图跑完 `foo` 是 1 不是 2；都返回 `{"bar": ["x"]}`，跑完 `bar` 是 `["x", "x"]`。十行代码就能实证覆盖与追加的分野，建议动手跑一遍再往下读。（`AnyMessage` 等导入路径的细节以官方文档为准。）
+
+手造对应物：State 是手造“工作记忆”那个全局字典的框架化，reducer 则把“这个字段是赋值还是 append”这个每次都要临场决定的问题，固化成了类型声明。
+
+## Node：吃状态，吐增量
+
+**为什么**：节点是干活单元，官方定义为“编码 Agent 逻辑的函数”——接收当前 state，执行计算或副作用，返回更新后的 state。真正值钱的是后半句的设计：**节点不需要返回完整 State，只返回增量**。官方在文档里两处强调这一点。增量怎么并、并进哪个字段，由 State 侧的 reducer 全权决定，节点代码因此不用关心“我是第几个写这个字段的”，也不用每次都把整份状态抄写一遍。
+
+**怎么做**：节点就是普通 Python 函数。最简签名只收 state；要运行配置就加 `config`（RunnableConfig）参数，新版本另有 `runtime`（Runtime）参数，具体签名以官方文档为准。用 `add_node` 挂进图，不指定名字时，节点名默认等于函数名。
+
+```python
+def review(state: State) -> dict:
+    # 只返回要更新的字段：追加一条意见、覆盖裁决，不碰 draft
+    return {"reviews": ["审查：过关。"], "verdict": "pass"}
+
+
+builder.add_node("review", review)
+```
+
+**怎么验证**：用 `graph.stream(...)` 跑图，每个节点执行完都会吐出一个 chunk，里面只装该节点的增量更新——“只返回 diff”是肉眼可见的（chunk 的具体组织形式以官方文档为准）。
+
+手造对应物：手造循环里“收上下文、返回改动”的函数约定，在图里升格为框架契约——节点只管返回 diff，合并规则框架兜底。
+
+## 边与条件边：静态路径和路由函数
+
+**为什么**：“nodes do the work, edges tell what to do next” 把分工切得很清楚，而流程里的“下一步”本来就有两种：写完必审是固定的，审完过不过得看内容。固定边声明静态路径；条件边声明“看状态再定”，把控制流显式画在图上。
+
+**怎么做**：先看固定边与两个特殊节点：
+
+```python
+from langgraph.graph import END, START
+
+builder.add_edge(START, "draft")       # START：用户输入的进图口
+builder.add_edge("draft", "review")    # 固定边：写完必审
+builder.add_edge("rewrite", "review")  # 边可以指回已有节点，循环就这么来
+builder.add_edge("review", END)        # END：终点特殊节点
+```
+
+条件边挂一个“路由函数”——这是 Agent 场景最高频的形态：
+
+```python
+def should_continue(state: State) -> str:
+    last = state["messages"][-1]
+    if last.tool_calls:      # 模型这轮发起了工具调用
+        return "tools"
+    return END               # 没有工具意图，收工
+
+
+builder.add_conditional_edges("chat", should_continue)
+```
+
+这就是手造 ReAct 循环里那行 if 的框架化。三个细节都值钱：
+
+- 路由函数接收当前 state，返回值默认被当作下一个节点名；返回**节点名列表**，则多个后继节点并行执行。
+- `add_conditional_edges` 有可选的第三个参数——映射字典，如 `{True: "node_b", False: "node_c"}`，把路由返回值翻译成目标节点。
+- 官方明示：同一个节点上不要同时接静态边和条件边。一个节点出现两个“下一步”来源，图就没法读了。
+
+（注：消息对象上 `tool_calls` 字段的具体形状以官方文档为准；上面这段 if 的逻辑本身来自手造 ReAct 循环，一个字没变。）
+
+**怎么验证**：备两条输入——一条会触发工具调用、一条不会，分别跑图并打印实际走过的节点，看同一个节点的后继真的分了岔。
+
+手造对应物：“有 tool_calls 走工具否则结束”那行 if，从函数体里的一行代码，升格为图上一条显式声明的边。控制流从“藏在代码里”变成“画在图上”，一眼可见。
+
+## compile 之后才能跑：invoke、stream 与步数上限
+
+**为什么**：图定义完只是一张蓝图，官方要求明确——必须 compile 之后才能使用。编译产出可执行对象，两种基础跑法：`invoke` 一口气跑完拿最终状态；`stream` 逐步吐出每个超级步的增量，属于白送的调试与可观测能力。这种“先画图、再执行、每步可观测”的编排路子，与我在新书里讲动态工作流编排时的心法同源——载体不同，思路一致。
+
+**怎么做**：
+
+```python
+graph = builder.compile()  # 不编译就调用，框架直接拦下
+
+result = graph.invoke(inputs, config={"recursion_limit": 50})
+
+for chunk in graph.stream(inputs):
+    print(chunk)
+```
+
+顺带把步数上限一次讲透，这是带循环的图最容易踩的雷：
+
+- `recursion_limit` 限定图**单次执行**最多跑多少个超级步（super-step），到顶抛 `GraphRecursionError`。
+- 自 1.0.6 版起，默认上限是 1000 步。
+- 它是独立的 config key，**不能**塞进 `configurable` 里面——官方特别提醒的坑。
+- 想在节点里主动感知进度：步数计数器在 `config["metadata"]["langgraph_step"]`；框架还提供 `langgraph.managed.RemainingSteps`，用于临近上限时主动降级。
+
+**怎么验证**：给一个会循环的图把 `recursion_limit` 压到 2 再 invoke，亲眼看着 `GraphRecursionError` 抛出来；换回默认配置再跑一遍，确认正常收尾。
+
+手造对应物：手造循环防死循环的 max_steps 计数器，升级成框架级的 recursion_limit，还附赠当前步数元数据——护栏从自管变成标配。
+
+## Checkpointer：每个超级步的存档点
+
+**为什么**：stream 解决“看得见”，checkpointer 解决“存得下”。图每执行完一个超级步，状态自动落一次档——多轮对话的记忆、断点续跑、回到历史任一步改状态重跑（time-travel），全都建立在“每步有档”之上。这是持久化与人机协同的地基概念。
+
+**怎么做与怎么验证**：本篇只需立住一个等式——**一个超级步 = 一个存档点**。后端怎么选（开发调试用内存版、生产换持久化存储，具体选项与接法以官方文档为准）、多轮会话怎么区分标识、怎么停在节点上问人，是 [09 持久化与人机协同](./09-持久化与人机协同.md) 的正题，对照官方核实后展开。那里最直接的验证：接上 checkpointer 跑两轮对话，第二轮不带历史，模型还认识你。
+
+手造对应物：手造方案里“每轮对话结束手动落库”，框架把存档粒度细化到了每个超级步——游戏存档点的框架版。
+
+## 三节点小图：一次用全
+
+任务：写初稿（draft）→ 审查（review）→ 按裁决决定重写还是收工。State 的两种合并、节点增量、固定边、条件边、循环、compile、invoke、stream，一个不落。
+
+```python
+from operator import add
+from typing import Annotated, TypedDict
+
+from langgraph.graph import END, START, StateGraph
+
+
+class State(TypedDict):
+    draft: str                           # 覆盖：只留当前稿
+    reviews: Annotated[list[str], add]   # 追加：审查意见全程留痕
+    verdict: str                         # 覆盖：最新裁决
+
+
+def draft(state: State) -> dict:
+    return {"draft": "LangGraph 用图来编排 Agent。", "verdict": ""}
+
+
+def review(state: State) -> dict:
+    if "状态机" in state["draft"]:
+        return {"verdict": "pass", "reviews": ["审查：过关。"]}
+    return {"verdict": "retry", "reviews": ["审查：没点破状态机本质，打回。"]}
+
+
+def rewrite(state: State) -> dict:
+    return {"draft": state["draft"] + "它本质是一台状态机。"}
+
+
+def route(state: State) -> str:
+    return "rewrite" if state["verdict"] == "retry" else "finish"
+
+
+builder = StateGraph(State)              # 构造入口与导入路径以官方文档为准
+builder.add_node("draft", draft)
+builder.add_node("review", review)
+builder.add_node("rewrite", rewrite)
+
+builder.add_edge(START, "draft")
+builder.add_edge("draft", "review")      # 固定边：写完必审
+builder.add_conditional_edges(           # 条件边：裁决定去向
+    "review", route, {"rewrite": "rewrite", "finish": END},
+)
+builder.add_edge("rewrite", "review")    # 重写完再审，成环
+
+graph = builder.compile()
+
+for chunk in graph.stream({"draft": ""}):
+    print(chunk)                         # 每个超级步吐一个增量
+
+result = graph.invoke({"draft": ""})
+print(result["draft"])                   # LangGraph 用图来编排 Agent。它本质是一台状态机。
+print(result["reviews"])                 # ['审查：没点破状态机本质，打回。', '审查：过关。']
+```
+
+预期效果：draft → review（打回）→ rewrite → review（过关）→ END，共四个超级步；`reviews` 留下两条意见（追加），`draft` 与 `verdict` 只保留最终值（覆盖），两种合并一次看全。
+
+![图：三节点 StateGraph 全景——State 居中合并增量，固定边实线成链，条件边虚线定去向](../assets/langgraph-state.png)
+
+图解：State 坐在正中当唯一真相源，三个节点只往它并增量——draft/verdict 走覆盖、reviews 走追加。实线是固定边：写完必审、重写完再审（成环）；虚线是条件边：review 之后路由函数看 verdict 说话，retry 打回 rewrite，finish 直达 END。
+
+各概念在 demo 里的落位：
+
+| 概念 | 落在哪 |
+|---|---|
+| 覆盖合并 | `draft`、`verdict` |
+| 追加合并 | `reviews` 挂 `operator.add` |
+| 节点增量 | 三个节点都只返回改动的字段 |
+| 固定边 | START→draft→review，rewrite→review 成环 |
+| 条件边 | review 之后的 route 加映射字典 |
+| compile / invoke / stream | 末尾三段 |
+
+往下一步走：把 review 节点换成一次真实的模型调用、route 改成解析模型输出，这张图就是 [07 用 LangGraph 造 Agent](./07-用LangGraph造Agent.md) 的雏形——工具循环不过是往图上再加一个 tools 节点和一条条件边。
+
+## 官方源
+
+- LangChain 文档：https://python.langchain.com
+- LangChain GitHub：https://github.com/langchain-ai/langchain
+- LangGraph 文档：https://langchain-ai.github.io/langgraph （低层概念页已 301 迁移至新站，见下条）
+- 本篇主要核对页 · Graph API 低层概念：https://docs.langchain.com/oss/python/langgraph/graph-api
+- LangGraph GitHub：https://github.com/langchain-ai/langgraph
+
+## 关联篇目
+
+- [07 用 LangGraph 造 Agent](./07-用LangGraph造Agent.md)：图上的工具循环。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

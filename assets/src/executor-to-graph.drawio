@@ -1,0 +1,93 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="executor-to-graph-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="从黑盒循环到显式图：控制流交还给你" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="1000" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 左：AgentExecutor 黑盒容器 -->
+        <mxCell id="boxL" value="AgentExecutor · 黑盒循环" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=10;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#831843;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="110" width="490" height="430" as="geometry"/>
+        </mxCell>
+        <mxCell id="lm" value="&lt;b&gt;模型&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#7F1D1D;" vertex="1" parent="1">
+          <mxGeometry x="130" y="235" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="lt" value="&lt;b&gt;工具&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#7F1D1D;" vertex="1" parent="1">
+          <mxGeometry x="360" y="235" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="le1" value="出意图" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;dashed=1;dashPattern=6 6;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lm" target="lt">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="le2" value="结果喂回" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;dashed=1;dashPattern=6 6;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="lt" target="lm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lnt" value="循环封装在框里看不见&lt;br&gt;定制只能挤预留窄门" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#831843;" vertex="1" parent="1">
+          <mxGeometry x="110" y="430" width="410" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- 右：LangGraph 显式图容器 -->
+        <mxCell id="boxR" value="LangGraph · 显式图" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=10;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#064E3B;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="110" width="490" height="430" as="geometry"/>
+        </mxCell>
+        <mxCell id="rnt" value="带字的边就是条件边 · 循环看得见" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="148" width="450" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="rst" value="START" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=0.8;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="190" width="130" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="rag" value="&lt;b&gt;模型节点&lt;/b&gt;&lt;br&gt;读 state 出意图" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="278" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="rtl" value="&lt;b&gt;工具节点&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="445" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="red" value="END" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-0.8;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="430" width="110" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="re1" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="rst" target="rag">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="re2" value="要调工具" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="rag" target="rtl">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="re3" value="结果喂回" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="rtl" target="rag">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="re4" value="直接作答" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="rag" target="red">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 中：迁移动机四条 -->
+        <mxCell id="mh" value="—— 迁移动机 · 四个窄门 ——" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="610" y="140" width="380" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1" value="&lt;b&gt;循环中插节点&lt;/b&gt;&lt;br&gt;自检 · 过滤 · 人审" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="620" y="180" width="340" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2" value="&lt;b&gt;控制流自己定&lt;/b&gt;&lt;br&gt;失败走另一条路" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="620" y="262" width="340" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3" value="&lt;b&gt;持久化断点续跑&lt;/b&gt;&lt;br&gt;状态跨会话恢复" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="620" y="344" width="340" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="m4" value="&lt;b&gt;多角色协调&lt;/b&gt;&lt;br&gt;编排交给超级步" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="620" y="426" width="340" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="me" value="迁去 LangGraph" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=16;fontStyle=1;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.93;exitDx=0;exitDy=0;entryX=0;entryY=0.93;entryDx=0;entryDy=0;" edge="1" parent="1" source="boxL" target="boxR">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;官方口径：&lt;/b&gt;AgentExecutor 逐步淘汰，转向 LangGraph 更灵活的方案" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.4;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#312E81;" vertex="1" parent="1">
+          <mxGeometry x="70" y="600" width="1460" height="56" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="lcel-pipeline-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="LCEL 管道：一根竖线串起三组件" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="1000" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 输入 / 输出端点 -->
+        <mxCell id="inp" value="&lt;b&gt;输入 dict&lt;/b&gt;&lt;br&gt;链从这里进" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=0.8;fillColor=#FFEDD5;strokeColor=#FDBA74;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#7C2D12;" vertex="1" parent="1">
+          <mxGeometry x="130" y="118" width="240" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="out" value="&lt;b&gt;输出&lt;/b&gt;&lt;br&gt;结果或片段" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-0.8;fillColor=#FFEDD5;strokeColor=#FDBA74;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#7C2D12;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="268" width="230" height="64" as="geometry"/>
+        </mxCell>
+
+        <!-- 三组件链 -->
+        <mxCell id="pr" value="&lt;b&gt;① prompt&lt;/b&gt;&lt;br&gt;填模板出提示词" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="100" y="250" width="300" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="pipe1" value="|" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=40;fontStyle=1;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="410" y="285" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="mo" value="&lt;b&gt;② model&lt;/b&gt;&lt;br&gt;调模型出消息" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="500" y="250" width="300" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="pipe2" value="|" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=40;fontStyle=1;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="810" y="285" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="pa" value="&lt;b&gt;③ parser&lt;/b&gt;&lt;br&gt;加工出最终结果" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="900" y="250" width="300" height="140" as="geometry"/>
+        </mxCell>
+
+        <!-- 端点连线 -->
+        <mxCell id="e0" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.4;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="inp" target="pr">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pa" target="out">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 竖线语义说明 -->
+        <mxCell id="cap" value="runnable1 | runnable2 ＝ RunnableSequence · 每一段都是 Runnable" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="340" y="402" width="920" height="32" as="geometry"/>
+        </mxCell>
+
+        <!-- 三种调用形态 -->
+        <mxCell id="bh" value="—— 链写一遍，三种调用形态白送 ——" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="400" y="448" width="800" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="b1" value="&lt;b&gt;invoke&lt;/b&gt;&lt;br&gt;单进单出" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-1;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#312E81;" vertex="1" parent="1">
+          <mxGeometry x="130" y="498" width="240" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="b2" value="&lt;b&gt;batch&lt;/b&gt;&lt;br&gt;列表进出 · 保序" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=1;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#312E81;" vertex="1" parent="1">
+          <mxGeometry x="530" y="498" width="240" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="b3" value="&lt;b&gt;stream&lt;/b&gt;&lt;br&gt;逐段吐字 · 边出边看" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-1;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#312E81;" vertex="1" parent="1">
+          <mxGeometry x="930" y="498" width="240" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;异步全套加 a 前缀：&lt;/b&gt;ainvoke / abatch / astream · 并行分叉用 RunnableParallel" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.4;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="100" y="650" width="1400" height="60" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

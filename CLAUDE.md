@@ -4,7 +4,7 @@
 
 ## 这是什么仓库
 
-AI 开发工具中文指南：Claude Code / OpenCode / Codex / Hermes / OpenClaw / Obsidian / Loop Engineering / 开源项目，外加 Prompt 工程 / 本地模型 / Agent 开发三个进阶主题。工具文档独立成篇、互相链接，读者可直接按路径取用。
+AI 开发工具中文指南：Claude Code / OpenCode / Codex / Hermes / OpenClaw / Obsidian / Loop Engineering / 开源项目，外加 Prompt 工程 / 本地模型 / Agent 开发 / Agent 框架（LangChain 与 LangGraph）四个进阶主题。工具文档独立成篇、互相链接，读者可直接按路径取用。
 
 ## 目录结构
 
@@ -18,6 +18,7 @@ AI 开发工具中文指南：Claude Code / OpenCode / Codex / Hermes / OpenClaw
 ├── prompt工程/     Prompt/上下文工程：记忆设计 + 结构化模式 + 预算管理 + 反模式
 ├── 本地模型/       Ollama/vLLM + 国产模型横评 + 接入编码工具
 ├── agent开发/      Agent 应用开发：循环 + 工具编排 + RAG + 评测上线
+├── agent框架/      LangChain 与 LangGraph：组件 + 图编排 + 多 Agent + 持久化 + Agentic RAG
 ├── 推荐开源项目/   开源项目速查 + GitHub 月榜
 ├── README.md       全局导航地图
 └── LICENSE

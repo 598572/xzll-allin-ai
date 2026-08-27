@@ -1,0 +1,94 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="langgraph-state-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="StateGraph 结构图：节点干活，边定去向" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="280" y="24" width="1040" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 顶行：START → draft → review → END -->
+        <mxCell id="nstart" value="&lt;b&gt;START&lt;/b&gt;&lt;br&gt;输入进图" style="ellipse;whiteSpace=wrap;html=1;sketch=1;rotation=-2;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="90" y="170" width="130" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="ndraft" value="&lt;b&gt;draft · 写初稿&lt;/b&gt;&lt;br&gt;只返回增量字段" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="310" y="150" width="240" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="nreview" value="&lt;b&gt;review · 审查出裁决&lt;/b&gt;&lt;br&gt;verdict 定去向" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="700" y="150" width="240" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="nend" value="&lt;b&gt;END&lt;/b&gt;&lt;br&gt;收工出图" style="ellipse;whiteSpace=wrap;html=1;sketch=1;rotation=2;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="170" width="130" height="64" as="geometry"/>
+        </mxCell>
+
+        <!-- 中行：State 居中 + 两个合并规则卡 -->
+        <mxCell id="nstate" value="&lt;b&gt;State · 唯一真相源&lt;/b&gt;&lt;br&gt;覆盖与追加各有合并规则" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.5;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="360" y="430" width="360" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="chip1" value="draft / verdict → 覆盖" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-1;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#312E81;" vertex="1" parent="1">
+          <mxGeometry x="30" y="430" width="290" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="chip2" value="reviews → 追加留痕" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=1;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#312E81;" vertex="1" parent="1">
+          <mxGeometry x="30" y="536" width="290" height="64" as="geometry"/>
+        </mxCell>
+
+        <!-- 底行：rewrite 成环 -->
+        <mxCell id="nrewrite" value="&lt;b&gt;rewrite · 按意见重写&lt;/b&gt;&lt;br&gt;改完再审，成环" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FAE8FF;strokeColor=#C026D3;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#701A75;" vertex="1" parent="1">
+          <mxGeometry x="700" y="680" width="240" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- 主链边 -->
+        <mxCell id="e0" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="nstart" target="ndraft">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="固定边 · 写完必审" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontFamily=PingFang SC;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ndraft" target="nreview">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="finish · 收工" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontFamily=PingFang SC;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="nreview" target="nend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="retry · 打回重写" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontFamily=PingFang SC;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="nreview" target="nrewrite">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="重写完再审 · 成环" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontFamily=PingFang SC;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="nrewrite" target="nreview">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 合并规则卡连到 State -->
+        <mxCell id="ca1" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=2 4;strokeWidth=1.5;strokeColor=#94A3B8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.19;entryDx=0;entryDy=0;" edge="1" parent="1" source="chip1" target="nstate">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ca2" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=2 4;strokeWidth=1.5;strokeColor=#94A3B8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.81;entryDx=0;entryDy=0;" edge="1" parent="1" source="chip2" target="nstate">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 图例 -->
+        <mxCell id="lg1" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="890" as="sourcePoint"/>
+            <mxPoint x="230" y="890" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg1t" value="固定边：写死必走" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="240" y="872" width="220" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg2" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="890" as="sourcePoint"/>
+            <mxPoint x="670" y="890" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg2t" value="条件边：路由函数看状态定去向" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="680" y="872" width="400" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg3t" value="节点只返回增量&lt;br&gt;怎么并由 State 兜底" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="866" width="330" height="50" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
