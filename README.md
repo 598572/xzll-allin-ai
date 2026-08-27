@@ -26,7 +26,7 @@ irm https://claude.ai/install.ps1 | iex
 
 进你的项目目录敲 `claude`，浏览器登一次账号即可开始对话。想看完整安装姿势（多系统 / 国产模型配置 / 登录排错）→ [Claude Code 安装与配置](./claude-code/01-安装与配置.md)。
 
-## 🧰 七大武器库
+## 🧰 十大武器库
 
 | | 目录 | 一句话介绍 |
 |---|---|---|
@@ -36,7 +36,12 @@ irm https://claude.ai/install.ps1 | iex
 | 🧬 | [**Hermes & OpenClaw**](./hermes/) | 自我改进型 Agent + 消息平台 AI 助手 |
 | 🧠 | [**Obsidian**](./obsidian/) | 本地知识库 AI 化：插件全景 / MCP+RAG / 本地零云端 |
 | ♾️ | [**Loop 工程**](./loop工程/) | 把一次性任务升级成长期自动化 |
+| 📝 | [**Prompt 工程**](./prompt工程/) | 从咒语到上下文工程：记忆设计 / 结构化模式 / 预算管理 / 反模式 |
+| 🦙 | [**本地模型**](./本地模型/) | Ollama 到 vLLM 生产级部署，国产模型横评，接回编码工具 |
+| 🏗️ | [**Agent 开发**](./agent开发/) | 亲手造一个真 Agent：循环 / 工具编排 / RAG 工程 / 评测上线 |
 | 🌟 | [**推荐开源项目**](./推荐开源项目/) | AI Agent 方向 38 个开源项目 + GitHub 月榜盘点 |
+
+> 📝 Prompt 工程、🦙 本地模型、🏗️ Agent 开发三个目录为**骨架稿**——篇目与核心论点已立，正文持续对照官方文档充实中。
 
 <div align="center">
 
