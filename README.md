@@ -1,8 +1,8 @@
-# AI 编程工具中文指南
+# AI 开发工具中文指南
 
 <div align="center">
 
-### Claude Code · OpenCode · Codex · Hermes · Obsidian · Loop · 开源项目
+### Claude Code · OpenCode · Codex · Hermes · OpenClaw · Obsidian · Loop · 开源项目
 
 一套**中文工具指南**：安装、组件、命令速查、配置、踩坑。每条命令/参数/配置字段都对照官方文档核实并标注核实日期——**无废话，源自官网**。
 
@@ -10,13 +10,13 @@
 
 ## 本仓库是什么
 
-面向 AI 编程工具的中文速查与深度指南。覆盖：
+面向 AI 开发工具的中文速查与深度指南。覆盖：
 
 | 目录 | 内容 |
 |---|---|
 | [`claude-code/`](./claude-code/) | Claude Code 安装 + 组件总览 + 18 篇详解 + 命令速查（对照 [code.claude.com/docs](https://code.claude.com/docs) 核实） |
 | [`opencode/`](./opencode/) | OpenCode 安装 + 组件 + 配置 + 快捷键 + CLI/SDK + 从 CC 迁移（对照 [opencode.ai/docs](https://opencode.ai/docs) 核实） |
-| [`拓展/`](./拓展/) | AI 硬核拓展：Codex / Hermes / Obsidian / Loop Engineering / 推荐开源项目 |
+| [`拓展/`](./拓展/) | AI 工具生态：Codex / Hermes / OpenClaw / Obsidian / Loop Engineering / 推荐开源项目 |
 
 ## 怎么用
 
