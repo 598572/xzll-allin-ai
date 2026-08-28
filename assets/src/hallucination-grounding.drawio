@@ -1,0 +1,62 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="hallucination-grounding-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="幻觉成因与三层缓解" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="400" y="24" width="800" height="46" as="geometry"/>
+        </mxCell>
+
+        <!-- 顶部成因节点（红） -->
+        <mxCell id="cause" value="&lt;b&gt;幻觉成因&lt;/b&gt;&lt;br&gt;概率预测器 · 信息不足就靠猜&lt;br&gt;猜错的那一刻，就是幻觉" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="560" y="110" width="480" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- 三条缓解路径 -->
+        <!-- 绿：喂够信息 -->
+        <mxCell id="p1" value="&lt;b&gt;① 喂够信息 · 减少猜&lt;/b&gt;&lt;br&gt;把事实塞进上下文&lt;br&gt;RAG 检索 / 会话历史 / 材料注入&lt;br&gt;模型少靠概率补空白" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.4;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="130" y="400" width="430" height="240" as="geometry"/>
+        </mxCell>
+        <!-- 蓝：逼它验证 -->
+        <mxCell id="p2" value="&lt;b&gt;② 逼它验证 · 让猜错暴露&lt;/b&gt;&lt;br&gt;先给依据，再下结论&lt;br&gt;自查 / 交叉提问 / 要求引用出处&lt;br&gt;猜错当场现形，可被发现" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="585" y="400" width="430" height="240" as="geometry"/>
+        </mxCell>
+        <!-- 紫：外部兜底 -->
+        <mxCell id="p3" value="&lt;b&gt;③ 外部兜底 · 验证交给工具&lt;/b&gt;&lt;br&gt;代码与工具当裁判&lt;br&gt;调 API / 查库 / 跑计算验真伪&lt;br&gt;不让模型空口保证" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="400" width="430" height="240" as="geometry"/>
+        </mxCell>
+
+        <!-- 成因→路径 三条箭头 -->
+        <mxCell id="e1" value="路径一 · 减少触发" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#16A34A;labelBackgroundColor=#ffffff;exitX=0.22;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cause" target="p1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="路径二 · 暴露错误" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#3B82F6;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cause" target="p2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="路径三 · 外包验证" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#6366F1;labelBackgroundColor=#ffffff;exitX=0.78;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cause" target="p3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 路径→结果 三条箭头（无标签） -->
+        <mxCell id="e4" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#16A34A;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.15;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1" target="res">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#3B82F6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2" target="res">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#6366F1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.85;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3" target="res">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部结果卡 -->
+        <mxCell id="res" value="&lt;b&gt;幻觉不可消除，但可管理和可检测&lt;/b&gt;&lt;br&gt;三条路径叠加：让模型少猜 · 让猜错暴露 · 让验证外包&lt;br&gt;幻觉率压到可接受区间，剩余靠检测与人工把关" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="160" y="780" width="1280" height="150" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

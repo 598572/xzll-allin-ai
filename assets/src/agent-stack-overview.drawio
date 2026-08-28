@@ -1,0 +1,60 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="agent-stack-overview-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="Agent 五层技术栈全景图" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="300" y="30" width="1000" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- ④ 协作 -->
+        <mxCell id="L4" value="&lt;b&gt;④ 协作 · 多智能体&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;3&quot;&gt;Multi-Agent 编排 · A2A 智能体互联&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.1;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=20;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="260" y="190" width="1080" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- ③ 智能核心 -->
+        <mxCell id="L3" value="&lt;b&gt;③ 智能核心 · Agent 的大脑&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;3&quot;&gt;Agent 循环 · CoT · ReAct · 反思校验&lt;br&gt;Skill 技能沉淀&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.9;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=20;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="260" y="366" width="1080" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- ② 能力扩展 -->
+        <mxCell id="L2" value="&lt;b&gt;② 能力扩展 · 外挂装备&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;3&quot;&gt;上下文 · RAG 知识库 · 记忆 · 工具调用&lt;br&gt;Computer Use / Browser Use · MCP 统一接入&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.7;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=20;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="542" width="1080" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- ① 底座 -->
+        <mxCell id="L1" value="&lt;b&gt;① 底座 · 模型的根&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;3&quot;&gt;Token 计费与上限 · 预训练 / 微调 · 幻觉根源&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.8;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=20;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="718" width="1080" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- ⑤ 工程实践（底部兜底带，横向贯穿） -->
+        <mxCell id="L5" value="&lt;b&gt;⑤ 工程实践 · 兜底护航&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;3&quot;&gt;评测 · 可观测 · 护栏 · 自动化&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.4;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=20;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="80" y="894" width="1440" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- 层间向上箭头 -->
+        <mxCell id="e4" value="托底" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#16A34A;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#14532D;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="L5" target="L1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="补给" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="L1" target="L2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="燃料" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="L2" target="L3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="协同" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="L3" target="L4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;层与层串成链，下面不懂上面悬空&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;3&quot;&gt;底座 → 扩展 → 核心 → 协作，工程实践全程兜底&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=2;fontFamily=PingFang SC;fontSize=20;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="250" y="1074" width="1100" height="72" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

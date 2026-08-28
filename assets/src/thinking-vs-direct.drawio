@@ -1,0 +1,78 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="thinking-vs-direct-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="普通模型 vs 推理模型：先答 vs 先想" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="400" y="24" width="800" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 中轴分界线 -->
+        <mxCell id="sep" value="" style="endArrow=none;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#CBD5E1;" edge="1" parent="1">
+          <mxGeometry x="800" y="96" width="0" height="700" as="geometry"/>
+        </mxCell>
+
+        <!-- 左栏：普通模型（琥珀） -->
+        <mxCell id="hdr_l" value="&lt;b&gt;普通模型&lt;/b&gt;&lt;br&gt;一步直达 · 直接给答案" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="120" y="104" width="580" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_in" value="&lt;b&gt;输入&lt;/b&gt;&lt;br&gt;用户问题" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="200" y="210" width="400" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="le1" value="直接出答案 · 不校验" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l_in" target="l_out">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_out" value="&lt;b&gt;输出答案&lt;/b&gt;&lt;br&gt;一步到位 · 不再回头" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="200" y="420" width="400" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="c1_fast" value="&lt;b&gt;快&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="110" y="560" width="150" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2_cheap" value="&lt;b&gt;便宜&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="280" y="560" width="150" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3_skip" value="&lt;b&gt;多步任务易跳步&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;dashed=1;dashPattern=6 6;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="450" y="560" width="300" height="64" as="geometry"/>
+        </mxCell>
+
+        <!-- 右栏：推理模型（蓝） -->
+        <mxCell id="hdr_r" value="&lt;b&gt;推理模型&lt;/b&gt;&lt;br&gt;先长链思考 · 再给答案" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="900" y="104" width="580" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="r_in" value="&lt;b&gt;输入&lt;/b&gt;&lt;br&gt;用户问题" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="210" width="400" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="re2" value="进入长链思考" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r_in" target="r_think">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r_think" value="&lt;b&gt;内部长链思考&lt;/b&gt;&lt;br&gt;&lt;br&gt;拆解任务 → 逐步推理&lt;br&gt;→ 自我校验纠错" style="ellipse;whiteSpace=wrap;html=1;sketch=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="940" y="330" width="520" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="re3" value="思考充分再答" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r_think" target="r_out">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r_out" value="&lt;b&gt;输出答案&lt;/b&gt;&lt;br&gt;想清楚之后才开口" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="520" width="400" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4_slow" value="&lt;b&gt;慢&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="930" y="650" width="150" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5_cost" value="&lt;b&gt;贵&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="650" width="150" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c6_reliable" value="&lt;b&gt;多步任务可靠&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="650" width="270" height="64" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部取舍卡 -->
+        <mxCell id="card" value="&lt;b&gt;取舍卡&lt;/b&gt;：决策密集任务 → 推理模型　｜　生成密集任务 → 普通模型" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="100" y="800" width="1400" height="76" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

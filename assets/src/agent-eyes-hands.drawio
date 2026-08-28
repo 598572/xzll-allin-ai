@@ -1,0 +1,87 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="agent-eyes-hands-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="Agent 的眼睛和手：能调 API，就别让它去“看屏幕”" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="200" y="24" width="1200" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 顶部决策卡：先找 API → 再看 MCP → 才考虑界面操作 -->
+        <mxCell id="d1" value="&lt;b&gt;① 先找 API&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="430" y="92" width="190" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="d2" value="&lt;b&gt;② 再看 MCP&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="700" y="92" width="190" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="d3" value="&lt;b&gt;③ 才考虑界面操作&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="970" y="92" width="190" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="ed12" value="没有?" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d1" target="d2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ed23" value="都没有?" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d2" target="d3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 中心 Agent 节点 -->
+        <mxCell id="ctr" value="&lt;b&gt;Agent&lt;/b&gt;&lt;br&gt;眼睛 + 双手&lt;br&gt;看状态 · 去执行" style="ellipse;whiteSpace=wrap;html=1;sketch=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="690" y="250" width="220" height="220" as="geometry"/>
+        </mxCell>
+
+        <!-- 左侧能力带：有 API（绿，首选） -->
+        <mxCell id="lb1" value="&lt;b&gt;有 API 通道 · 首选&lt;/b&gt;&lt;br&gt;快 · 稳 · 标准接口" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="70" y="180" width="420" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="lb2" value="&lt;b&gt;① 函数调用（Function Call）&lt;/b&gt;&lt;br&gt;模型直接给“工具 + 参数”&lt;br&gt;你的代码精确执行、结果可验证" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="70" y="260" width="420" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="lb3" value="&lt;b&gt;② MCP 工具&lt;/b&gt;&lt;br&gt;标准化接入外部能力&lt;br&gt;文件、网络、数据库一条通道通" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="70" y="400" width="420" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- 右侧能力带：无 API（琥珀，兜底） -->
+        <mxCell id="rb1" value="&lt;b&gt;无 API 通道 · 兜底&lt;/b&gt;&lt;br&gt;慢 · 贵 · 最后手段" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="180" width="420" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="rb2" value="&lt;b&gt;Computer Use 操作桌面&lt;/b&gt;&lt;br&gt;看屏幕截图，点按钮、填表单&lt;br&gt;像人一样上手操作桌面软件" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="260" width="420" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="rb3" value="&lt;b&gt;Browser Use 操作浏览器&lt;/b&gt;&lt;br&gt;打开网页、滚动、抓取、点交互&lt;br&gt;网页没有 API 时的临场路径" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="400" width="420" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- 中间到两侧：首选 / 兜底 箭头 -->
+        <mxCell id="ea_lb" value="首选" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=3;strokeColor=#16A34A;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#14532D;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ctr" target="lb1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ea_rb" value="兜底" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=3;strokeColor=#D97706;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#78350F;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ctr" target="rb1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部三个坑位卡（红，全部落在界面路径上） -->
+        <mxCell id="p1" value="&lt;b&gt;坑位一 · 慢且贵&lt;/b&gt;&lt;br&gt;每步都截图 + 模型推理&lt;br&gt;费 token 又费时间" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="70" y="620" width="460" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2" value="&lt;b&gt;坑位二 · 定位不稳&lt;/b&gt;&lt;br&gt;靠像素找按钮&lt;br&gt;分辨率、版本一变就点偏" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="570" y="620" width="460" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3" value="&lt;b&gt;坑位三 · 安全边界&lt;/b&gt;&lt;br&gt;能点到哪由模型定&lt;br&gt;越权风险要护栏兜住" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="620" width="460" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="ep" value="无 API 路径的三道坑" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#EF4444;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#991B1B;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="rb3" target="p3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部一句话总结 -->
+        <mxCell id="tk" value="&lt;b&gt;一句话记住&lt;/b&gt;：有 API 走 API；没 API 先想 MCP 工具；万不得已，才让 Agent 亲自“看屏幕、点鼠标”" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.5;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="70" y="810" width="1460" height="72" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
