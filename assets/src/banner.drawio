@@ -7,7 +7,7 @@
         <mxCell id="title" value="&lt;font color=&quot;#DC2626&quot;&gt;XZLL&lt;/font&gt; · AI 开发工具中文指南" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=46;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
           <mxGeometry x="70" y="160" width="820" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="subtitle" value="七个工具 · 一个仓库 · 无废话，源自官网" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#475569;" vertex="1" parent="1">
+        <mxCell id="subtitle" value="工具 · 框架 · 实战 · 无废话，源自官网" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#475569;" vertex="1" parent="1">
           <mxGeometry x="76" y="242" width="700" height="36" as="geometry"/>
         </mxCell>
         <mxCell id="underline" value="" style="endArrow=open;html=1;rounded=1;curved=1;sketch=1;strokeWidth=3;strokeColor=#F59E0B;" edge="1" parent="1">
@@ -16,7 +16,7 @@
             <mxPoint x="790" y="286" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="meta" value="50+ 篇指南 · 19 张手绘彩图 · 全部对照官方文档核实" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#94A3B8;" vertex="1" parent="1">
+        <mxCell id="meta" value="70+ 篇指南 · 36 张手绘彩图 · 全部对照官方文档核实" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#94A3B8;" vertex="1" parent="1">
           <mxGeometry x="80" y="330" width="620" height="30" as="geometry"/>
         </mxCell>
         <mxCell id="stamp" value="无废话 · 源自官网" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;sketch=1;rotation=-3;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#DC2626;fillColor=#FFFFFF;strokeColor=#DC2626;strokeWidth=2;" vertex="1" parent="1">

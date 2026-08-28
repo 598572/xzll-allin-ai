@@ -103,7 +103,7 @@ irm https://claude.ai/install.ps1 | iex
 
 <img src="./assets/cc-components.png" width="720" alt="Claude Code 组件全景"/>
 
-<sub>↑ Claude Code 组件全景——全仓 19 张这种手绘彩图，处处是这种一眼抓住重点的图。</sub>
+<sub>↑ Claude Code 组件全景——全仓 36 张这种手绘彩图，处处是这种一眼抓住重点的图。</sub>
 
 <br/>
 
