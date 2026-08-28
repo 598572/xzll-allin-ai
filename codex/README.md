@@ -1,6 +1,6 @@
 # Codex（OpenAI 官方编程 Agent）
 
-> 各篇正文均对照 [OpenAI Codex 官方文档](https://developers.openai.com/codex/) 核实（最近一次 2026-08-27，覆盖 Codex CLI v0.150.x 与桌面应用现行文档）；官方文档已迁移到 `learn.chatgpt.com/docs/*`，版本以官方为准。
+> 各篇正文均对照 [OpenAI Codex 官方文档](https://learn.chatgpt.com/docs/) 核实（最近一次 2026-08-27，覆盖 Codex CLI v0.150.x 与桌面应用现行文档；旧地址 developers.openai.com/codex 已 308 重定向至此），版本以官方为准。
 
 Codex 是 OpenAI 官方的编程 Agent——**桌面应用 + CLI + Cloud + SDK 四层产品矩阵**，和 Claude Code / OpenCode 构成当下终端编程的「三引擎」。本目录三篇：全平台安装、命令速查、三工具选型横评。想知道「该用哪个、何时混用」直接读第 3 篇。
 
