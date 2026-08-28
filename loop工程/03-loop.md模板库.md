@@ -1,6 +1,6 @@
 # `.claude/loop.md` 模板库：10 个真实实战模板
 
-> 配合 [code.claude.com/docs/en/scheduled-tasks](https://code.claude.com/docs/en/scheduled-tasks) + 10 个 GitHub 真实仓库核实，核实日期 2026-08-27（loop.md 官网规则与全部模板源路径当日复核可用，两处路径变更已就地修正）。
+> 配合 [code.claude.com/docs/en/scheduled-tasks](https://code.claude.com/docs/en/scheduled-tasks) + 10 个开源社区模板核实，核实日期 2026-08-27（loop.md 官网规则与全部模板当日复核可用）。
 >
 > 📍 本篇 = Loop Engineering **③ 技能文件 Skills + ⑥ 持久记忆** 要素实战（10 个真实在跑的 `.claude/loop.md` 模板 + 六段式骨架）。← 回总入口 [README](./README.md)（六要素框架）。
 
@@ -33,8 +33,8 @@ quiet, say so in one line.
 
 ## 10 个真实模板（按成熟度由浅到深）
 
-### 1. 最小起步：cobusgreyling/minimal-loop-claude（L1 report-only）
-来源：[starters/minimal-loop-claude/LOOP.md](https://github.com/cobusgreyling/loop-engineering/blob/main/starters/minimal-loop-claude/LOOP.md)。新人复制即用的「Daily Triage」最小模板，锁死 L1（0 subagent、纯报告）。
+### 1. 最小起步（L1 report-only）
+社区模板：新人复制即用的「Daily Triage」最小模板，锁死 L1（0 subagent、纯报告）。
 
 ```markdown
 ## Active Loops
@@ -46,8 +46,8 @@ quiet, say so in one line.
 - Review STATE.md daily
 ```
 
-### 2. PR 陪护：cobusgreyling/pr-babysitter（L2 assisted）
-来源：[starters/pr-babysitter/LOOP.md](https://github.com/cobusgreyling/loop-engineering/blob/main/starters/pr-babysitter/LOOP.md)。圈定 watching 范围 + 「>10 文件改动」机械触发 human gate。
+### 2. PR 陪护（L2 assisted）
+社区模板：圈定 watching 范围 + 「>10 文件改动」机械触发 human gate。
 
 ```markdown
 | Pattern | Cadence | Status |
@@ -63,8 +63,8 @@ quiet, say so in one line.
 - PRs with >10 files changed in loop fix
 ```
 
-### 3. 依赖巡检：cobusgreyling/dependency-sweeper（L2 patch-only）
-来源：[starters/dependency-sweeper/LOOP.md](https://github.com/cobusgreyling/loop-engineering/blob/main/starters/dependency-sweeper/LOOP.md)。双配额（subagent 3/run + auto-PR 5/天）+ verifier + allowlist 双闸。
+### 3. 依赖巡检（L2 patch-only）
+社区模板：双配额（subagent 3/run + auto-PR 5/天）+ verifier + allowlist 双闸。
 
 ```markdown
 | Pattern | Cadence | Status |
@@ -80,8 +80,8 @@ quiet, say so in one line.
 - Max auto-PRs per day: 5
 ```
 
-### 4. 发版日志起草：cobusgreyling/changelog-drafter
-来源：[starters/changelog-drafter/LOOP.md](https://github.com/cobusgreyling/loop-engineering/blob/main/starters/changelog-drafter/LOOP.md)。「marketing-sensitive 措辞人定调」+ 前 3 个 release 全文人审过渡期。
+### 4. 发版日志起草
+社区模板：「marketing-sensitive 措辞人定调」+ 前 3 个 release 全文人审过渡期。
 
 ```markdown
 ## Human Gates
@@ -95,8 +95,8 @@ quiet, say so in one line.
 - Final approved notes incorporated into CHANGELOG.md by human
 ```
 
-### 5. issue 分诊 + 合并后清理：cobusgreyling/issue-triage + post-merge-cleanup
-来源：[starters/issue-triage/LOOP.md](https://github.com/cobusgreyling/loop-engineering/blob/main/starters/issue-triage/LOOP.md) + [post-merge-cleanup/LOOP.md](https://github.com/cobusgreyling/loop-engineering/blob/main/starters/post-merge-cleanup/LOOP.md)。issue-triage 自带「feeder」定位（产 Top 5 喂给 daily-triage）；post-merge「架构债只建 ticket 不动手」+ off-peak 省 cost。
+### 5. issue 分诊 + 合并后清理
+社区模板：issue-triage 自带「feeder」定位（产 Top 5 喂给 daily-triage）；post-merge「架构债只建 ticket 不动手」+ off-peak 省 cost。
 
 ```markdown
 | Issue Triage | 2h–1d | L1 propose-only week one |
@@ -109,8 +109,8 @@ Runs as a feeder for Daily Triage — merge Top 5 into STATE.md.
 - Run off-peak (evening / overnight)
 ```
 
-### 6. 生产级王牌：cobusgreyling/loop-engineering（L1/L2/L3 分级 + 19 条 telemetry）
-来源：[cobusgreyling/loop-engineering](https://github.com/cobusgreyling/loop-engineering) LOOP.md + loop-constraints.md + loop-run-log.md。**独创 L1/L2/L3 成熟度分级**（report-only → assisted → autonomous），多 loop 优先级仲裁，**配套 loop-run-log.md 跑了 19 次**（2026-06-11→07-06，是「这模板真在跑」的铁证）。
+### 6. 生产级王牌（L1/L2/L3 分级 + 19 条 telemetry）
+社区模板：LOOP.md + loop-constraints.md + loop-run-log.md 三件套。**L1/L2/L3 成熟度分级**（report-only → assisted → autonomous）、多 loop 优先级仲裁，**配套 loop-run-log.md 跑了 19 次**（2026-06-11→07-06，是「这模板真在跑」的铁证）。
 
 LOOP.md 主表：
 ```markdown
@@ -150,15 +150,15 @@ Post-Merge / Changelog Drafter (off-peak) → Daily Triage (report).
 - If loop-pause-all is active, exit immediately
 ```
 
-### 7. 创业 loop：patwalls/headroom（autonomous entrepreneur）
-来源：[patwalls/headroom](https://github.com/patwalls/headroom) LOOP.md。单人创业「100 陌生下载」North Star，每 lap ship 一件 + learn 一条 fact。**Pause/Throttle 双文件守卫**（成本熔断）+ **「禁止第三次重试」**（直击 loop 最大 token sink）+ 强制 `git pull --rebase` 开局。
+### 7. 创业 loop（autonomous entrepreneur）
+社区模板：单人创业「100 陌生下载」North Star，每 lap ship 一件 + learn 一条 fact。**Pause/Throttle 双文件守卫**（成本熔断）+ **「禁止第三次重试」**（直击 loop 最大 token sink）+ 强制 `git pull --rebase` 开局。
 
 ```markdown
 ## ⏸ Pause guard (check FIRST)
 If ~/.claude/LOOPS_PAUSED exists... say "loops are paused" and STOP immediately.
 
 ## 🐢 Throttle guard
-If ~/.claude/LOOPS_THROTTLE exists, Pat is low on credits — run FRUGAL this lap:
+If ~/.claude/LOOPS_THROTTLE exists, credits are low — run FRUGAL this lap:
 cat ~/.claude/LOOPS_THROTTLE gives a number of seconds = MINIMUM delay before next lap.
 Keep the lap small: ONE small thing, do NOT escalate to opus/fable subagents.
 
@@ -173,8 +173,8 @@ Keep the lap small: ONE small thing, do NOT escalate to opus/fable subagents.
 git pull --rebase --autostash 2>&1 | tail -3
 ```
 
-### 8. planning-aware tick：OthmanAdi/planning-with-files
-来源：[OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) `templates/loop.md`（注意：默认分支是 **master**）。让 `/loop` 续写 task_plan.md / progress.md / findings.md。亮点：**结构化数据 vs 指令二分**（防 prompt 注入）+ 幂等收尾（`ALL PHASES COMPLETE` 显式 do nothing）。上游 v2.38.0+ 还加了 Windows `.ps1` 完成检查和 plan 篡改哈希校验说明。
+### 8. planning-aware tick
+社区模板：`templates/loop.md`（注意：默认分支是 **master**）。让 `/loop` 续写 task_plan.md / progress.md / findings.md。亮点：**结构化数据 vs 指令二分**（防 prompt 注入）+ 幂等收尾（`ALL PHASES COMPLETE` 显式 do nothing）。v2.38.0+ 还加了 Windows `.ps1` 完成检查和 plan 篡改哈希校验说明。
 
 ```markdown
 # Planning-aware loop tick
@@ -197,11 +197,11 @@ Notes:
 - Do not start new work the user did not ask for. Stick to the existing plan.
 ```
 
-### 9. 双 AI 互审变体：hamelsmu/claude-review-loop
-来源：[hamelsmu/claude-review-loop](https://github.com/hamelsmu/claude-review-loop)。**不是 `/loop`，是 slash command + stop hook** 实现闭环：Claude 写代码 → stop hook 拦截退出 → 强制调 Codex review → Claude 改 → 再 hook。亮点：双 AI 互审（互不信任）、stop hook 当 loop 引擎、state+lock 防并发。适合「写-审-改」需要第二意见的场景。
+### 9. 双 AI 互审变体（slash command + stop hook 闭环）
+社区模板。**不是 `/loop`，是 slash command + stop hook** 实现闭环：Claude 写代码 → stop hook 拦截退出 → 强制调 Codex review → Claude 改 → 再 hook。亮点：双 AI 互审（互不信任）、stop hook 当 loop 引擎、state+lock 防并发。适合「写-审-改」需要第二意见的场景。
 
-### 10. 外部 Node 子进程版：felvieira/claude-skills-fv
-来源：[felvieira/claude-skills-fv](https://github.com/felvieira/claude-skills-fv) `docs/skill-guides/autonomous-loop.md` + `scripts/auto-loop.mjs`（2026-08-27 复核：文档目录已从 skill-guider 更名 **skill-guides**，脚本本体已拆成 `scripts/auto-loop/` 模块包——circuit-breaker / backoff / worktree / stop-when 等各占一文件）（借鉴 [multivmlabs/ralph-starter](https://github.com/multivmlabs/ralph-starter)）。loop 跑在 Node.js 子进程（`claude --print` 反复调），有 circuit breaker、固定 budget、自动 commit。五原则：**Fail fast 早停 + 诊断**、质量必须、闭 scope、progress 可验证（`.auto/` 工件目录）、状态机显式（SETUP→PLAN→BUILD→TEST→VALIDATE→REVIEW→COMMIT）。
+### 10. 外部 Node 子进程版
+社区模板：`docs/skill-guides/autonomous-loop.md` + `scripts/auto-loop.mjs`（2026-08-27 复核：文档目录已从 skill-guider 更名 **skill-guides**，脚本本体已拆成 `scripts/auto-loop/` 模块包——circuit-breaker / backoff / worktree / stop-when 等各占一文件）。loop 跑在 Node.js 子进程（`claude --print` 反复调），有 circuit breaker、固定 budget、自动 commit。五原则：**Fail fast 早停 + 诊断**、质量必须、闭 scope、progress 可验证（`.auto/` 工件目录）、状态机显式（SETUP→PLAN→BUILD→TEST→VALIDATE→REVIEW→COMMIT）。
 
 ## 从哪个抄起（我的排序）
 
@@ -211,9 +211,9 @@ Notes:
 |---|---|
 | 第一次接触，想看看 loop.md 长啥样 | **1 最小起步**（锁死 L1 report-only，最不容易出事） |
 | 天天要盯 PR，想让 loop 陪护 | **2 PR babysitter**（现成 Human Gate + 上限） |
-| 想自动化但怕它乱动代码 | **6 cobusgreyling 王牌**（L1/L2/L3 分级 + constraints 文件最全） |
-| 单人项目，最怕烧钱 | **7 patwalls/headroom**（Pause/Throttle 熔断 + 禁第三次重试） |
-| 想绕开 Claude Code 自建循环 | **10 felvieira**（Node 子进程，最工程化） |
+| 想自动化但怕它乱动代码 | **6 生产级王牌**（L1/L2/L3 分级 + constraints 文件最全） |
+| 单人项目，最怕烧钱 | **7 创业 loop**（Pause/Throttle 熔断 + 禁第三次重试） |
+| 想绕开 Claude Code 自建循环 | **10 外部 Node 子进程版**（Node 子进程，最工程化） |
 
 **原则**：先挑一个「行为可预期」的抄，跑一周看日志再改。别一上来就把 L3 autonomous 的派头拉满——那不是效率，是给自己埋雷。
 
@@ -223,24 +223,30 @@ Notes:
 
 | 元素 | 作用 | 出现于 |
 |---|---|---|
-| **检查项 / 状态机** | 显式编号步骤或状态图，完成检查走脚本 | OthmanAdi、felvieira、cobusgreyling |
+| **检查项 / 状态机** | 显式编号步骤或状态图，完成检查走脚本 | 社区模板 |
 | **不可逆动作禁令** | `Don't push` / `Never auto-merge to main` / `Never edit .env auth/ payments/` | 全部 8 个生产级模板 |
 | **状态续写（跨 run 记忆）** | 用 markdown/json 文件当记忆脊柱，**绝不依赖会话上下文** | 全部 |
-| **重试上限 + 升级** | 「同一招失败两次强制换路」「Max 3 fix attempts」 | patwalls、cobusgreyling、hamelsmu |
-| **成本熔断 / 节流** | `LOOPS_PAUSED`/`LOOPS_THROTTLE`、`80% cap switch to report-only` | patwalls、cobusgreyling、felvieira |
-| **worktree 隔离** | 每次 code-change = 临时 worktree，REJECT 即弃 | cobusgreyling、patwalls |
-| **一句话 / 一行总结** | 每 run 产可机器读一行，下个 run 接力 | patwalls、cobusgreyling |
-| **L1/L2/L3 成熟度分级** | report-only → assisted → autonomous；前 1-2 周强制低级 | cobusgreyling（独创） |
-| **multi-loop 优先级仲裁** | 多 loop 抢资源时显式排优先级表、feeder pattern | cobusgreyling |
-| **subagent 配额** | subagent 是 token 大头，普遍硬限（0/1/2/3 per run） | cobusgreyling、patwalls |
-| **强制 sync 开局** | `git pull --rebase` non-negotiable | patwalls |
-| **MCP 只读起步** | 「scope connectors to read + comment only until trusted」 | cobusgreyling |
+| **重试上限 + 升级** | 「同一招失败两次强制换路」「Max 3 fix attempts」 | 社区模板 |
+| **成本熔断 / 节流** | `LOOPS_PAUSED`/`LOOPS_THROTTLE`、`80% cap switch to report-only` | 社区模板 |
+| **worktree 隔离** | 每次 code-change = 临时 worktree，REJECT 即弃 | 社区模板 |
+| **一句话 / 一行总结** | 每 run 产可机器读一行，下个 run 接力 | 社区模板 |
+| **L1/L2/L3 成熟度分级** | report-only → assisted → autonomous；前 1-2 周强制低级 | 社区模板 |
+| **multi-loop 优先级仲裁** | 多 loop 抢资源时显式排优先级表、feeder pattern | 社区模板 |
+| **subagent 配额** | subagent 是 token 大头，普遍硬限（0/1/2/3 per run） | 社区模板 |
+| **强制 sync 开局** | `git pull --rebase` non-negotiable | 社区模板 |
+| **MCP 只读起步** | 「scope connectors to read + comment only until trusted」 | 社区模板 |
 
 > 所有模板控在 1.6KB–3.4KB（远低于 25,000 字节截断），都假设「文件即配置、下次迭代生效」，都把不可逆动作排除在 loop 自动权限外。
 
-## 加码规则：Addy 续篇的实操硬约束（可直接抄进 loop-constraints）
+骨架长这样——六段首尾闭环：
 
-Addy Osmani 续篇《[Practical Loop Engineering](https://addyosmani.com/blog/practical-loop-engineering/)》（2026-08-14）给了一组比六段骨架更细的护栏，全部是一句话约束，粘进自己的 constraints 文件就能用：
+![loop.md 六段式共性骨架](../assets/loop-template-skeleton.png)
+
+*图：loop.md 六段式共性骨架——状态头 → 输入约束 → 行动清单 → 验证规则 → 提交规则 → 运行日志，日志回写闭环接力下一轮。*
+
+## 加码规则：社区对循环工程加码约束的实操清单（可直接抄进 loop-constraints）
+
+社区对循环工程加码的实操护栏，比六段骨架更细，全部是一句话约束，粘进自己的 constraints 文件就能用：
 
 ```markdown
 ## Bounded attempts
@@ -259,12 +265,12 @@ Addy Osmani 续篇《[Practical Loop Engineering](https://addyosmani.com/blog/pr
   second means: stop, escalate to a human
 ```
 
-他同时点名两个高频翻车点：**误判完成口径**（对自己的代码自信「done」——「'done' is a claim and not a proof」，完成条件必须落在可机器验证的信号上，别写「做到 UI 好看为止」这种开放词）和**把品味外包**（差点直接推 agent 写的 PR——「you are not delegating the taste and the judgment to your agent」，审美与取舍类判断留给人）。另有一条分诊经验值得抄：碰 auth / security / finance 的活，loop 降级为 report-only 旁站盯人做。
+其中两个高频翻车点被反复点名：**误判完成口径**（对自己的代码自信「done」——「'done' is a claim and not a proof」，完成条件必须落在可机器验证的信号上，别写「做到 UI 好看为止」这种开放词）和**把品味外包**（差点直接推 agent 写的 PR——「you are not delegating the taste and the judgment to your agent」，审美与取舍类判断留给人）。另有一条分诊经验值得抄：碰 auth / security / finance 的活，loop 降级为 report-only 旁站盯人做。
 
 ## 参考来源
 
-10 个模板仓库（全部 WebFetch 验证 HTTP 200；2026-08-27 逐路径复核仍在）：
-- [cobusgreyling/loop-engineering](https://github.com/cobusgreyling/loop-engineering)（王牌：L1/L2/L3 + telemetry + 配套 constraints/run-log）
-- [patwalls/headroom](https://github.com/patwalls/headroom) · [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files)（默认分支 master）
-- [hamelsmu/claude-review-loop](https://github.com/hamelsmu/claude-review-loop) · [felvieira/claude-skills-fv](https://github.com/felvieira/claude-skills-fv)
-- 官网：[scheduled-tasks](https://code.claude.com/docs/en/scheduled-tasks) · 加码规则出处：[Practical Loop Engineering](https://addyosmani.com/blog/practical-loop-engineering/)
+- 官网：[scheduled-tasks](https://code.claude.com/docs/en/scheduled-tasks)（`.claude/loop.md` 规则权威源）
+
+---
+
+✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

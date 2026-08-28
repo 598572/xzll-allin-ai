@@ -162,6 +162,12 @@ beta → v1 迁移（官方四步）：`@beta` 换 `@v1`；删 `mode` input（�
 
 先别背公式，**成本优化按这个顺序做，见效最快**：① 看 `/usage` 里谁在烧（Loops 行），找出最重的那个 loop；② 把主干模型降到 Sonnet、重活用 subagent 的 haiku；③ 给 CI 的 `claude -p` 加 `--max-budget-usd` 和 `--max-turns` 兜底。三步做完再往下抠细节。
 
+换个视角，成本下降其实就三步，从「烧着等」走到「有事才醒」：
+
+![成本降本三步](../assets/cost-down-3step.png)
+
+*图：成本降本三步——定频改动态 → 动态 + Monitor 事件驱动 → 离散化（Desktop / Routines / claude -p），每步都省下一次全量上下文重发。*
+
 ### 官方基线（[costs 文档](https://code.claude.com/docs/en/costs)，2026-08-27 复核现行口径）
 - 企业部署平均 **$13/developer/active day**，$150–250/dev/month；90% 用户 < $30/active day（官网未标采集月份，为滚动统计口径）
 - background token：idle 也烧（conversation summarization、`/usage` 检查），**每 session < $0.04**
@@ -189,13 +195,13 @@ beta → v1 迁移（官方四步）：`@beta` 换 `@v1`；删 `mode` input（�
 
 > 口径声明：以下全是社区自报数字（2025–2026 各时期报道），采集月份与计费口径互不相同，只看量级和方法，别当基准值抄。
 
-| 案例 | 前 → 后 | 关键招 | 来源 |
-|---|---|---|---|
-| $1,389/mo → $200/mo | 6.9x 降 | 默认 reasoning = 2x medium token；Subagents v1.0 配置块降 Opus 4.7 token | [The Product Compass](https://www.productcompass.pm/p/stop-hitting-claude-code-limits) |
-| $13/dev/day → $4/dev/day | 3.25x 降 | scripts + Opus/Sonnet 分流 + MAX_THINKING_TOKENS + caching | [branch8.com](https://branch8.com/posts/claude-code-token-limits-cost-optimization-apac-teams) |
-| $874 → $40 | ~22x 降 | Opus 4.7 $5/M input、$25/M output；新 tokenizer + caching | [Future Digest](https://futuredigestnews.substack.com/p/your-claude-bill-just-hit-874-her-s) |
-| weekly limit 3 天烧光 → 25x 降 token | 25x | 给 Claude 清晰 scope 而非重做整任务 | [Medium @kunalbhardwaj598](https://medium.com/@kunalbhardwaj598/i-was-burning-through-claude-codes-weekly-limit-in-3-days-here-s-how-i-fixed-it-0344c555abda) |
-| $200 Max 限速 40% 更快烧 | 1.4x | v2.1.100+ 服务端加 ~20k invisible token/request | [Reddit r/ClaudeAI](https://www.reddit.com/r/ClaudeAI/comments/1sj8o9l/) |
+| 案例 | 前 → 后 | 关键招 |
+|---|---|---|
+| $1,389/mo → $200/mo | 6.9x 降 | 默认 reasoning = 2x medium token；Subagents v1.0 配置块降 Opus 4.7 token |
+| $13/dev/day → $4/dev/day | 3.25x 降 | scripts + Opus/Sonnet 分流 + MAX_THINKING_TOKENS + caching |
+| $874 → $40 | ~22x 降 | Opus 4.7 $5/M input、$25/M output；新 tokenizer + caching |
+| weekly limit 3 天烧光 → 25x 降 token | 25x | 给 Claude 清晰 scope 而非重做整任务 |
+| $200 Max 限速 40% 更快烧 | 1.4x | v2.1.100+ 服务端加 ~20k invisible token/request |
 
 ### env / flag 在 loop/CI 里
 
@@ -221,7 +227,7 @@ beta → v1 迁移（官方四步）：`@beta` 换 `@v1`；删 `mode` input（�
 | **上下文漂移** | 跑得越久越忘初心：绕开原任务开新坑、重复造已有轮子 | fire 多轮后产出与 prompt 目标偏离；状态文件和实际进度脱节 | 每轮先读状态文件再动手；跨 run 记忆写文件绝不依赖会话上下文；定期 `/clear` + 重注入 |
 | **不安全自主** | 没人批就 push / merge / 动密钥文件 | 出现 constraints 外的不可逆动作痕迹 | L1→L3 渐进放权（[03 §6](./03-loop.md模板库.md)）；路径黑名单；`claude/` 前缀分支 + Draft PR + 门禁 |
 
-> 出处口径：四分类为社区实践归纳的总结性提法——空转对应 Addy 续篇「a loop spinning in place is the same command being tried over and over without any change in the result」，其余三类由多篇实战文交叉提炼；非官网术语，引用时注明。
+> 出处口径：四分类为社区实践归纳的总结性提法——**空转（Thrashing）：同一命令反复执行、结果却纹丝不动**；其余三类由多篇实战文交叉提炼；非官网术语，引用时注明。
 
 ### 基于 session 内 /loop 限制的反模式
 
@@ -258,16 +264,20 @@ beta → v1 迁移（官方四步）：`@beta` 换 `@v1`；删 `mode` input（�
 
 ## ⑥ 高赞博客模式 + 二手文纠正
 
-**七个模式**（标作者+链接）：① Night Shift 自治夜间任务（[Reddit](https://www.reddit.com/r/ClaudeAI/comments/1qflv3y/)）② PR 全自动 review + inline（[dev.to @whoffagents](https://dev.to/whoffagents/github-actions-claude-code-i-automated-my-entire-dev-workflow-4h0h)）③ Doc 自动同步 on API 变更（[Medium @fra.bernhardt](https://medium.com/@fra.bernhardt/automate-your-documentation-with-claude-code-github-actions-a-step-by-step-guide-2be2d315ed45)）④ $1,389→$200 setup 优化（[Pawel Huryn](https://www.productcompass.pm/p/stop-hitting-claude-code-limits)）⑤ $13→$4 model routing（[branch8](https://branch8.com/posts/claude-code-token-limits-cost-optimization-apac-teams)）⑥ Routines = Deployment Target（[engineeratheart](https://engineeratheart.medium.com/claude-code-routines-arent-a-feature-they-re-a-deployment-target-66a888f99945)）⑦ 自治 agent loop 长期跑（[Reddit](https://www.reddit.com/r/ClaudeAI/comments/1lm9pfp/)）
+**七个模式**（社区实践）：① Night Shift 自治夜间任务 ② PR 全自动 review + inline ③ Doc 自动同步 on API 变更 ④ $1,389→$200 setup 优化 ⑤ $13→$4 model routing ⑥ Routines = Deployment Target ⑦ 自治 agent loop 长期跑
 
 > ⚠️ **二手文纠正**（以官网为准）：
 > - ❌ "scheduled task 3 天过期" → ✅ **7 天**（[scheduled-tasks](https://code.claude.com/docs/en/scheduled-tasks)）
 > - ❌ "Routines 是 Claude Platform API 一部分" → ✅ **仅 claude.ai 用户**（`/fire` 不在 Platform API surface）
 > - ❌ "Routine manual run 算 daily cap" → ✅ **不算**（只消耗订阅额度）
-> - ❌ "默认 reasoning = high" → ✅ 2025-03-04 改 medium（[HN #47879849](https://news.ycombinator.com/item?id=47879849)）
+> - ❌ "默认 reasoning = high" → ✅ 2025-03-04 改 medium
 
 ## 参考来源
 
 - [github-actions doc](https://code.claude.com/docs/en/github-actions)（2026-08-27 复核）· [solutions.md](https://github.com/anthropics/claude-code-action/blob/main/docs/solutions.md) · [costs](https://code.claude.com/docs/en/costs)（2026-08-27 复核）
 - 配套页：[cli-reference](https://code.claude.com/docs/en/cli-reference)（`--max-turns` / `--max-budget-usd` 仅打印模式的官方口径）· [code-review](https://code.claude.com/docs/en/code-review)（免 workflow 的自动 review 替代品）· [github-actions-cloud-providers](https://code.claude.com/docs/en/github-actions-cloud-providers)
 - [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) · issues [#814](https://github.com/anthropics/claude-code-action/issues/814) / [#319](https://github.com/anthropics/claude-code-action/issues/319) / [#676](https://github.com/anthropics/claude-code-action/issues/676)
+
+---
+
+✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

@@ -12,7 +12,7 @@
 
 **为什么这么说。** 官方仓库（[github.com/ollama/ollama](https://github.com/ollama/ollama)）给三平台的安装方式拢共两行命令：macOS 与 Linux 用 `curl -fsSL https://ollama.com/install.sh | sh`，Windows 用 `irm https://ollama.com/install.ps1 | iex`。不爱命令行也有手动安装包——macOS 的 Ollama.dmg、Windows 的 OllamaSetup.exe，Linux 手动安装与 Docker 官方镜像（`ollama/ollama`）各有官方路径。一条命令的安装成本，换来 CLI、模型库、服务端接口同一入口全给齐，这就是「体验成本几乎为零」的含义。
 
-推理引擎的口径也要心里有数：仓库当前标注的支持引擎是 llama.cpp。它的强项是把社区主流模型「跑起来」，而不是把吞吐调到极限——后者是生产级引擎的主场，定价决定了两者不该放在一起比。
+推理引擎的口径也要心里有数：GGUF 模型走 llama-server 执行（上游引擎即 llama.cpp），Apple Silicon 另有 MLX 引擎。它的强项是把社区主流模型「跑起来」，而不是把吞吐调到极限——后者是生产级引擎的主场，定位决定了两者不该放在一起比。
 
 **怎么验证这个定位。** 看两个信号就够了。其一，官网首页连一条 pull/run 命令示例都不放，只有指向下载页的通用按钮——它默认你自己就能跑起来；其二，首页那句 “Launch Claude Code, Codex, and more with one command” 说明它的主场是单机开发者工具链。哪天你要多人共用、并发打满，直接翻[下一篇 vLLM](./03-vLLM生产级部署.md)，别在 Ollama 上硬拧。
 
@@ -105,6 +105,10 @@ curl http://localhost:11434/v1/chat/completions \
 挑选思路一句话：从显存/内存预算倒推能跑的最大参数量，再在这一档里选口碑最好的量化版本。宁可跑小一档稳定输出，也不要挤到大一档疯狂换页——内存不够时系统换页（swap）会让生成速度断崖，体感还不如小一半的模型流畅。
 
 **怎么验证。** 别信纸面推演。把候选 tag 各拉下来，用你自己的真实任务各跑十次：既比答得好不好，也比每秒出字的速度感——两项都过关的那一档，才是你的档。
+
+![量化直觉三角：速度、精度、体积三端互斥，中间按用途选](../assets/quant-intuition-triangle.png)
+
+> 图：三端互斥没有免费午餐——越量化越小越快越糙；对话选大点、批量选小点。
 
 ## 参数档位体感
 

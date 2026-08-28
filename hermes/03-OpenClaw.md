@@ -1,6 +1,6 @@
 # OpenClaw：作者“两个都要”的另一只
 
-> 🔍 **核实声明**：定位、安装命令、渠道清单对照 OpenClaw 官方仓 `github.com/openclaw/openclaw`（README）与官方文档 `docs.openclaw.ai` 核实（WebFetch，2026-08-27）；Star 数为当日 GitHub 页面实测快照。改名史官方渠道已一字不提，文中时间线来自维基百科 OpenClaw 词条与 CNBC（2026-02-02）、Forbes（2026-01-30）报道交叉印证，属媒体信源而非官方公告。作者搭配玩法引用自博客《小孩儿才做选择！Hermes 和 OpenClaw 我都要！》（蝎子莱莱爱打怪，2026-04-30）。
+> 🔍 **核实声明**：定位、安装命令、渠道清单对照 OpenClaw 官方仓 `github.com/openclaw/openclaw`（README）与官方文档 `docs.openclaw.ai` 核实（WebFetch，2026-08-27）；Star 数为当日 GitHub 页面实测快照。改名史官方渠道已一字不提，文中时间线为非官方公告口径，具体以官方为准。作者搭配玩法引用自博客《小孩儿才做选择！Hermes 和 OpenClaw 我都要！》（蝎子莱莱爱打怪，2026-04-30）。
 
 ---
 
@@ -14,12 +14,12 @@
 
 ## 一句话定位
 
-**OpenClaw** 是 2026 年现象级的开源个人 AI 助手：一个**自托管网关**，把你在用的聊天软件接到 AI Agent 上——话在 WhatsApp / Telegram 里说，活在你自己机器上干。由奥地利开发者 **Peter Steinberger** 发起，社区昵称“龙虾”🦞。
+**OpenClaw** 是 2026 年现象级的开源个人 AI 助手：一个**自托管网关**，把你在用的聊天软件接到 AI Agent 上——话在 WhatsApp / Telegram 里说，活在你自己机器上干。社区昵称“龙虾”🦞。
 - **官网**：`openclaw.ai`
 - **文档**：`docs.openclaw.ai`
 - **插件市场**：ClawHub `clawhub.ai`
 - **GitHub**：`github.com/openclaw/openclaw`（2026-08-27 实测 388K Star / 81.4K Fork）
-- **治理**：由非营利组织 OpenClaw Foundation 维护（`openclaw.org`）；Steinberger 本人已加入 OpenAI 做 agents 方向，在其个人页写明继续 stewarding OpenClaw 保持开放独立
+- **治理**：由非营利组织 OpenClaw Foundation 维护（`openclaw.org`），保持开放独立
 - **许可证**：MIT（© OpenClaw Foundation）
 
 > ℹ️ Star 动态值以官方仓库为准。官方 README 的标语是 *“Your assistant, on your devices, in your chats”*；文档站定义更直白：“a self-hosted gateway that connects your favorite chat apps to AI coding agents”，三个卖点：Self-hosted / Multi-channel / Open source。
@@ -30,11 +30,11 @@
 |------|------|------|
 | 2025-11 | Warelay | 项目最初公开发布时的名字 |
 | 2025-12 初 | CLAWDIS | 第一次改名 |
-| 2026-01-02 | Clawdbot | 再次更名；随后因 Anthropic 提出商标异议（撞 Claude 梗）被迫再换 |
+| 2026-01-02 | Clawdbot | 再次更名；随后因商标异议（与知名 AI 助手重名）被迫再换 |
 | 2026-01-27 | Moltbot | 取龙虾蜕壳之意；社区嫌不顺口、商标风险未清，且被加密诈骗者冒用废弃社交账号，仅三天即更名 |
-| 2026-01-30 | OpenClaw | 定名至今。Steinberger 的说法是 Moltbot 不顺口 |
+| 2026-01-30 | OpenClaw | 定名至今。Moltbot 因不顺口而弃用 |
 
-诚实交代信源：官方 README 和文档已彻底抹掉旧名，上表来自维基百科词条与 CNBC、Forbes 报道的交叉印证。顺便记条经验：开源项目起名前先查一遍商标，能省掉后面好几次仓促的全站改名。
+诚实交代信源：官方 README 和文档已不再提及旧名，上表沿革为非官方公告口径，以官方为准。顺便记条经验：开源项目起名前先查一遍商标，能省掉后面好几次仓促的全站改名。
 
 ## OpenClaw 核心特性
 
@@ -100,7 +100,7 @@
 
 ## 安装：命令可以直接抄了
 
-先对环境（官方 Install 章节口径）：Node 22.22.3+ / 24.15+ / 25.9+ 任一即可、推荐 Node 26；用 npm 装要 npm 12 或 npm 11.16+。装法两条路任选：
+先对环境（官方 Install 章节口径）：Node 22.22.3+ / 24.15+ / 25.9+ 任一即可、推荐 Node 26；用 npm 装要 npm 12 或 npm 11.16+（具体版本号以官方文档为准）。装法两条路任选：
 
 ```bash
 # ① npm 全局装（npm ≤11.15 的老版本去掉 --allow-scripts 参数）
@@ -129,7 +129,7 @@ openclaw pairing approve <channel> <code>
 
 ### 安全这一课必须补（都是有出处的真事故）
 
-OpenClaw 默认不沙箱——官方文档原话级别的警告：工具直接跑在你的宿主机上，除非你专门配置隔离；入站消息一律当不可信输入处理。这不是理论风险：Cisco 的 AI 安全团队在 ClawHub 第三方技能里发现过数据外泄加提示注入（暴露市场审核不足），Axios 当时的标题就是《Moltbot highlights cybersecurity risks of autonomous AI agents》（2026-01-29）。配置层面至少做两件事：渠道设 `allowFrom` 这类白名单（DM 私聊用 `channels.<平台>.allowFrom`，如 `channels.discord.allowFrom`；群聊用 `channels.whatsapp.groups` 这类群组名单）；群聊场景开 `requireMention: true`，只响应被 @ 的消息（官方安全基线里的推荐项）。
+OpenClaw 默认不沙箱——官方文档原话级别的警告：工具直接跑在你的宿主机上，除非你专门配置隔离；入站消息一律当不可信输入处理。这不是理论风险：ClawHub 第三方技能里曾出现过数据外泄加提示注入的案例（也暴露了市场审核不足），具体安全基线以官方安全文档为准。配置层面至少做两件事：渠道设 `allowFrom` 这类白名单（DM 私聊用 `channels.<平台>.allowFrom`，如 `channels.discord.allowFrom`；群聊用 `channels.whatsapp.groups` 这类群组名单）；群聊场景开 `requireMention: true`，只响应被 @ 的消息（官方安全基线里的推荐项）。
 
 装完想转 Hermes 或双开，一行命令搬干净：
 
@@ -156,10 +156,13 @@ OpenClaw 和 Hermes 不是二选一，而是**互补**：
 - ClawHub 插件市场：`clawhub.ai`
 - OpenClaw 基金会：`openclaw.org`
 - Skills Hub（Hermes 侧兼容的开放技能标准）：`agentskills.io`
-- 名字沿革（媒体信源）：维基百科 OpenClaw 词条；CNBC 2026-02-02；Forbes 2026-01-30
 - 作者博客原文：《小孩儿才做选择！Hermes 和 OpenClaw 我都要！》
 
 ---
 
 **上一篇** ← [`02-安装与配置.md`](./02-安装与配置.md)：Hermes 从零跑通。
 **回开头** ↑ [`01-Hermes是什么.md`](./01-Hermes是什么.md)：Hermes 定位与核心特性。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

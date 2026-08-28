@@ -45,6 +45,10 @@ Obsidian 是一款**本地优先、纯 Markdown、完全离线可用**的知识�
 | **Daily notes（日记）** | 核心插件，按日期自动建笔记，做时间戳日志 | [daily-notes](https://obsidian.md/help/plugins/daily-notes) |
 | **Bookmarks（书签）** | 核心插件，收藏任意「可定位对象」，跨 vault 导航中枢 | [bookmarks](https://obsidian.md/help/plugins/bookmarks) |
 
+![Vault 解剖：一个本地文件夹就是一座仓库，里面是纯 Markdown 笔记、双向链接、.obsidian 配置目录与 attachments](../assets/vault-anatomy.png)
+
+*图：Vault 解剖——一个文件夹即一座仓库，笔记不锁定、不依赖云、纯文本落盘。*
+
 ## ④ 功能清单
 
 **编辑**：Live Preview / Source Mode 双切换、命令面板（`Cmd/Ctrl+P`）、Quick switcher（`Cmd/Ctrl+O`）、自定义热键（含 chord 组合键）、多光标、折叠、嵌入笔记 `![[]]`、page preview。
@@ -56,7 +60,10 @@ Obsidian 是一款**本地优先、纯 Markdown、完全离线可用**的知识�
 > **免费边界一句话**：Bases 和 Canvas 都是官方**核心插件**、随本体一起免费（个人版不阉割），不是 Sync / Publish 那种订阅功能；唯一要花钱的是把 vault 同步或发布到云端。
 
 **终端与网页入口**：
-- **Obsidian CLI**：官方命令行（v1.12.0 引入，v1.12.4 于 2026-02-27 全量公开），Settings → General 开启并注册到 PATH 后，`obsidian search query="..."`、`obsidian read`、`obsidian create name="..." template=...`、`obsidian daily:append ...` 直接操作 vault；带 TUI 自动补全，也支持脚本化输出 JSON（如 `search query="status::active" format=json`）。macOS 注册到 `/usr/local/bin/obsidian`、Linux 在 `~/.local/bin/obsidian`，Windows 靠装在 `Obsidian.exe` 旁边的 `Obsidian.com` 终端重定向器（GUI 应用接 CLI 的官方解法）。给 Claude Code 这类终端 agent 用时不用配 MCP，Bash 里就能调（[obsidian.md/cli](https://obsidian.md/cli)）。应用本体需在运行；Headless Sync 模式则依赖付费的 Obsidian Sync
+- **Obsidian CLI**：官方命令行（v1.12.0 引入，v1.12.4 于 2026-02-27 全量公开），Settings → General 开启并注册到 PATH 后直接操作 vault
+  - 常用命令：`obsidian search query="..."`、`obsidian read`、`obsidian create name="..." template=...`、`obsidian daily:append ...`；带 TUI 自动补全，也支持脚本化输出 JSON（如 `search query="status::active" format=json`）
+  - 安装路径：macOS 注册到 `/usr/local/bin/obsidian`、Linux 在 `~/.local/bin/obsidian`，Windows 靠装在 `Obsidian.exe` 旁边的 `Obsidian.com` 终端重定向器（GUI 应用接 CLI 的官方解法）
+  - 给 Claude Code 这类终端 agent 用时不用配 MCP，Bash 里就能调（[obsidian.md/cli](https://obsidian.md/cli)）；应用本体需在运行，Headless Sync 模式则依赖付费的 Obsidian Sync
 - **Web Clipper**：官方浏览器扩展，把任意网页剪存成 Markdown 笔记进 vault（[帮助](https://obsidian.md/help/) → Extend Obsidian）
 
 **插件**：
@@ -75,7 +82,7 @@ Obsidian 是一款**本地优先、纯 Markdown、完全离线可用**的知识�
 
 ## ⑤ 商业模式与价格（截至 2026-08-27）
 
-> **2025-02-20 官宣：商用免费**（作者 kepano）——Commercial license 改为可选，公司用 Obsidian 永久免费。原文："Starting today, the Obsidian Commercial license is optional. Anyone can use Obsidian for work, for free."（[博客](https://obsidian.md/blog/free-for-work/)）。批量采购 25+ licenses 的组织可上官网 Enterprise 页展示；官方称超 1 万家公司在用（含 Amazon、Google）
+> **2025-02-20 官宣：商用免费**——Commercial license 改为可选，公司用 Obsidian 永久免费。官方原文："Starting today, the Obsidian Commercial license is optional. Anyone can use Obsidian for work, for free."（[官方博客](https://obsidian.md/blog/free-for-work/)）。批量采购 25+ licenses 的组织可上官网 Enterprise 页展示；官方称超 1 万家公司在用（含 Amazon、Google）
 
 | 项目 | 价格 | 说明 |
 |---|---|---|
@@ -102,3 +109,7 @@ Obsidian 是一款**本地优先、纯 Markdown、完全离线可用**的知识�
 ---
 
 → 继续看 [02-AI插件全景](./02-AI插件全景.md) · [03-MCP与RAG知识库](./03-MCP与RAG知识库.md)
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

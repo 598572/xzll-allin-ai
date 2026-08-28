@@ -36,9 +36,13 @@
 | 形态 | 官方对比 | 代价 |
 |---|---|---|
 | Subagents | 无状态，每轮成本恒定 | 重复请求一点不省 |
-| Handoffs / Skills 等有状态模式 | 重复请求省 40-50% 的调用 | Handoffs 的多域任务只能串行 |
+| Handoffs / Skills 等有状态模式 | 重复请求省 40-50% 的调用 | Handoffs 跨专长领域的任务只能串行 |
 
-三笔账摆在一起，够你否掉一半拆分方案：要恒定成本还是要省重复调用，要并行多域还是要控制权自由流转，先想清楚再画架构图。
+表里的形态名先补一句定义，别靠名字猜：Subagents——主 Agent 把子代理当工具协调，路由全过主 Agent，天生无状态；Skills——单个 Agent 按需加载专项提示词与知识，控制权不外出；Router——先用一步路由把输入分类，再分给专门的 Agent。
+
+40-50% 省的是模型调用次数，不是 token：Handoffs、Skills 这类有状态模式，对话史与已加载的上下文由框架续着，重复请求不用从头重新交底；无状态的 Subagents、Router 每轮从零再来，一点不省。所以「并行跨领域」是 Subagents、Router 的长处，「跨领域只能串行」是 Handoffs 的短处——官方对同一场景给过两边的调用量对比，差距正是这么来的。
+
+三笔账摆在一起，够你否掉一半拆分方案：要恒定成本还是要省重复调用，要并行跨领域还是要控制权自由流转，先想清楚再画架构图。
 
 **怎么验证**：两个「Agent」如果共享同一份提示词和工具列表，那不叫拆分，叫复制——成本翻倍、收益为零。拆完逐个自查：每个 Agent 的系统提示、工具列表、能看见的历史，是否至少有一处实质不同；答不上不同在哪，就合回去。
 
@@ -48,9 +52,20 @@
 
 ## 三、supervisor：中心调度
 
-**supervisor 是中心化拓扑：一个调度 Agent 决定把任务派给谁、把结果汇总回来**，控制流 Centralized，适合分工明确的流水线型任务——A 的产出就是 B 的输入，调度席看全局，专家只看自己的一亩三分地。
+判断标准立住了，下面逐个过拓扑。**supervisor 是中心化拓扑：一个调度 Agent 决定把任务派给谁、把结果汇总回来**，控制流 Centralized，适合分工明确的流水线型任务——A 的产出就是 B 的输入，调度席看全局，专家只看自己的一亩三分地。
 
-怎么做有两条路，选择依据一句话：要快用库，要懂就手写。**库版**：`pip install langgraph-supervisor`（要求 Python >= 3.10），官方自述是「A Python library for creating hierarchical multi-agent systems using LangGraph」，核心是一个 central supervisor agent 控制通信流与任务委派。专家用 `langgraph.prebuilt.create_react_agent(model, tools, name, prompt)` 创建，`name` 就是调度席喊它用的名字。消息历史管理是它的一等公民（官方 Features 原话：Flexible message history management）——`output_mode` 在 `"full_history"` 与 `"last_message"` 之间切换，另有 `supervisor_name`、`add_handoff_messages`、`handoff_tool_prefix` 等参数管交接话术；多级层级就是 supervisor 管 supervisor，`.compile()` 还能接 checkpointer（InMemorySaver）与 store（InMemoryStore）：
+怎么做有两条路，选择依据一句话：要快用库，要懂就手写。**库版**分三步看。
+
+先装先建：`pip install langgraph-supervisor`（要求 Python >= 3.10），官方自述是「A Python library for creating hierarchical multi-agent systems using LangGraph」，核心是一个 central supervisor agent 控制通信流与任务委派。专家用 `langgraph.prebuilt.create_react_agent(model, tools=..., name=..., prompt=...)` 创建——07 篇摊开过它的签名：name、prompt 都是星号后的关键字参数，只能按名传；也是 07 篇说过，这个函数已被官方弃用，本篇沿用只为对照，新项目请用 `langchain.agents.create_agent`。`name` 就是调度席喊它用的名字。
+
+再管交接话术。消息历史管理是它的一等公民（官方 Features 原话：Flexible message history management），交接相关的参数一张表看清：
+
+| 参数 | 作用 |
+|---|---|
+| `output_mode` | 在 `"full_history"` 与 `"last_message"` 之间切换，决定交接时给专家带多少历史 |
+| `supervisor_name` / `add_handoff_messages` / `handoff_tool_prefix` | 管交接消息的样式与前后缀 |
+
+最后搭多级层级：supervisor 管 supervisor，就能层层向上汇报；`.compile()` 还能接 checkpointer（InMemorySaver）与 store（InMemoryStore）：
 
 ```python
 # pip install langgraph-supervisor   # 要求 Python >= 3.10，版本以官方参考为准
@@ -71,12 +86,18 @@ app = create_supervisor([researcher, coder], model=model).compile()   # 其余�
 
 ## 四、swarm 与 handoff：控制权流转
 
-**swarm 是去中心化拓扑：控制权在 Agent 之间直接移交，没有总指挥。** 官方定义逐字是「A swarm is a type of multi-agent architecture where agents dynamically hand off control to one another based on their specializations. The system remembers which agent was last active」——按专长动态移交控制权，系统记住上次活跃的是谁。适合对话式场景里的角色轮换：客服接单转专家，专家干完直接交棒，不必每步都回中心。
+supervisor 把决策权收在中心，swarm 正好相反——**swarm 是去中心化拓扑：控制权在 Agent 之间直接移交，没有总指挥。** 官方定义逐字是「A swarm is a type of multi-agent architecture where agents dynamically hand off control to one another based on their specializations. The system remembers which agent was last active」——按专长动态移交控制权，系统记住上次活跃的是谁。适合对话式场景里的角色轮换：客服接单转专家，专家干完直接交棒，不必每步都回中心。
 
-怎么做：库是 langgraph-swarm（`pip install langgraph-swarm`），核心 API 一眼可数——`create_swarm`、`create_handoff_tool`、`add_active_agent_router`、`SwarmState`。最短形状：
+怎么做：库是 langgraph-swarm（`pip install langgraph-swarm`），核心 API 一眼可数——`create_swarm`、`create_handoff_tool`、`add_active_agent_router`、`SwarmState`。最短形状——先把两个专家按 name 建出来，再注册进 swarm：
 
 ```python
 from langgraph_swarm import create_swarm
+from langgraph.prebuilt import create_react_agent
+
+model = ...  # 待接入点：任何支持工具调用的模型实例（同第六节）
+alice = create_react_agent(model, tools=[...], name="Alice", prompt="客服：先接单答疑")
+bob   = create_react_agent(model, tools=[...], name="Bob",   prompt="技术专家：接手升级问题")
+# default_active_agent 传的是创建时声明的 name 字符串（"Alice"），不是 Python 变量名
 app = create_swarm([alice, bob], default_active_agent="Alice").compile(checkpointer=...)  # checkpointer 见下
 # 预期效果：alice 干完按专长把控制权移交给 bob（或反之），返回的是 StateGraph，编译后才能跑
 ```
@@ -90,7 +111,8 @@ from langgraph.types import Command
 # 自定义 handoff tool 的返回形状（官方逐字）：
 Command(goto=agent_name, graph=Command.PARENT,
         update={"messages": ..., "active_agent": agent_name})
-# 跳到目标 Agent，状态更新落在父图这一层；active_agent 就是「谁在岗」的记账字段
+# graph=Command.PARENT：跳转目标登记在上一层图（父图），不是当前子图——父图/子图的分工下一节展开
+# active_agent 就是「谁在岗」的记账字段
 ```
 
 默认的 `create_handoff_tool` 会把全量消息历史带过去，想精简就得自己写；自己写的前提是 Agent 的 tool-calling 节点能处理「返回 Command 的工具」，prebuilt 的 ToolNode 就支持。顺带一个版本口径：docs 的 multi-agent 页里 Handoffs 一节标注 Implementation「Coming soon」——那是 langchain.agents 里的新封装，今天能直接跑的是 langgraph-swarm 这个库。同一件事新旧两套封装并存，抄错教程就会 import 报错，这正是每篇都让你对照官方核实的理由。
@@ -101,15 +123,19 @@ Command(goto=agent_name, graph=Command.PARENT,
 
 ## 五、子图分层：Agent 本身是张图
 
-**复杂系统里每个 Agent 常常自己也是一张图，嵌进父图当节点——这是复杂系统的组织方式，与微服务分层同构。** 父图管编排（谁接谁的班），子图管自己的内政（检索节点、审核节点、自己的条件边），两层各自演化。上层看拓扑、下层看实现，接口（状态）定清楚就行。
+前两节接的是 Agent 之间的线，这一节往下钻一层。**复杂系统里每个 Agent 常常自己也是一张图，嵌进父图当节点——这是复杂系统的组织方式，与微服务分层同构。** 父图管编排（谁接谁的班），子图管自己的内政（检索节点、审核节点、自己的条件边），两层各自演化。上层看拓扑、下层看实现，接口（状态）定清楚就行。
 
-怎么做，三个官方形状。其一，子图可扩展自己的状态字段，官方示例原形是 `class CustomState(AgentState)`。其二，工具里要更新外层状态时，不是直接返回 dict，而是包一层 `langgraph.types.Command(update={...})` 并带 `InjectedToolCallId`——框架据此知道这次更新对应哪次工具调用，不会把私有字段错挂到外层（完整签名以官方文档为准）：
+怎么做，三个官方形状。其一，子图可扩展自己的状态字段，官方示例原形是 `class CustomState(AgentState)`。其二，工具里要更新外层状态时，不是直接返回 dict，而是包一层 `langgraph.types.Command(update={...})`，并把调用 ID 声明成 `Annotated[str, InjectedToolCallId]` 参数——框架调用工具时自动把本次调用的 ID 填进这个参数，靠它对上「这次更新对应哪次工具调用」，私有字段就不会错挂到外层（完整签名以官方文档为准）：
 
 ```python
-from langgraph.types import Command
+from typing import Annotated
+from langgraph.types import Command, InjectedToolCallId
+
 # 意图示意（完整签名以官方文档为准）：子图工具向父图回传状态的标准姿势
-def record_finding(finding: str, ...):
-    return Command(update={"findings": finding})   # InjectedToolCallId 由框架注入，见官方文档
+def record_finding(finding: str,
+                   tool_call_id: Annotated[str, InjectedToolCallId]):
+    # tool_call_id 不用传值：框架调用工具时自动填入本次调用的 ID
+    return Command(update={"findings": finding})
 ```
 
 其三，不想手搓嵌套的，生态里有现成的上层封装——GitHub README 原话，Deep Agents 是「a higher-level package built on LangGraph for agents that can plan, use subagents, and leverage file systems」，要「规划 + 子代理 + 文件系统」全家桶，先看它再决定要不要自己搭。
@@ -120,15 +146,18 @@ def record_finding(finding: str, ...):
 
 ## 六、supervisor 最小骨架
 
-demo 用手写版——一个调度节点 + 两个专家 + 条件边路由，每根骨头都对应前文一个概念（专家创建照 langgraph-supervisor 参考、图组装照官方 Agentic RAG 教程的 `StateGraph` / `add_conditional_edges` 形状）：
+三种形状过完，拼一张能跑的。demo 用手写版——一个调度节点 + 两个专家 + 条件边路由，每根骨头都对应前文一个概念（专家创建照 langgraph-supervisor 参考、图组装照官方 Agentic RAG 教程的 `StateGraph` / `add_conditional_edges` 形状）：
 
 ```python
 # supervisor_min.py —— 手写 supervisor 最小骨架：调度节点 + 两个专家 + 条件边路由
 # 2026-08-28 核实；具体参数以官方文档为准。模型接入方式见本仓 02 篇。
 from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import create_react_agent
+from pydantic import BaseModel, Field
 
-model = ...  # 待接入点：任何支持工具调用的模型实例，接上即可跑
+model = ...  # 待接入点：跑之前必须定义，否则整段抛 NameError
+#   最短定义见 02 篇：from langchain.chat_models import init_chat_model
+#                    model = init_chat_model("openai:gpt-4o-mini", temperature=0)
 
 def web_search(query: str) -> str:              # 演示桩：换成你的真检索工具
     return "（检索结果）"
@@ -145,9 +174,22 @@ coder = create_react_agent(model, tools=[run_python],
 class TeamState(MessagesState):                 # 扩状态的写法同官方 class CustomState(AgentState)
     next: str                                   # 调度席的派工决定：researcher / coder / FINISH
 
+class NextDecision(BaseModel):                  # 调度员的裁决契约：三选一
+    next: str = Field(description="researcher、coder、FINISH 之一")
+
+def decide_next(messages):
+    # 最小实现：把对话再递给一次模型当调度员，用结构化输出把裁决钉死成三选一
+    plan = model.with_structured_output(NextDecision).invoke([
+        {"role": "system",
+         "content": "你是调度员。根据对话决定下一步交给谁，只准三选一。"},
+        messages[-1],
+    ])
+    return plan.next
+
 def supervisor(state: TeamState):
-    # 待接入点：让模型读对话后输出下一个名字。官方更推荐 tool-calling 写法——
-    # 给调度者绑 transfer_to_researcher / transfer_to_coder 两个移交工具，调谁就派谁。
+    # 调度入口。官方更推荐 tool-calling 写法——给调度者绑
+    # transfer_to_researcher / transfer_to_coder 两个移交工具，模型调谁就是派谁；
+    # 上面的三选一是最容易跑通的最小版，骨架跑通后再换。
     return {"next": decide_next(state["messages"])}
 
 def route(state: TeamState):

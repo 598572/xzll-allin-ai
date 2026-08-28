@@ -44,7 +44,7 @@
 | **闭环学习** | 完成复杂任务后自动提炼出可复用 Skill，下次类似任务直接调用；技能写入要经你审批（`/skills` 里 pending → approve/reject） |
 | **技能自我优化** | 技能在使用过程中被不断改进，越用越精准 |
 | **持久化记忆** | 跨会话记忆；FTS5 全文搜索历史对话，仓库内置 CJK 分词扩展目录（`native/fts5_cjk`），中文检索有专门处理 |
-| **用户建模** | 通过 Honcho（plastic-labs 出品）辩证式建模，逐步构建对你的深度理解 |
+| **用户建模** | 通过 Honcho（开源记忆层）辩证式建模，逐步构建对你的深度理解 |
 | **多平台接入** | CLI + 30 余个消息平台共用一个网关进程：Telegram、Discord、Slack、WhatsApp、Signal、Matrix、Mattermost、Email、SMS、钉钉、飞书、企业微信、微信、QQ Bot、腾讯元宝、Microsoft Teams、Google Chat、LINE、IRC 等 |
 | **多模型支持** | 官方 Provider 页约 50 家（40 余家一等 Provider + 十余家自托管端点）：Nous Portal（一次 OAuth 拿 300+ 模型 + 四件工具网关）、OpenRouter、z.ai/GLM、Kimi（国内/国际双 Key）、MiniMax、DeepSeek、Anthropic OAuth、Bedrock/Vertex/Azure、Ollama/vLLM 本地端点等；自定义端点要求上下文 ≥64k |
 | **定时任务** | 内置 Cron 调度器，可推送到任意消息平台 |
@@ -98,7 +98,11 @@
 |------|---------|---------|
 | 闭环学习 | 任务完成后提炼 SKILL.md 技能文件，写入前要经你审批；用得多的技能被持续改写 | 官方 README「learning loop」一节 |
 | 跨会话检索 | SQLite FTS5 全文索引历史对话，召回后交给 LLM 做摘要融合；中文场景注意仓库里的 `native/fts5_cjk` 分词扩展 | 官方 README 记忆部分 |
-| 自动进化研究线 | [hermes-agent-self-evolution](https://github.com/NousResearch/hermes-agent-self-evolution) 用 DSPy + GEPA（Genetic-Pareto，ICLR 2026 Oral）读执行轨迹、定向变异技能文件；约束很硬：SKILL.md ≤15KB、全量测试通过、只以 PR 形式提交主仓 + 人工审核；单次优化成本约 \$2–10 | 该仓库 README（MIT，2026-08-27 核实） |
+| 自动进化研究线 | [hermes-agent-self-evolution](https://github.com/NousResearch/hermes-agent-self-evolution) 用 DSPy + GEPA（Genetic-Pareto 遗传帕累托优化）读执行轨迹、定向变异技能文件；约束很硬：SKILL.md ≤15KB、全量测试通过、只以 PR 形式提交主仓 + 人工审核；单次优化成本约 \$2–10 | 该仓库 README（MIT，2026-08-27 核实） |
+
+![Hermes 闭环学习流程：任务完成 → 提炼技能 → 审批入库 → 复用改进 → 再完成任务，环形闭环](../assets/hermes-learning-loop.png)
+
+*图：Hermes 闭环学习流程——任务完成自动提炼技能，写入前经你审批（pending → approve），入库后在同类任务复用中不断改进，环形闭环「越用越懂我」。*
 
 > 💡 注意分界：主线 hermes-agent 里跑的闭环学习是运行时行为（边用边攒技能）；self-evolution 是研究侧的离线优化管线，产物通过 PR 回流主线。别把两者混成一个东西。
 
@@ -132,3 +136,7 @@
 ---
 
 **下一篇** → [`02-安装与配置.md`](./02-安装与配置.md)：从零跑通 Hermes（一键安装 / OpenClaw 迁移 / 模型与 IM 通道配置）。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

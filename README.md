@@ -40,7 +40,7 @@ irm https://claude.ai/install.ps1 | iex
 | 🦙 | [**本地模型**](./本地模型/) | Ollama 到 vLLM 生产级部署，国产模型横评，接回编码工具 |
 | 🏗️ | [**Agent 开发**](./agent开发/) | 亲手造一个真 Agent：循环 / 工具编排 / RAG 工程 / 评测上线 |
 | 🕸️ | [**Agent 框架**](./agent框架/) | LangChain 与 LangGraph 实战：组件 / 图编排 / 多 Agent / 持久化 |
-| 🌟 | [**推荐开源项目**](./推荐开源项目/) | AI Agent 方向 38 个开源项目 + GitHub 月榜盘点 |
+| 🌟 | [**推荐开源项目**](./推荐开源项目/) | AI Agent 方向 42 个开源项目 + GitHub 月榜盘点 |
 
 > 📝 Prompt 工程、🦙 本地模型、🏗️ Agent 开发三个目录正文已齐全，均对照官方来源核实于 2026-08-27；🕸️ Agent 框架目录正文已齐全，对照官方来源核实于 2026-08-28；工具更新较快，遇不一致以官方为准。
 
@@ -85,7 +85,7 @@ irm https://claude.ai/install.ps1 | iex
 | [用好 CC，事半功倍！Claude Code 命令大全：黄金命令、多模型配置、Hooks 与踩坑记录](https://juejin.cn/post/7636949170260328475) | 170 赞 · 1.4w 阅读 |
 | [零基础用 AI 写 App？兄弟 😂 醒醒吧，那只是个玩具罢了！](https://juejin.cn/post/7644029980892905518) | 113 赞 · 1w 阅读 |
 | [OpenClaw 从零配置指南：接入飞书 + 常用命令 + 原理图解](https://juejin.cn/post/7613330850830843954) | 6.9k 阅读 |
-| [AI Agent 扫盲：16 个概念 + 11 张图 + 38 个开源项目推荐](https://juejin.cn/post/7652201148236283923) | 与「推荐开源项目」目录同源 |
+| [AI Agent 扫盲：16 个概念 + 11 张图 + 38 个开源项目推荐](https://juejin.cn/post/7652201148236283923) | 与「推荐开源项目」目录同源（仓库已扩至 42 个） |
 | [从 8 年 Java 开发到 AI 工程师的进阶规划 💪🏻](https://juejin.cn/post/7597989474971238450) | 转型路线图 |
 
 **全栈 & IM 硬核**
@@ -103,7 +103,7 @@ irm https://claude.ai/install.ps1 | iex
 
 <img src="./assets/cc-components.png" width="720" alt="Claude Code 组件全景"/>
 
-<sub>↑ Claude Code 组件全景——全仓 36 张这种手绘彩图，处处是这种一眼抓住重点的图。</sub>
+<sub>↑ Claude Code 组件全景——全仓 60+ 张这种手绘彩图，处处是这种一眼抓住重点的图。</sub>
 
 <br/>
 

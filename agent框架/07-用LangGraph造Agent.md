@@ -28,16 +28,26 @@ def get_weather(city: str) -> str:
 tools = [get_weather]                               # 工具清单；声明的完整姿势见 [03 篇](./03-工具调用与LCEL链.md)
 agent = create_react_agent(model, tools)            # ① 两个必选参数：模型、工具清单
 result = agent.invoke({"messages": messages})       # ② 消息列表进，消息列表出
+# model 与 messages 的最短形态（占位不影响循环结构本身；接入细节以官方文档为准，模型构造见 [02 篇](./02-模型接入与提示词模板.md)）：
+#   model = init_chat_model("openai:gpt-4o-mini")   # 形态：任何支持工具调用的聊天模型实例
+#   messages = [{"role": "user", "content": "上海今天天气怎么样？"}]
 # 预期效果：接上真实模型后，模型首轮发起 get_weather，工具结果自动回填再转一圈；
 # 模型不再要求调工具时出环，最终回答就在 result 的最后一手消息里。
-# model 与 messages 的具体初始化以官方文档为准（模型接入见 [02 篇](./02-模型接入与提示词模板.md)）——不影响循环结构本身。
 ```
 
 一个参数名陷阱顺带钉死：接记忆的参数叫 checkpointer，不叫 checkpoint——照旧代码手敲写成后者，Python 会直接当未知关键字拒收。
 
-还有一件事实值得先说破：create_react_agent 的返回值是 CompiledStateGraph——和手搓路线里 builder.compile() 编译出来的同一种东西。所以 prebuilt 不是另一种运行时，只是替你画好的一张图；下一节手搓完，两条路的调用形状为什么一模一样，就不用背了。
+还有一件事实值得先说破：create_react_agent 返回的不是别的东西，就是一个编译好的图对象（类型名叫 CompiledStateGraph）。所以 prebuilt 不是另一种运行时，只是替你画好的一张图——它跟手搓出的图是不是同一种东西，下一节手搓完见分晓，到时两条路的调用形状为什么一模一样，就不用背了。
 
-**先泼一盆官方冷水**。这个函数的 docstring 里带着官方弃用警告：create_react_agent 已被弃用，官方主推 langchain.agents.create_agent——当前官方文档的 agent 主入口已经是 `from langchain.agents import create_agent`（示例形如 `create_agent(model="...", tools=tools)`），workflows-agents 一页里也已不见 create_react_agent 的身影，官方迁移指引在 docs.langchain.com/oss/python/migrate/langgraph-v1。那这篇为什么还拿它开刀？三个理由：存量教程和在跑的代码里它出镜率极高，你必须认识它；它的参数面就是一张现成的定制点清单，下一节直接拿来做选型表；迁移约等于换个入口，学到的概念一个不浪费。这也算本仓口号「无废话，源自官网」的现场演示——照抄旧教程之前，先对一眼官网。
+**先泼一盆官方冷水**。这个函数的 docstring 里带着官方弃用警告：create_react_agent 已被弃用，官方主推 langchain.agents.create_agent。落到现状是两件事：当前官方文档的 agent 主入口已经是 `from langchain.agents import create_agent`（示例形如 `create_agent(model="...", tools=tools)`），workflows-agents 一页里也已不见 create_react_agent 的身影；官方迁移指引在 docs.langchain.com/oss/python/migrate/langgraph-v1。
+
+那这篇为什么还拿它开刀？三个理由：
+
+- 存量教程和在跑的代码里它出镜率极高，你必须认识它；
+- 它的参数面就是一张现成的定制点清单，下一节直接拿来做选型表；
+- 迁移约等于换个入口，学到的概念一个不浪费。
+
+这也算本仓口号「无废话，源自官网」的现场演示——照抄旧教程之前，先对一眼官网。
 
 **怎么验证**。跑通后把 tools 换成一个必被调用的工具，打印 `len(result["messages"])`：比单轮对话多出「工具调用 + 工具结果」两手，就证明循环真的在框架里转过了；再把工具清单清空跑一遍，消息数应回到最少。两次对照，出环条件（有没有 tool_calls）你自己就摸到了。
 
@@ -77,7 +87,19 @@ result = agent.invoke({"messages": messages})
 
 两处细节顺带对齐：add_conditional_edges 的第三参这里给的是候选节点清单，[06 篇](./06-LangGraph核心概念.md) 里见过的映射字典是它的另一种形态，二选一即可；tool_node 不用自己写执行逻辑，ToolNode 是官方 prebuilt 出品——「模型与工具来回拉扯」这半边样板，官方也替你写了。
 
-逐件对照手造循环，每一行都有来处：
+对照之前，先把左半边补齐——[agent开发/01](../agent开发/01-最小可用Agent.md) 那个 40 行手造循环，剥到骨架就这么几行（完整版见原文）：
+
+```text
+for _ in range(MAX_STEPS):                    # 步数硬顶：防失控的强制出口
+    resp = call_model(messages)               # 模型推理：答话，或给出调用意图
+    if resp["stop_reason"] != "tool_use":     # 模型不再要工具 → 交卷退出
+        return resp["content"]
+    if name not in ALLOWED: 拒绝              # 工具白名单：不在单内不执行
+    result = REGISTRY[name](**args)           # 注册表按名字执行
+    messages.append(tool_result(result))      # 结果记账喂回去，转下一圈
+```
+
+逐件对照，每一行都有来处：
 
 | agent开发/01 的手造循环 | 图上的落位 |
 |---|---|
@@ -90,13 +112,21 @@ result = agent.invoke({"messages": messages})
 
 看懂这张表，prebuilt 就不神秘了：create_react_agent 就是把这张「两点一环」的小图，连同工具执行、消息记账，一次性替你画好。
 
+![prebuilt 与手搓对照：左侧 create_react_agent 收模型与工具吐编译好的图，右侧 llm_call 加 tool_node 成环、条件边出 END，中间标注行为一致、自由度不同](../assets/prebuilt-vs-graph.png)
+
+图解：两条路产出的是同一种东西——编译好的图对象，invoke 形状一模一样，所以说行为一致；差别在自由度。左侧只能改参数面里的东西，签名就是它的能力边界；右侧节点、条件边、回边全部摊开，想插校验节点、想改路由，从哪下刀都看得见——这正是下一节选型清单的判据来源。
+
 补一句方向性的：LangGraph 还有 functional API（from langgraph.func import entrypoint, task），用写函数的思路表达同样逻辑。入门期建议先把图形态钉死——图是官方概念的公共载体，函数形态当语法糖备查即可。
 
-**怎么验证**。两招半。看结构：agent.get_graph(xray=True).draw_mermaid_png() 直接导出整张图的 PNG，肉眼确认「两点一环」——这一步只需要 compile 不需要模型，零成本先做；看过程：换 `agent.stream({"messages": messages}, stream_mode="updates", version="v2")`，每个超级步吐一条增量，你能亲眼看 llm_call 与 tool_node 交替出现、最后一手之后出环——这就是 40 行循环里那行调试 print 的框架版；半招备查：官方文档建议新应用改用事件流 `graph.stream_events(..., version="v3")`，typed 投影把 messages、values 等分开消费，是更新也更规整的观测面（streaming 页口径）。看结构零成本、看过程要模型，顺序别反。
+**怎么验证**。两招半。看结构：agent.get_graph(xray=True).draw_mermaid_png() 直接导出整张图的 PNG，肉眼确认「两点一环」——这一步只需要 compile 不需要模型，零成本先做。
+
+看过程：换 `agent.stream({"messages": messages}, stream_mode="updates", version="v2")`，图每跑完一步吐一条增量（官方叫超级步：一个节点执行、状态合并一次，算一轮），你能亲眼看 llm_call 与 tool_node 交替出现、最后一手之后出环——这就是 40 行循环里那行调试 print 的框架版。顺带说破 version：它是流式输出格式的版本号，挂 `version="v2"` 后每条输出统一成形状一致的字典，不再随选项变形状（官方要求 LangGraph ≥ 1.1）。
+
+半招备查：stream_mode 之外还有一条事件流 `graph.stream_events(...)`——它按消息、状态值等类型分开送达，每类各给一路独立输出，不用自己从混合流里挑。官方把它列为新应用的推荐观测面（streaming 页口径；版本号写法以官方文档为准）。看结构零成本、看过程要模型，顺序别反。
 
 ## 三、定制点清单决定选谁
 
-**为什么**。选 prebuilt 还是手搓，不靠口味，靠清单：把定制需求一条条列出来，数哪些塞得进 prebuilt 的参数面——签名就是它的能力边界，签名外的东西强塞，等于绕着框架设计走。所以先把签名整个摊开（2026-08-28 对照源码核实，来源同第一节）：
+**为什么**。两条路都走通了，接下来是选谁的问题。选 prebuilt 还是手搓，不靠口味，靠清单：把定制需求一条条列出来，数哪些塞得进 prebuilt 的参数面——签名就是它的能力边界，签名外的东西强塞，等于绕着框架设计走。所以先把签名整个摊开（2026-08-28 对照源码核实，来源同第一节）：
 
 ```python
 create_react_agent(
@@ -133,7 +163,7 @@ create_react_agent(
 
 ## 四、三板斧在图上的落位
 
-**为什么**。[agent开发/02](../agent开发/02-ReAct循环与工具编排.md) 讲过失控的三种形态与对应三道闸：步数硬顶、重复熔断、预算硬顶。搬进框架，失控形态一个没少，三道闸一道不能丢——但落位变了：有的官方直接给，有的还得自己写。这正是手搓一遍的回报：黑盒时代你不知道护栏该放哪，图上它们的位置一目了然。
+**为什么**。图会跑了、选型会做了，还差一道必答题：防失控。[agent开发/02](../agent开发/02-ReAct循环与工具编排.md) 讲过失控的三种形态与对应三道闸：步数硬顶、重复熔断、预算硬顶。搬进框架，失控形态一个没少，三道闸一道不能丢——但落位变了：有的官方直接给，有的还得自己写。这正是手搓一遍的回报：黑盒时代你不知道护栏该放哪，图上它们的位置一目了然。
 
 **怎么做**。落位表（凡本篇未给出具体形状的，一律以官方文档为准）：
 

@@ -17,6 +17,9 @@
 | `local` | stdio（本地进程） | 本地工具，命令行启动的 server |
 | `remote` | SSE / Streamable HTTP | 远程服务、SaaS MCP（Sentry、Context7 等） |
 
+![图：两种 MCP 传输对比](../assets/oc-mcp-transport.png)
+*图：本地走 stdio 进程管道（`command` 数组启动），远程走 Streamable HTTP（`url` + OAuth）——两种传输共用一套配置键。*
+
 **Local（stdio）配置示例**：
 
 ```json
@@ -144,10 +147,14 @@
 
 **踩坑 / 注意**：
 
-- **远程 MCP 优先选 Streamable HTTP，慎用 SSE**——社区反馈 OpenCode 对 SSE 支持有坑（GitHub Issue #834）。
+- **远程 MCP 优先选 Streamable HTTP，慎用 SSE**——官网未对 SSE 兼容性作稳定保证，优先使用官网推荐的 Streamable HTTP。
 - **MCP server 会显著增加 context**——GitHub MCP server 特别耗 token，工具多时容易超 context 上限，按需启用而非全开。
 - `enabled: false` 可临时禁用 MCP 而不删配置，便于排查。
 
 **最佳实践**：在 `AGENTS.md` 里写「需要搜文档时用 `context7` 工具」「查代码示例搜 `gh_grep`」「线上 bug 先查 `sentry`」让 agent 自动用 MCP——官网也是这么示范的；MCP 装上不写规则，agent 可能想不到调用。Context7 的官方推荐触发话术就是「use context7」。
 
 > 完整 MCP 配置（stdio / SSE / HTTP、local / project / shared scope）见 [12-命令速查表](./12-命令速查表.md) 第 8 节。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

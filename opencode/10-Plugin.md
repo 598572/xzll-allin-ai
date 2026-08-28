@@ -112,3 +112,7 @@ export const CustomToolsPlugin: Plugin = async (ctx) => {
 **按深浅抄作业**：小白先装现成 npm 插件（`opencode plugin opencode-wakatime` 这类）；进阶写一个 `tool()` 自定义工具（上面示例复制改改）；资深才去 hook `tool.execute.before` 做权限拦截——注意它抛错会直接阻止该工具执行，拦截逻辑别误伤正常调用。
 
 > 完整 plugin 安装 / 开发 / hook 事件清单见 [12-命令速查表](./12-命令速查表.md) 第 9 节。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

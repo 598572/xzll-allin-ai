@@ -26,6 +26,9 @@
 - **主 agent（primary）**：直接交互的主助手，`Tab` / `Shift+Tab` 循环切换（keybinds 名为 `agent_cycle` / `agent_cycle_reverse`）
 - **子 agent（subagent）**：主 agent 按各 agent 的 description 自动调用，或用户 `@提及` 手动调用
 
+![图：主 / 子 agent 调用关系](../assets/oc-agent-hierarchy.png)
+*图：主 agent 派活给子 agent，子干完只回报结论——不污染主上下文，主 agent 一次只干一件事。*
+
 **第一次怎么启用**：最简单是直接用 `@explore` / `@general` 调内置子 Agent。要自定义，跑 `opencode agent create`（交互式生成 Markdown 文件：①选全局还是项目级；②填描述；③自动生成系统 prompt 与标识符；④勾选放行的权限——**没勾的一律 deny**），或手写 `.opencode/agents/<name>.md`（项目级）/ `~/.config/opencode/agents/<name>.md`（全局）。想跳过交互，把参数给全就非交互执行：
 
 ```bash
@@ -42,7 +45,7 @@ opencode agent create --path . --description "只读代码评审" \
 ---
 description: Reviews code for quality and best practices
 mode: subagent
-model: anthropic/claude-sonnet-4-20250514
+model: anthropic/claude-sonnet-4-5
 temperature: 0.1
 tools:
   write: false
@@ -65,7 +68,7 @@ Provide constructive feedback without making direct changes.
 |---|---|
 | `description`（必需） | 功能描述；主 agent 还靠它决定什么时候派活给 subagent |
 | `mode` | `primary` / `subagent` / `all`（未指定默认 `all`） |
-| `model` | 格式 `provider/model-id`（如 `anthropic/claude-sonnet-4-20250514`）；primary 不写回退到全局配置的模型，**subagent 不写继承调用它的主 agent 的模型** |
+| `model` | 格式 `provider/model-id`（如 `anthropic/claude-sonnet-4-5`）；primary 不写回退到全局配置的模型，**subagent 不写继承调用它的主 agent 的模型** |
 | `prompt` | 自定义系统提示，可用 `{file:./prompts/build.txt}` 引用文件（**相对配置文件所在位置**解析：全局配置 `~/.config/opencode/`、项目配置 `.opencode/` 各自基准不同） |
 | `temperature` | 0.0-1.0，**未指定用模型默认（多数 0，Qwen 系列 0.55）**；代码分析/规划用 0.0-0.2，平衡 0.3-0.5，创造 0.6-1.0 |
 | `top_p` | 温度的替代方案，0.0-1.0 |
@@ -84,7 +87,7 @@ Provide constructive feedback without making direct changes.
   "agent": {
     "build": {
       "mode": "primary",
-      "model": "anthropic/claude-sonnet-4-20250514",
+      "model": "anthropic/claude-sonnet-4-5",
       "prompt": "{file:./prompts/build.txt}",
       "permission": { "edit": "allow", "bash": "allow" }
     },
@@ -96,7 +99,7 @@ Provide constructive feedback without making direct changes.
     "code-reviewer": {
       "description": "Reviews code for best practices",
       "mode": "subagent",
-      "model": "anthropic/claude-sonnet-4-20250514",
+      "model": "anthropic/claude-sonnet-4-5",
       "prompt": "You are a code reviewer...",
       "permission": { "edit": "deny" }
     }
@@ -140,3 +143,7 @@ Provide constructive feedback without making direct changes.
 **按深浅抄作业**：小白直接用 `@explore` / `@general` 就够；进阶用 `opencode agent create` 建自己的只读 reviewer / 安全扫描 agent；资深用 `permission.task` 把「谁可以派谁」也锁死（编排 agent 只能调 `orchestrator-*` 系），并给子 agent 设 `steps` 上限，防死循环烧 token。
 
 > 完整配置选项（mode/temperature/steps/tools/permission/hidden 等）见 [12-命令速查表](./12-命令速查表.md) 第 5 节。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

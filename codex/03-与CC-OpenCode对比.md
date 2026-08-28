@@ -336,19 +336,9 @@
 
 ## 7. 选型决策树
 
-```text
-你的团队主要工作界面是？
-├── 终端（SSH / tmux / 脚本）
-│   ├── 需要深度 hooks / agent teams 治理？ → CC
-│   └── 需要多模型自由切换 / 本地优先？ → OC
-├── 桌面 App（GUI、不熟终端）
-│   └── Codex App（Windows / macOS）
-├── IDE（VS Code / Cursor / JetBrains）
-│   ├── 已有 CC 资产？ → CC + IDE 插件
-│   └── 偏好 OpenAI 模型？ → Codex + IDE 插件
-└── 浏览器 / Cloud（不想本地装东西）
-    └── Codex Web / Cloud
-```
+![三工具选型决策树](../assets/codex-vs-cc-oc-tree.png)
+
+*图：三工具选型决策树——从「你想干嘛」出发，开源自托管选 OpenCode，闭源最稳生态选 Claude Code，OpenAI 系 / 沙箱选 Codex，各标注核心特征。*
 
 ---
 
@@ -420,3 +410,7 @@
 - OpenCode 官网：<https://opencode.ai>（GitHub 仓库现为 <https://github.com/anomalyco/opencode>，旧地址 `sst/opencode` 会 301 重定向）
 - 安装 Codex 见 `01-安装与配置.md`
 - Codex 命令速查见 `02-命令速查.md`
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

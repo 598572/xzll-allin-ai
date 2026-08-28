@@ -206,3 +206,7 @@ Claude Desktop 配置（`claude_desktop_config.json`）：
 - **从 Claude Desktop 导入**（macOS / WSL）：`claude mcp add-from-claude-desktop`。
 
 > MCP 有四种传输类型：**stdio**（本地进程）、**http**（远程，推荐，配置里别名 `streamable-http`）、**sse**（已弃用，能用 http 就别用）、**ws**（WebSocket，只能用 `claude mcp add-json` 加）。官方插件市场（[claude.com/plugins](https://claude.com/plugins) 一键装 GitHub、Slack、Sentry 等连接器）。完整管理命令见 [`12-命令速查表.md` 第 6 节](./12-命令速查表.md#6-mcp外部工具接入)。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

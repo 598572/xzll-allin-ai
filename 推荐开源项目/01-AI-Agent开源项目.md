@@ -1,6 +1,8 @@
 # AI Agent 开源项目速查表（42 个项目，按类别分组）
 
-> 整理自《AI Agent 相关知识扫盲：16 个概念 + 11 张图 + 38 个开源项目推荐》。
+> 整理自《AI Agent 相关知识扫盲：16 个概念 + 11 张图 + 38 个开源项目推荐》（后扩充至 42 个）。
+>
+> **这一篇解决什么问题**：收藏了一堆「AI 开源项目必看」还是不知道该装哪个？本篇不按 Star 排榜，把 42 个主流项目按 Agent 体系里的「能力位」分类——你卡在哪个环节（Token、记忆、工具、编排、协作……）就查哪一类，每条都带安装命令、仓库链接和适用场景，装两三个就能跑通一条最小 Agent 链路。
 >
 > **对照 github.com 各项目主页核实（2026-08-27）。** Star 数为核实当日抓取的约数；Fork 列为早期整理值，仅供量级参考，以仓库为准。除 Flowise（2026-08-13 归档，已在下表标注）外，其余仓库确认存活、未归档。
 
@@ -60,7 +62,7 @@
 |---|---|---|---|---|
 | **LLaMA-Factory** | 一站式微调主流开源模型 | 微调 LLaMA / Qwen 等主流模型 | https://github.com/hiyouga/LLaMA-Factory | 约 74.4K / 8.8K |
 | **Unsloth** | 低成本、高速微调 | 训练加速、低成本微调 | https://github.com/unslothai/unsloth | 约 74.9K / 6.0K |
-| **TRL** | Hugging Face 的 SFT / RLHF 流程 | 偏 RLHF / SFT / 偏好优化 | https://github.com/huggingface/trl | 约 19.2K / 2.8K |
+| **TRL** | Hugging Face 的 SFT（监督微调）/ RLHF（人类反馈强化学习）流程 | 偏 RLHF / SFT / 偏好优化 | https://github.com/huggingface/trl | 约 19.2K / 2.8K |
 
 > 提醒（2026-08-27 核实）：Unsloth 核心包 Apache-2.0，但桌面 UI（Unsloth Studio）是 AGPL-3.0，商用注意区分。
 
@@ -108,7 +110,7 @@ Agent 干活得有记忆：短期记忆管当前这摊事，长期记忆把偏�
 
 | 项目 | 一句话定位 | 适合场景 | 链接 | Star / Fork |
 |---|---|---|---|---|
-| **OpenAI Agents SDK** | Agent / 工具调用 / handoff 封装 | 看 SDK 层怎么封装 Agent | https://github.com/openai/openai-agents-python | 约 29.0K / 4.2K（MIT） |
+| **OpenAI Agents SDK** | Agent / 工具调用 / handoff（子代理间任务移交）封装 | 看 SDK 层怎么封装 Agent | https://github.com/openai/openai-agents-python | 约 29.0K / 4.2K（MIT） |
 | **Claude Agent SDK** | Anthropic 官方的 Agent SDK（Python 版） | 拿 Claude Code 同款引擎做二次开发 / 自动化 | https://github.com/anthropics/claude-agent-sdk-python | 约 8.0K（MIT） |
 | **Pydantic AI** | 类型安全的 Agent 开发 | 类型安全的 Agent 开发 | https://github.com/pydantic/pydantic-ai | 约 19.5K / 2.2K（MIT） |
 
@@ -133,7 +135,7 @@ Agent 干活得有记忆：短期记忆管当前这摊事，长期记忆把偏�
 
 ### 类别 10：Agent / 端到端 Agent 产品（1 个）
 
-普通聊天是一问一答，Agent 是给任务自己搞定。Agent = 模型 + 规划 + 记忆 + 工具调用。OpenClaw 是目前最典型的参照物：自托管个人 Agent，接进 WhatsApp / Telegram / Slack 这类消息渠道就干活，靠 5000+ 社区技能扩展能力——多信源报道它是 GitHub 历史上涨星最快的开源项目之一。
+普通聊天是一问一答，Agent 是给任务自己搞定。Agent = 模型 + 规划 + 记忆 + 工具调用。OpenClaw 是目前最典型的参照物：自托管个人 Agent，接进 WhatsApp / Telegram / Slack 这类消息渠道就干活，靠 5000+ 社区技能扩展能力。
 
 | 项目 | 一句话定位 | 适合场景 | 链接 | Star / Fork |
 |---|---|---|---|---|
@@ -150,7 +152,7 @@ Agent 干活得有记忆：短期记忆管当前这摊事，长期记忆把偏�
 
 ### 类别 12：Multi-Agent / 多 Agent 协作（4 个）
 
-一个人能力再强也有上限，让多个 Agent 组队干活。常见编排：顺序（流水线）、并行（汇总）、层级（主管拆活）。两个选型提醒：其一，微软官方已确认 AutoGen 与 Semantic Kernel 合并为 Microsoft Agent Framework，旧仓库进维护模式，新项目直接评估 MAF（迁移指南见 learn.microsoft.com/zh-cn/agent-framework/migration-guide/from-autogen）；其二，MetaGPT 进入 2026 年后更新节奏明显放缓（2026-08-27 核实最后一次推送为 2026 年 1 月），选型时留意。
+一个人能力再强也有上限，让多个 Agent 组队干活。常见编排：顺序（流水线）、并行（汇总）、层级（主管拆活）。两个选型提醒：其一，微软官方已确认 AutoGen 与 Semantic Kernel 合并为 Microsoft Agent Framework，旧仓库进维护模式，新项目直接评估 MAF（[迁移指南](https://learn.microsoft.com/zh-cn/agent-framework/migration-guide/from-autogen)）；其二，MetaGPT 进入 2026 年后更新节奏明显放缓（2026-08-27 核实最后一次推送为 2026 年 1 月），选型时留意。
 
 | 项目 | 一句话定位 | 适合场景 | 链接 | Star / Fork |
 |---|---|---|---|---|
@@ -165,7 +167,7 @@ MCP 解决 Agent 怎么调工具，A2A 解决 Agent 怎么跟另一个 Agent 说
 
 | 项目 | 一句话定位 | 适合场景 | 链接 | Star / Fork |
 |---|---|---|---|---|
-| **A2A Protocol** | Google 推出的 Agent 之间通信协议 | Agent 之间通信协议 | https://github.com/a2aproject/A2A | 约 25.5K / 2.5K |
+| **A2A Protocol** | Agent 之间通信协议（2025-06 起已移交 Linux Foundation 治理） | Agent 之间通信协议 | https://github.com/a2aproject/A2A | 约 25.5K / 2.5K |
 
 ### 类别 14：评测 / 反思（3 个）
 
@@ -214,7 +216,7 @@ Agent 在生产环境里跑不稳，靠的是工程手段兜底。可观测看�
 
 | 项目 | 一句话定位 | 适合场景 | 链接 | Star / Fork |
 |---|---|---|---|---|
-| **superpowers** | Obra 出品的 agentic skills 框架 + 软件开发方法论 | 给编码 Agent 装一套完整工程纪律 | https://github.com/obra/superpowers | 约 278.3K（MIT） |
+| **superpowers** | agentic skills 框架 + 软件开发方法论 | 给编码 Agent 装一套完整工程纪律 | https://github.com/obra/superpowers | 约 278.3K（MIT） |
 | **anthropics/skills** | Anthropic 官方 Agent Skills 公开仓库 | 照着官方样例写自己的 Skill | https://github.com/anthropics/skills | 约 171.9K（License 以仓库为准） |
 | **google/skills** | Google 官方的产品系 Agent Skills | 看 Google 家怎么组织技能包 | https://github.com/google/skills | 约 18.7K（Apache-2.0） |
 
@@ -242,6 +244,22 @@ Agent 在生产环境里跑不稳，靠的是工程手段兜底。可观测看�
 
 ---
 
+![Agent 能力全景五层图](../assets/agent-5layer-panorama.png)
+
+*图：Agent 能力全景五层图——底座、能力、智能、协作、工程，一层一层往上堆，每层都标注了代表项目。*
+
 ## 一句话收束
 
 42 个项目看着多，其实就 5 层：**底座（分词 / 微调）→ 能力（RAG / 记忆 / 工具）→ 智能（Agent / 编排 / 反思）→ 协作（Multi-Agent / A2A / Skills）→ 工程（评测 / 可观测 / 护栏 / 低代码）**。挑一层你最关心的，装一个跑通，比把这 42 个全 Star 一遍都管用。
+
+---
+
+## 下一步
+
+- 想追这个月谁在涨、谁在退？看 [GitHub 月榜盘点](./02-GitHub月榜盘点.md)。
+- 想从「能跑」到「原理懂了」？[Agent 开发目录](../agent开发/) 讲 Agent 循环、工具编排与 RAG 原理，[Agent 框架目录](../agent框架/) 讲 LangChain / LangGraph 实战。
+- 想把模型搬到自己机器上跑？[本地模型目录](../本地模型/) 有 Ollama / vLLM 与接入编码工具的完整指南。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

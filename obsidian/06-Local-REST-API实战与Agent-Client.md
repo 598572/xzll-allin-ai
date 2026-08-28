@@ -10,7 +10,7 @@
 
 ### 装插件 + 拿 key + 证书
 
-- 插件全名 **"Local REST API with MCP"**（Adam Coddington），当前 **v5.1.0**（2026-08-01），`minAppVersion` 提到 **1.13.1**（Obsidian 1.13 已全量公开，先升本体再升插件；旧本体用户装不上时看 release notes 的版本配套说明）
+- 插件全名 **"Local REST API with MCP"**，当前 **v5.1.0**（2026-08-01），`minAppVersion` 提到 **1.13.1**（Obsidian 1.13 已全量公开，先升本体再升插件；旧本体用户装不上时看 release notes 的版本配套说明）
 - 装：Settings → Community plugins → Browse → "Local REST API" → Install → Enable
 - **桌面端独占**：`manifest.json` 里 `"isDesktopOnly": true`，**移动端装不了**
 - API key：Settings → Local REST API 面板直接显示（5.1 起 key、授权头、连接 URL 都带复制按钮）
@@ -66,11 +66,15 @@ launchctl setenv NODE_OPTIONS "--use-openssl-ca"
 
 **为什么别用 `NODE_TLS_REJECT_UNAUTHORIZED=0`**：核弹级开关，**全局关掉整个 CC 进程的 TLS 校验**——不只 Obsidian 一个连接，调 Anthropic API、WebFetch、其它 MCP 全不验证，任何中间人都能伪造证书劫持。CC issue 区无人推荐此开关。金句：**「为了修一扇窗把整栋楼的门锁都卸了」**。
 
+![本地 REST API 证书问题决策树：遇到 UNABLE_TO_GET_ISSUER_CERT 时两条出路——装系统根证书信任链（首选）或禁用证书校验（仅限本地），红线是别全局关 TLS](../assets/cert-decision-tree.png)
+
+*图：证书问题两条出路——装根证书信任链是首选，禁校验只兜底本地，全局关 TLS 是红线。*
+
 **验证接通**：`claude mcp list` 看 obsidian 状态非 failed；进会话 `/mcp` 看到工具列表。
 
 ### Claude Desktop 接（mcp-remote 桥）
 
-Claude Desktop 不支持原生 HTTP MCP，用 [mcp-remote](https://github.com/punkpeye/mcp-remote) 桥（仓库已从 geelen 名下转移到 punkpeye，npm 包名不变）。配置：macOS `~/Library/Application Support/Claude/claude_desktop_config.json`：
+Claude Desktop 不支持原生 HTTP MCP，用 [mcp-remote](https://github.com/punkpeye/mcp-remote) 桥（仓库已转移，npm 包名不变）。配置：macOS `~/Library/Application Support/Claude/claude_desktop_config.json`：
 
 ```json
 {
@@ -122,9 +126,9 @@ Claude Desktop 不支持原生 HTTP MCP，用 [mcp-remote](https://github.com/pu
 
 两者都把 coding agent（CC/OC/Codex）搬进 Obsidian，但路线不同。
 
-### Agent Client（RAIT-09，Apache-2.0，当前 0.12.1）
+### Agent Client（Apache-2.0，当前 0.12.1）
 
-基于 **ACP（Agent Client Protocol）**——Zed Industries 主导的开放标准（JSON-RPC 2.0 over stdin/stdout），类比「AI coding agent 的 LSP」。官网 [agentclientprotocol.com](https://agentclientprotocol.com/get-started/introduction)，2025-08 随 Gemini CLI 发布，9 月 Claude Code 接入。社区热度很高：官方注册表下载 24 万+（2026-08 快照）。
+基于开放标准 **ACP（Agent Client Protocol）**（JSON-RPC 2.0 over stdin/stdout），类比「AI coding agent 的 LSP」。官网 [agentclientprotocol.com](https://agentclientprotocol.com/get-started/introduction)，2025-08 随 Gemini CLI 发布，9 月 Claude Code 接入。社区热度很高：官方注册表下载 24 万+（2026-08 快照）。
 
 **核心价值**：把 Claude Code / Codex / Gemini CLI / **OpenCode**（已是预设 agent）/ Qwen Code / Kiro 等 ACP 兼容 agent 装进 Obsidian 侧边栏，agent 天然理解 vault 结构、`@note` 引用笔记。要求 **Obsidian ≥1.11.4**（Keychain 存 API key）；Node.js **只在跑 npm 系 agent 时才需要**，独立二进制 agent 免装。
 
@@ -141,7 +145,7 @@ Claude Desktop 不支持原生 HTTP MCP，用 [mcp-remote](https://github.com/pu
 
 **限制**：跑 npm 系 agent 需先装 CLI + ACP 适配器（命令行门槛）；文件系统访问跟 agent 走、**无 vault 沙箱**；移动端不支持。
 
-### Copilot v4（Brevilabs，免费核心 + 付费增强）
+### Copilot v4（免费核心 + 付费增强）
 
 v4.0.0（2026-08-11）正式发布，release 原话：frontier agents——**Claude Code、Codex 和 opencode——现在原生跑在 Obsidian 里**。"Copilot is free and open source — bring your own AI."
 
@@ -156,7 +160,7 @@ v4.0.0（2026-08-11）正式发布，release 原话：frontier agents——**Cla
 
 ### 对比 + 选型
 
-| 维度 | Agent Client（社区） | Copilot v4（Brevilabs） |
+| 维度 | Agent Client（社区） | Copilot v4 |
 |---|---|---|
 | 收费 | **免费** Apache-2.0 | Free（含 Agent Mode BYOK）；Plus $14.99/月 解锁 multi-agent 等 |
 | 支持 agent | CC/Codex/Gemini/**OpenCode 预设**/Qwen/Kiro/任意 ACP（最广） | opencode/CC/Codex（3 个） |
@@ -173,7 +177,11 @@ v4.0.0（2026-08-11）正式发布，release 原话：frontier agents——**Cla
 
 - [coddingtonbear/obsidian-local-rest-api](https://github.com/coddingtonbear/obsidian-local-rest-api) · [API 文档](https://coddingtonbear.github.io/obsidian-local-rest-api/) · [manifest.json](https://raw.githubusercontent.com/coddingtonbear/obsidian-local-rest-api/main/manifest.json)
 - CC Bun 证书链：[issue #24470](https://github.com/anthropics/claude-code/issues/24470) · [#20194](https://github.com/anthropics/claude-code/issues/20194) · [#72712](https://github.com/anthropics/claude-code/issues/72712)
-- [punkpeye/mcp-remote](https://github.com/punkpeye/mcp-remote)（原 geelen/mcp-remote，npm 包名不变） · [issue #251](https://github.com/coddingtonbear/obsidian-local-rest-api/issues/251)（Windows SSE 断流）
+- [punkpeye/mcp-remote](https://github.com/punkpeye/mcp-remote) · [issue #251](https://github.com/coddingtonbear/obsidian-local-rest-api/issues/251)（Windows SSE 断流）
 - [RAIT-09/obsidian-agent-client](https://github.com/RAIT-09/obsidian-agent-client) · [安装文档](https://rait-09.github.io/obsidian-agent-client/getting-started/) · [ACP 官网](https://agentclientprotocol.com/get-started/introduction)
 - [Copilot v4.0.0 release notes](https://github.com/logancyang/obsidian-copilot/releases/tag/4.0.0) · [v4 页](https://www.obsidiancopilot.com/en/v4) · [定价](https://www.obsidiancopilot.com/en/pricing)
 - Agent Client 各 agent 官方配置页：[Claude Code](https://rait-09.github.io/obsidian-agent-client/agent-setup/claude-code.html) / [Codex（含旧包迁移）](https://rait-09.github.io/obsidian-agent-client/agent-setup/codex.html) / [OpenCode](https://rait-09.github.io/obsidian-agent-client/agent-setup/opencode.html) / [Gemini CLI 停服公告](https://rait-09.github.io/obsidian-agent-client/announcements/gemini-cli-deprecation.html)
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

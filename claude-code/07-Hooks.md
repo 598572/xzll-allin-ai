@@ -88,6 +88,8 @@
 ## 全部 Hook 事件表（30+ 个，按生命周期）
 
 > 官网实际事件远不止本地旧版的 6 个。下表按生命周期分组，**「可阻止」列看exit 2 / `decision:"block"` 能不能拦下**。
+>
+> **日常只配 `PreToolUse` + `PostToolUse` 两个事件就够**，其余事件按需查表——别一上来把全部事件都挂 hook，徒增复杂度。
 
 | 分组 | 事件 | 触发时机 | 可阻止？ | 决定模式 |
 |---|---|---|---|---|
@@ -289,7 +291,7 @@ Windows 上单条 hook 可设 `"shell": "powershell"` 直接走 PowerShell（不
 
 ## 踩坑 / 注意
 
-- **timeout 默认值按 type 分**：command/http/mcp_tool 默认 **600 秒**，prompt 默认 **30 秒**，agent 默认 **60 秒**；`UserPromptSubmit` 把 command/http/mcp_tool 压到 30s，`MessageDisplay` 压到 10s，`SessionEnd` 全体共享 1.5 秒预算。简单检查设 5-10s、格式化 30s、完整测试 120s；超了 CC 会杀进程。
+- **timeout 按场景设**（默认值与压缩规则见上文「五种处理器 type」表）：简单检查 5-10s、格式化 30s、完整测试 120s；超了 CC 会杀进程。
 - **matcher 大小写敏感**：`"write"` 错、`"Write"` 对。
 - **`Edit.*` 会误伤 `NotebookEdit`**——含非字母数字等字符就走未锚定正则，要全串匹配用 `^Edit$`。
 - **要阻止必须 exit 2**：exit 1 / exit 3 都是非阻止错误，工具照样跑。
@@ -306,3 +308,7 @@ Windows 上单条 hook 可设 `"shell": "powershell"` 直接走 PowerShell（不
 > **最佳实践**：Hook 的价值在于「100% 执行的确定性」。拦危险命令用模式列表（`rm -rf /`、fork 炸弹、`mkfs.`、`dd if=.+of=/dev/`），别只拦一种；自动格式化、强制 lint 这类「该跑却总忘」的也适合 Hook。生产优先 `command`；要 LLM 判断用 `prompt`；要看文件才能判用 `agent`（实验性）。
 >
 > Hook 完整事件表、五种处理器 type、配置结构见 [`12-命令速查表.md` 第 7 节](./12-命令速查表.md#7-hooks事件触发的自动化)。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

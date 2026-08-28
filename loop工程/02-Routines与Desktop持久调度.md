@@ -79,7 +79,11 @@ curl -X POST https://api.anthropic.com/v1/claude_code/routines/trig_01ABCDEFGHJK
 
 ### 环境与网络（每跑必带）
 
-每次 run 继承所选 cloud environment 的网络策略：Default 环境是 Trusted 档——只放行包仓库/云 API/容器仓库等默认白名单域，访问白名单外域名直接 `403` + `x-deny-reason: host_not_allowed`；要自建服务就改 Custom 加 Allowed domains（可勾选保留默认表），或选 Full 全放。环境变量谁用这个环境谁能看到，凭 credentials 要克制；setup script 结果有缓存不必每 run 重装。connectors 流量走 Anthropic 服务器转发，不受白名单约束。
+每次 run 继承所选 cloud environment 的网络策略：
+- **默认档（Trusted）**：只放行包仓库 / 云 API / 容器仓库等默认白名单域，访问白名单外域名直接 `403` + `x-deny-reason: host_not_allowed`
+- **放行自定义**：要自建服务就改 Custom 加 Allowed domains（可勾选保留默认表），或选 Full 全放
+- **环境变量**：谁用这个环境谁能看到，凭 credentials 要克制；setup script 结果有缓存，不必每 run 重装
+- **connectors**：流量走 Anthropic 服务器转发，不受白名单约束
 
 ### 权限模型（2026-08 官网口径，旧「unrestricted 开关」说法已废）
 
@@ -168,6 +172,12 @@ UI 路径：Routines 列表 → 点 task → detail page。能做：Run now / St
 >
 > "**Background Bash and monitor tasks are never restored on resume.**"
 
+持久性不是开关，是阶梯：
+
+![持久性阶梯：云托管 → 本机 → 会话内](../assets/schedule-persistence.png)
+
+*图：Routines(云) / Desktop(本机) / /loop(会话内) 的持久性阶梯——越往云走，机器与 session 要求越低、跨重启持久越强。*
+
 ## ④ `--resume` / `--continue` 精确恢复范围
 
 | 命令 | 行为 |
@@ -209,3 +219,7 @@ UI 路径：Routines 列表 → 点 task → detail page。能做：Run now / St
 - issues：[#53581](https://github.com/anthropics/claude-code/issues/53581)（trigger_id 400）/ [#55631](https://github.com/anthropics/claude-code/issues/55631)（Windows scheduler 停摆）/ [#63023](https://github.com/anthropics/claude-code/issues/63023)（background agent 静默 kill）/ [#47926](https://github.com/anthropics/claude-code/issues/47926)（跨机器 resume feature request）
 
 **存疑（官网未明列；2026-08-27 复核后仍无官方数字）**：daily cap 数字（社区多源称 Pro 5/Max 15/Team 25）、force-push 语义、submodule/secret 访问、重试机制、运行日志保留天数。research preview 期内这些随时会动，以 [routines](https://code.claude.com/docs/en/routines) 页现行版本为准。
+
+---
+
+✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

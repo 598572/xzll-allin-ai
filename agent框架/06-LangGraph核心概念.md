@@ -1,10 +1,12 @@
-> 对照本篇各官方来源核实于 2026-08-28；框架迭代较快，遇不一致以官方为准。
-
 # 06 LangGraph 核心概念
+
+> 对照本篇各官方来源核实于 2026-08-28；框架迭代较快，遇不一致以官方为准。
 
 ## 这一篇解决什么问题
 
-LangChain 回答“怎么调模型”，LangGraph 回答“怎么把一整个 Agent 流程编排起来”。官方对图的定位一句话说尽：State 是共享数据结构，节点是“编码 Agent 逻辑的函数”，节点干活、边决定下一步——“nodes do the work, edges tell what to do next”。它的学习曲线几乎全压在五个概念上：**状态、节点、边、条件边、检查点**，外加一个把图真正跑起来的执行环节（compile 与步数上限）。本篇逐个过，每个概念都按“为什么、怎么做、怎么验证”三段走。
+LangChain 回答“怎么调模型”，LangGraph 回答“怎么把一整个 Agent 流程编排起来”。官方对图的定位一句话说尽：State 是共享数据结构，节点是“编码 Agent 逻辑的函数”，节点干活、边决定下一步——“nodes do the work, edges tell what to do next”。
+
+它的学习曲线几乎全压在五个概念上：**状态、节点、边、条件边、检查点**，外加一个把图真正跑起来的执行环节（compile 与步数上限）。本篇逐个过，每个概念都按“为什么、怎么做、怎么验证”三段走。
 
 读法只有一个建议：对照着读。读过 [agent开发/03 记忆与状态管理](../agent开发/03-记忆与状态管理.md)，你手上有个手造版“工作记忆”；读过 [02 ReAct 循环与工具编排](../agent开发/02-ReAct循环与工具编排.md)，你手上有那行“有 tool_calls 走工具否则结束”的 if。每个概念一节，节末都有一句“手造对应物”，把这些熟脸一个个钉到框架概念上——框架没有新魔法，只是把你手写过的心智模型产品化了。
 
@@ -20,6 +22,7 @@ LangChain 回答“怎么调模型”，LangGraph 回答“怎么把一整个 Ag
 from operator import add
 from typing import Annotated, TypedDict
 
+from langchain.messages import AnyMessage         # 消息基类型
 from langgraph.graph.message import add_messages  # 消息专用 reducer
 
 
@@ -37,17 +40,21 @@ class State(TypedDict):
 | `bar: Annotated[list[str], add]` | 追加：`operator.add` 把新列表拼到旧列表后 | 过程日志、每轮产物留痕 |
 | `messages: Annotated[list[AnyMessage], add_messages]` | 追加：为消息流定制的 reducer | 对话历史 |
 
+add_messages 的“专用”专在哪：比 `operator.add` 多做两件事——按消息 ID 合并（同 ID 再来是替换而非重复追加）、自动把 dict 反序列化成消息对象——所以对话历史固定用它，别拿 add 代替。
+
 选覆盖还是追加，不是语法偏好，是字段语义问题：这个字段的最新值就是全部真相吗？是，就覆盖；历史本身就是信息——审计留痕、对话轮次、过程产物——就追加。合并方式定错，bug 往往要到第 N 轮循环才浮出来，而且症状是“值莫名其妙丢了”，排查起来极绕。
 
-**怎么验证**：两个节点都返回 `{"foo": 1}`，图跑完 `foo` 是 1 不是 2；都返回 `{"bar": ["x"]}`，跑完 `bar` 是 `["x", "x"]`。十行代码就能实证覆盖与追加的分野，建议动手跑一遍再往下读。（`AnyMessage` 等导入路径的细节以官方文档为准。）
+**怎么验证**：两个节点都返回 `{"foo": 1}`，图跑完 `foo` 是 1 不是 2；都返回 `{"bar": ["x"]}`，跑完 `bar` 是 `["x", "x"]`。十行代码就能实证覆盖与追加的分野，建议动手跑一遍再往下读。
 
 手造对应物：State 是手造“工作记忆”那个全局字典的框架化，reducer 则把“这个字段是赋值还是 append”这个每次都要临场决定的问题，固化成了类型声明。
 
 ## Node：吃状态，吐增量
 
-**为什么**：节点是干活单元，官方定义为“编码 Agent 逻辑的函数”——接收当前 state，执行计算或副作用，返回更新后的 state。真正值钱的是后半句的设计：**节点不需要返回完整 State，只返回增量**。官方在文档里两处强调这一点。增量怎么并、并进哪个字段，由 State 侧的 reducer 全权决定，节点代码因此不用关心“我是第几个写这个字段的”，也不用每次都把整份状态抄写一遍。
+**为什么**：State 管住了数据，接下来看谁在数据上干活。节点是干活单元，官方定义为“编码 Agent 逻辑的函数”——接收当前 state，执行计算或副作用，返回更新后的 state。真正值钱的是后半句的设计：**节点不需要返回完整 State，只返回增量**。官方在文档里两处强调这一点。
 
-**怎么做**：节点就是普通 Python 函数。最简签名只收 state；要运行配置就加 `config`（RunnableConfig）参数，新版本另有 `runtime`（Runtime）参数，具体签名以官方文档为准。用 `add_node` 挂进图，不指定名字时，节点名默认等于函数名。
+增量怎么并、并进哪个字段，由 State 侧的 reducer 全权决定，节点代码因此不用关心“我是第几个写这个字段的”，也不用每次都把整份状态抄写一遍。
+
+**怎么做**：节点就是普通 Python 函数。最简签名只收 state；要运行配置就加 `config`（RunnableConfig）参数——一个字典，能取到本次运行的 `metadata`、`tags`、`configurable` 等，后文的 `config["metadata"]["langgraph_step"]` 就是从这里读的；新版本另有 `runtime`（Runtime）参数，具体签名以官方文档为准。用 `add_node` 挂进图，不指定名字时，节点名默认等于函数名。
 
 ```python
 def review(state: State) -> dict:
@@ -77,11 +84,16 @@ builder.add_edge("rewrite", "review")  # 边可以指回已有节点，循环就
 builder.add_edge("review", END)        # END：终点特殊节点
 ```
 
-条件边挂一个“路由函数”——这是 Agent 场景最高频的形态：
+条件边挂一个“路由函数”——这是 Agent 场景最高频的形态。先给 chat 节点补两行最小实现（调模型、返回增量），路由函数才有状态可看：
 
 ```python
+def chat(state: State) -> dict:
+    reply = model.invoke(state["messages"])   # model：已初始化的聊天模型，见 02 篇
+    return {"messages": [reply]}              # 由 add_messages 并进 state
+
+
 def should_continue(state: State) -> str:
-    last = state["messages"][-1]
+    last = state["messages"][-1]             # 刚并进去的那条模型回复
     if last.tool_calls:      # 模型这轮发起了工具调用
         return "tools"
     return END               # 没有工具意图，收工
@@ -104,7 +116,9 @@ builder.add_conditional_edges("chat", should_continue)
 
 ## compile 之后才能跑：invoke、stream 与步数上限
 
-**为什么**：图定义完只是一张蓝图，官方要求明确——必须 compile 之后才能使用。编译产出可执行对象，两种基础跑法：`invoke` 一口气跑完拿最终状态；`stream` 逐步吐出每个超级步的增量，属于白送的调试与可观测能力。这种“先画图、再执行、每步可观测”的编排路子，与我在新书里讲动态工作流编排时的心法同源——载体不同，思路一致。
+**为什么**：图定义完只是一张蓝图，官方要求明确——必须 compile 之后才能使用。编译产出可执行对象，两种基础跑法：`invoke` 一口气跑完拿最终状态；`stream` 逐步吐出每个超级步的增量，属于白送的调试与可观测能力。
+
+超级步（super-step）是图执行的计量单位：一个节拍，这一拍里被激活的节点——并行的也算同一拍——各执行一遍，就是一个超级步，后文 recursion_limit 与 checkpointer 说的“每步”都指它。这种“先画图、再执行、每步可观测”的编排路子，和你在存量项目里手写调度循环的心法同源——载体不同，思路一致。
 
 **怎么做**：
 
@@ -119,10 +133,11 @@ for chunk in graph.stream(inputs):
 
 顺带把步数上限一次讲透，这是带循环的图最容易踩的雷：
 
-- `recursion_limit` 限定图**单次执行**最多跑多少个超级步（super-step），到顶抛 `GraphRecursionError`。
+- `recursion_limit` 限定图**单次执行**最多跑多少个超级步，到顶抛 `GraphRecursionError`。
 - 自 1.0.6 版起，默认上限是 1000 步。
-- 它是独立的 config key，**不能**塞进 `configurable` 里面——官方特别提醒的坑。
-- 想在节点里主动感知进度：步数计数器在 `config["metadata"]["langgraph_step"]`；框架还提供 `langgraph.managed.RemainingSteps`，用于临近上限时主动降级。
+- 它是独立的 config key，**不能**塞进 `configurable` 里——官方特别提醒的坑。`configurable` 是 config 里留给用户自定义参数（线程 id、检索配置这类）的子字典，`config={"configurable": {"recursion_limit": 50}}` 会被当作用户参数无视，正确写法是 `config={"recursion_limit": 50}`。
+- 想在节点里主动感知进度：步数计数器在 `config["metadata"]["langgraph_step"]`。
+- 临近上限想主动降级而不是等报错：State 里声明 `remaining_steps: RemainingSteps`（`from langgraph.managed import RemainingSteps`，框架每个超级步自动填入剩余步数），节点里读它判断——比如剩不到 3 步就返回兜底结果。
 
 **怎么验证**：给一个会循环的图把 `recursion_limit` 压到 2 再 invoke，亲眼看着 `GraphRecursionError` 抛出来；换回默认配置再跑一遍，确认正常收尾。
 
@@ -138,7 +153,7 @@ for chunk in graph.stream(inputs):
 
 ## 三节点小图：一次用全
 
-任务：写初稿（draft）→ 审查（review）→ 按裁决决定重写还是收工。State 的两种合并、节点增量、固定边、条件边、循环、compile、invoke、stream，一个不落。
+概念过完，拼一张三节点小图验收。任务：写初稿（draft）→ 审查（review）→ 按裁决决定重写还是收工。State 的两种合并、节点增量、固定边、条件边、循环、compile、invoke、stream，一个不落。
 
 ```python
 from operator import add
@@ -193,7 +208,7 @@ print(result["draft"])                   # LangGraph 用图来编排 Agent。它
 print(result["reviews"])                 # ['审查：没点破状态机本质，打回。', '审查：过关。']
 ```
 
-预期效果：draft → review（打回）→ rewrite → review（过关）→ END，共四个超级步；`reviews` 留下两条意见（追加），`draft` 与 `verdict` 只保留最终值（覆盖），两种合并一次看全。
+预期效果：draft → review（打回）→ rewrite → review（过关）→ END，共四个超级步——对着上面 stream 的四个 chunk 数一遍，draft、review、rewrite、review 各算一拍，这个计量单位就钉死了；`reviews` 留下两条意见（追加），`draft` 与 `verdict` 只保留最终值（覆盖），两种合并一次看全。
 
 ![图：三节点 StateGraph 全景——State 居中合并增量，固定边实线成链，条件边虚线定去向](../assets/langgraph-state.png)
 

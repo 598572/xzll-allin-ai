@@ -8,6 +8,9 @@
 
 **先花 10 秒理解 provider 是啥**：一个 provider = 一家模型服务（Anthropic、OpenAI、DeepSeek、Ollama 本地、企业网关……），下面挂一个或多个 model。OpenCode 用 [Vercel AI SDK](https://sdk.vercel.ai/) 统一各家接口差异，用 [Models.dev](https://models.dev/)（公开的模型目录）自动认出每家有哪些模型、上下文窗口多大。**所以你用官网列出的 provider 时，模型列表和 token 上限全是自动的，`/models` 里直接就有；只有接自定义 / 本地模型时才需要手动补**（`limit.context` 那几行）。
 
+![图：Provider 抽象层示意](../assets/oc-provider-abstraction.png)
+*图：OpenCode 代码层只认统一的 Provider 接口，接口后面是各家 API——模型层开放，换模型不改工作流。*
+
 ## 按需求查接入方式（3 秒定位）
 
 | 你的场景 | 认证方式 | 操作 |
@@ -246,3 +249,7 @@ opencode
 **最佳实践**：API key 永远用 `{env:VAR}` 引用环境变量，不要明文写进 `opencode.json` 提交进 Git——`/connect` 存凭据或 `{env:ANTHROPIC_API_KEY}` 都是安全的。
 
 > 完整 provider 列表与各 provider 配置示例见 [12-命令速查表](./12-命令速查表.md) 第 3 节。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

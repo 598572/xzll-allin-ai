@@ -1,10 +1,12 @@
-> 对照本篇各官方来源核实于 2026-08-28；框架迭代较快，遇不一致以官方为准。
-
 # 05 从 AgentExecutor 到 LangGraph
+
+> 对照本篇各官方来源核实于 2026-08-28；框架迭代较快，遇不一致以官方为准。
 
 ## 这一篇解决什么问题
 
-前四篇讲组件与链（模型、工具、LCEL、RAG），从下一篇起上图编排，中间这座桥就是本篇：AgentExecutor 曾是 LangChain 里跑 Agent 的默认方式，如今官方建议新项目用 LangGraph。讲它的资料几乎全在旧代文档里，但这个概念值得专门过一遍——不是为了让你写它，而是它是理解「为什么要图编排」的最短路径：旧方案把整个 ReAct 循环封进黑盒，黑盒上那几条预留窄门，正好反衬图上的四张正门。
+前四篇讲组件与链（模型、工具、LCEL、RAG——LCEL 即 LangChain Expression Language，用 | 把组件串成链的那套语法），从下一篇起上图编排，中间这座桥就是本篇：AgentExecutor 曾是 LangChain 里跑 Agent 的默认方式，如今官方建议新项目用 LangGraph。
+
+讲它的资料几乎全在旧代文档里，但这个概念值得专门过一遍——不是为了让你写它，而是它是理解「为什么要图编排」的最短路径：旧方案把整个 ReAct 循环封进黑盒，黑盒上那几条预留窄门，正好反衬图上的四张正门。
 
 本篇按这条线走：先看黑盒怎么用、好在哪（第一节）；再逐条拆局限，每条在图上找到正门（第二节）；然后把官方两代文档的口径分开钉死（第三节）；最后给一张心智迁移表和同一任务的两版对比 demo（第四、五节）。读完的自测标准：能说出黑盒循环替你转了哪几步、四条定制需求各自在图上的落点叫什么——文末的 demo 就是这份自测卷。
 
@@ -34,7 +36,7 @@ executor.invoke({"input": "上海今天适合穿什么？"})         # 一口气
 | 循环中间插一步（自检 / 过滤 / 人审） | 没有正门，挤预留窄门 | 就是一个节点：add_node 挂进去，模型与工具之间随你插 |
 | 改控制流（失败走另一条路） | 循环路径写死在运行时里 | 一条条件边：路由函数接收当前 state，返回下一个节点名 |
 | 持久化与断点恢复 | 运行时不管存档，得自己造 | 框架能力（官方口径 durable execution、persistence），执行状态可存可续——机制见 09 篇 |
-| 多角色协调 | 单循环视角，装不下编队 | 官方定位原话就是 stateful, multi-actor applications——图上多组节点各管一个角色（08 篇主场） |
+| 多角色协调 | 单循环视角，装不下编队 | 旧代官方定位原话就是 stateful, multi-actor applications——图上多组节点各管一个角色（08 篇主场；现行口径见第三节） |
 
 图的三个组件一句话钉死：State 是共享数据结构，节点是干活函数（官方原话：“They receive the current state as input, perform some computation or side-effect, and return an updated state”），边决定下一步——合起来就是那句 “nodes do the work, edges tell what to do next”。于是「插一步」等于加一个函数，「改路径」等于换一条边，控制流从框架内部搬到了你手边。
 
@@ -48,13 +50,15 @@ executor.invoke({"input": "上海今天适合穿什么？"})         # 一口气
 
 ## 三、官方口径：两代文档分开读
 
-**为什么**。查 AgentExecutor 的资料，十有八九撞进旧代文档；拿新版文档找不到它，又是常态。先认代际再读，能省一半困惑。版本时间线先摆出来（PyPI 发布历史）：1.0.0 于 2025-10-18 发布，0.3 线并行维护到末版 0.3.30（2026-05-07），当前最新 1.3.16（2026-08-20）；文档站上 v0.3 / v0.2 / v0.1 版本选择器与新站并存——AgentExecutor 的正式表述，就在 v0.3 代际里。
+**为什么**。上一节的落点都在图上，可真去查资料，十有八九撞进旧代文档；拿新版文档找不到 AgentExecutor，又是常态。先认代际再读，能省一半困惑。版本时间线一句话（精确到日期的发布记录见文末 PyPI 条目）：1.0 于 2025 年 10 月发布，0.3 旧线并行维护，文档站上 v0.3 / v0.2 / v0.1 版本选择器与新站并存——AgentExecutor 的正式表述，就在 v0.3 代际里。
 
 **怎么做**。两代口径分开记。
 
 v0.3 代际（[Agents 概念页](https://python.langchain.com/docs/concepts/agents/)）：AgentExecutor 被标注为 legacy，原话是 “LangChain previously introduced the AgentExecutor as a runtime for agents ... we're gradually phasing out AgentExecutor in favor of more flexible solutions in LangGraph.” 同页给出推荐：“We recommend that you use LangGraph for building agents.”
 
-新版文档：agent 主入口换成 create_agent（官方定义 “a minimal, highly configurable harness”，参数为 model / tools / system_prompt），而它 built on top of LangGraph——PyPI 页原话：“LangChain agents are built on top of LangGraph in order to provide durable execution, streaming, human-in-the-loop, persistence, and more.” 并安抚新手：“You do not need to know LangGraph for basic LangChain agent usage.” 换句话说，今天连「接替 AgentExecutor 的新运行时」本身就建在图上；要更深的定制，README 的指向是 “check out LangGraph, our framework for building controllable agent workflows”。
+新版文档：agent 主入口换成 create_agent（官方定义 “a minimal, highly configurable harness”，参数为 model / tools / system_prompt），而它 built on top of LangGraph——PyPI 页原话：“LangChain agents are built on top of LangGraph in order to provide durable execution, streaming, human-in-the-loop, persistence, and more.” 并安抚新手：“You do not need to know LangGraph for basic LangChain agent usage.”
+
+换句话说，今天连「接替 AgentExecutor 的新运行时」本身就建在图上；要更深的定制，README 的指向是 “check out LangGraph, our framework for building controllable agent workflows”。
 
 官方现在给的三档分工（安装文档口径）：
 
@@ -64,13 +68,15 @@ v0.3 代际（[Agents 概念页](https://python.langchain.com/docs/concepts/agen
 | create_agent | a minimal, highly configurable harness | 要一个自己说了算的 harness |
 | LangGraph | low-level orchestration framework | 确定性流程与 agentic 流程要混着编排 |
 
-还有一个核实到的事实值得知道：旧的 LangGraph 迁移指南页如今 301 重定向到新站总览，新站迁移索引只剩三篇（LangChain v1、langgraph-supervisor、LangGraph v1），其中讲 LangGraph v1 的那篇全文没有出现 AgentExecutor——官方现行文档已不为它专门留迁移页。读法结论一句话：认识 AgentExecutor 是为了读懂存量教程与存量代码；新代码从 create_agent 或 LangGraph 起步。
+顺带钉死 LangGraph 自身的口径，它也分两代：旧代文档原话是 building stateful, multi-actor applications with LLMs（第二节表格引的这句出自旧代，存量教程里还会遇到）；现行新站概览的口径是 long-running, stateful agents 与 low-level orchestration framework and runtime。引旧话没问题，别把它当现行定义引用。
+
+还有一个信号：旧的 LangGraph 迁移指南页如今 301 重定向到新站总览，新站迁移索引不再为 AgentExecutor 留专页——官方现行文档已不为它专门留迁移页。读法结论一句话：认识 AgentExecutor 是为了读懂存量教程与存量代码；新代码从 create_agent 或 LangGraph 起步。
 
 **怎么验证**。三步：打开 v0.3 Agents 概念页搜 AgentExecutor，能看到 legacy 与 phasing out 表述；翻新站迁移索引，确认没有它的专页；再对一眼 README 与 PyPI 的定位句，「新定制需求指向图」的口径两边一致。
 
 ## 四、心智迁移表：旧概念直通新图
 
-**为什么**。学新不弃旧：AgentExecutor 时代的概念没有作废，只是搬了家。三件核心家当各有一个图对应物，搬完家，你的存量理解照常工作：
+**为什么**。口径钉死了，接下来解决搬家。学新不弃旧：AgentExecutor 时代的概念没有作废，只是搬了家。三件核心家当各有一个图对应物，搬完家，你的存量理解照常工作：
 
 | AgentExecutor 里 | LangGraph 里 | 一句话 |
 |---|---|---|
@@ -78,13 +84,17 @@ v0.3 代际（[Agents 概念页](https://python.langchain.com/docs/concepts/agen
 | 隐藏的循环 | 超级步循环：回边 + recursion_limit | 循环从黑盒内部搬到图上一条回边，圈数有官方护栏 |
 | 中间步骤 | state 里的增量轨迹 | 节点每步只返回增量（官方原话 “just an update”），过程从日志变成活状态 |
 
-三行各补一句。第一行：03 篇说过模型只出意图、执行权在你手里，图上这份执行权落成一个工具节点，谁前谁后全看边怎么连。第二行：手造循环里的 max_steps 对应 recursion_limit——独立的 config key，别塞进 configurable（官方特别提醒的坑），自 1.0.6 版起默认 1000 步，超限抛 GraphRecursionError。第三行最值钱：中间步骤成了 state 的一部分，节点返回增量、reducer 负责合并，跑一遍（invoke 一口气跑完，stream 逐步吐增量，用法见 06 篇）就能逐段核对——接上持久化后，这就是可回放的历史，09 篇的正题。
+表里冒出两个新词，先钉住。超级步（super-step）：图执行一步的计量单位——这一拍里被激活的节点各执行一遍，算一个超级步，普通循环里跑一圈就是一个超级步。reducer：声明 state 某字段的新值来了怎么并的函数，不声明就默认覆盖，06 篇正式展开。
+
+三行各补一句。第一行：03 篇说过模型只出意图、执行权在你手里，图上这份执行权落成一个工具节点，谁前谁后全看边怎么连。第二行：手造循环里的 max_steps 对应 recursion_limit——它是 config 的顶层 key，别塞进 configurable。configurable 是 config 里留给用户自定义参数的子字典（形如 config={"configurable": {...}}），框架级开关塞进去会被无视——这是官方特别提醒的坑。自 1.0.6 版起默认 1000 步，超限抛 GraphRecursionError。
+
+第三行最值钱：中间步骤成了 state 的一部分，节点返回增量、reducer 负责合并，跑一遍（invoke 一口气跑完，stream 逐步吐增量，用法见 06 篇）就能逐段核对——接上持久化后，这就是可回放的历史，09 篇的正题。
 
 **怎么验证**。拿 07 篇那张「两点一环」的手搓工具循环图逐行对表：三行都能在图上指认出来（工具节点、回边、增量并进 state），迁移就完成了。
 
 ## 五、同一任务两版对比
 
-任务：查一个城市的天气，再给一句穿衣建议。先看 AgentExecutor 版怎么写（伪代码，理由同第一节）：
+表搬完了，上一个真任务验收：查一个城市的天气，再给一句穿衣建议。先看 AgentExecutor 版怎么写（伪代码，理由同第一节）：
 
 ```python
 llm, tools = ..., [get_weather]                          # 天气工具用 @tool 声明，见 03 篇
@@ -104,11 +114,11 @@ from typing import TypedDict
 from langchain.chat_models import init_chat_model
 from langgraph.graph import END, START, StateGraph
 
-model = init_chat_model("openai:gpt-5.5")     # README 快速上手原形；换模型见 02 篇
+model = init_chat_model("openai:gpt-5.5")     # 厂商前缀写法，与 04 篇的 model_provider 参数两种签名等价；换模型见 02 篇
 
 
 class State(TypedDict):
-    city: str      # 覆盖合并：进图后不变
+    city: str      # 不挂 reducer 默认覆盖：进图后不变
     weather: str   # 覆盖合并：最新工具结果
     summary: str   # 覆盖合并：最终建议
 
@@ -135,9 +145,12 @@ print(result["summary"])
 
 for chunk in graph.stream({"city": "上海"}):  # stream 用法见 06 篇，以官方文档为准
     print(chunk)
+# ↑ 输出形如（每个超级步一个 chunk，键是节点名）：
+# {'get_weather': {'weather': '上海：晴 26°C'}}
+# {'summarize': {'summary': '26°C 的天气，穿轻薄长袖正合适'}}
 ```
 
-预期效果：invoke 打印模型根据工具结果给出的一句穿衣建议；下面的 stream 先吐 get_weather 的增量、再吐 summarize 的增量——「工具结果与最终建议分属两个超级步」肉眼可见。
+预期效果：invoke 打印模型根据工具结果给出的一句穿衣建议；下面的 stream 先吐 get_weather 的增量、再吐 summarize 的增量——两个 chunk 对应两个超级步，「工具结果与最终建议分属两拍」肉眼可见。
 
 两版放一张表里比：
 
@@ -158,9 +171,9 @@ for chunk in graph.stream({"city": "上海"}):  # stream 用法见 06 篇，以�
 - LangGraph GitHub：https://github.com/langchain-ai/langgraph
 - Graph API 低层概念（State / 节点 / 边 / 条件边 / compile / recursion_limit 出处）：https://docs.langchain.com/oss/python/langgraph/graph-api
 - Agents 概念页（v0.3 代际；Agent 定义与 AgentExecutor legacy 表述出处）：https://python.langchain.com/docs/concepts/agents/
-- Introduction（生命周期三段、stateful multi-actor 表述出处）：https://python.langchain.com/docs/introduction/
+- LangGraph 新站概览（现行口径 long-running, stateful agents 与 low-level orchestration framework and runtime 出处；旧版 Introduction 页已重定向，stateful multi-actor 为旧代文档口径）：https://docs.langchain.com/oss/python/langgraph/overview
 - 架构页（langgraph = modeling steps as edges and nodes in a graph 出处）：https://python.langchain.com/docs/concepts/architecture/
-- PyPI · langchain（版本时间线、built on top of LangGraph 口径出处）：https://pypi.org/project/langchain/
+- PyPI · langchain（版本时间线出处：1.0.0 于 2025-10-18 发布，0.3 末版 0.3.30 于 2026-05-07，核实日最新 1.3.16；built on top of LangGraph 口径出处）：https://pypi.org/project/langchain/
 - 安装与三框架分工（Agent = Model + Harness、create_agent 出处；canonical 同 https://python.langchain.com/docs/how_to/install_langchain/ ）：https://docs.langchain.com/oss/python/langchain/overview
 
 ## 关联篇目

@@ -47,6 +47,9 @@ opencode serve --port 4096 --hostname 0.0.0.0 --mdns --cors
 
 **什么时候用 CLI 不用 TUI**：CI 里跑 lint/单测、定时批量改文件、脚本批量对多会话提问——这些 `opencode run` 一把梭；要当「服务」长期挂后台供别的程序调，用 `serve` + SDK。**我推荐**：写自动化优先 `createOpencodeClient` 连已跑的 serve，比每次起整套 server 省心。
 
+![图：opencode serve + SDK 接入架构](../assets/oc-serve-sdk.png)
+*图：`opencode serve` 是 headless 核心，SDK 客户端 / CLI attach / HTTP 请求都挂到这一个服务上——CI 与脚本免冷启动。*
+
 **ACP**（Agent Client Protocol）：`opencode acp` 给 IDE 当后端（nd-JSON over stdin/stdout），VS Code 等扩展用这个。
 
 ## 三、SDK（@opencode-ai/sdk）
@@ -107,3 +110,7 @@ const result = await client.session.prompt(sessionId, {
 ## 参考来源
 
 - [CLI](https://opencode.ai/docs/zh-cn/cli) · [SDK](https://opencode.ai/docs/zh-cn/sdk)
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

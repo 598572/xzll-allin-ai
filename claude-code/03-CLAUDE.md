@@ -58,7 +58,11 @@ claude
 
 > **monorepo 跳过无关团队文件**：在 `.claude/settings.local.json` 配 `claudeMdExcludes`（glob 模式匹配**绝对路径**），如 `"claudeMdExcludes": ["**/other-team/.claude/rules/**"]`。托管策略级的 `CLAUDE.md` 不能被排除——组织指令永远生效。
 
-> 想「临场」让 CC 记住东西：说「记住 X」进自动记忆、说「加到 CLAUDE.md」进文件（见⑥）。父目录链上的 `CLAUDE.md` 启动时全量加载，子目录的在 Claude 读到那些目录里的文件时按需加载。**块级 HTML 注释**（`<!-- maintainer notes -->`）在注入 Claude 上下文前会被剥离（给人类留笔记不耗 token；代码块内的注释保留；用 Read 直接打开文件仍可见）。单文件上限 **4 MiB**——超了整份跳过不加载。`--add-dir` 引入的外部目录默认不加载记忆，需设 `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1`。
+> 想「临场」让 CC 记住东西：说「记住 X」进自动记忆、说「加到 CLAUDE.md」进文件（见⑥）。
+>
+> 父目录链上的 `CLAUDE.md` 启动时全量加载，子目录的在 Claude 读到那些目录里的文件时按需加载。**块级 HTML 注释**（`<!-- maintainer notes -->`）在注入 Claude 上下文前会被剥离（给人类留笔记不耗 token；代码块内的注释保留；用 Read 直接打开文件仍可见）。
+>
+> 单文件上限 **4 MiB**——超了整份跳过不加载。`--add-dir` 引入的外部目录默认不加载记忆，需设 `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1`。
 
 **⑤ 踩坑 / 注意**：
 
@@ -127,6 +131,8 @@ claude
 - `/compact` 后**项目根 CLAUDE.md 会从磁盘重新注入**（子目录的与 paths 门控 rule 会在 Claude 再读到匹配文件时重载）。
 - 要**强制某个动作**（如提交前必跑 lint）——别指望 CLAUDE.md 或自动记忆，那是「上下文不是配置」；写 PreToolUse hook 才是硬约束。要系统提示词级别的指令用 `--append-system-prompt`（每次启动都要传，适合脚本）。
 
-> **最佳实践**：全局记忆写「我的通用偏好」（中文回答、不主动删库），项目记忆写「这个团队的规则」（构建命令、模块边界），本地记忆写「只对我自己有效的偏好」（个人快捷路径）。三层分清，AI 行为才稳定。
->
 > 完整规则（写作技巧、`@path` 引入、`.claude/rules/` 路径作用域、`/memory` 编辑命令）见 [`12-命令速查表.md` 第 3 节](./12-命令速查表.md#3-claudemd项目记忆)。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

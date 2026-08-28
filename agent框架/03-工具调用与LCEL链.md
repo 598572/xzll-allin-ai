@@ -46,7 +46,7 @@ multiply.invoke({"a": 2, "b": 3})
 
 ## 二、bind_tools 与 tool_calls：意图结构化，执行在你手里
 
-**为什么**：手造版第二、三步最磨人。绑定是把工具清单塞进请求；解析要读响应——Anthropic 在 content 里给 tool_use 块，OpenAI 给 function_call 条目，两家形状还不一样（agent开发/01 有张对照表）。LangChain 给了两个统一入口：绑定用 bind_tools，解析读返回对象上的 tool_calls。
+**为什么**：@tool 收拾了第一步的声明样板，第二、三步接着磨人。绑定是把工具清单塞进请求；解析要读响应——Anthropic 在 content 里给 tool_use 块，OpenAI 给 function_call 条目，两家形状还不一样（agent开发/01 有张对照表）。LangChain 给了两个统一入口：绑定用 bind_tools，解析读返回对象上的 tool_calls。
 
 **怎么做**：官方把工具调用的推荐流程归成四步——Tool Creation（@tool 声明）、Binding（bind_tools 绑定）、Calling（模型给出调用意图）、Execution（你执行）。四步一轮，完整可跑：
 
@@ -70,14 +70,23 @@ print(result.tool_calls)
 
 call = result.tool_calls[0]                                  # ④ 执行仍在你手里
 print(multiply.invoke(call["args"]))                         # 本地执行，得到 6
-# 预期效果：第一行打印模型给出的调用意图（name/args/id/type 四字段）；第二行打印本地执行结果 6。
+
+# ⑤（伏笔收口）喂回：结果包成 ToolMessage，id 对上账，再问一次模型
+from langchain_core.messages import ToolMessage
+
+follow_up = model_with_tools.invoke([
+    result,                                                  # 模型上一轮的意图原样带上
+    ToolMessage(content="6", tool_call_id=call["id"]),       # 工具结果，tool_call_id 就是那张对账单
+])
+print(follow_up.content)                                     # 模型拿到 6，能用人话答「2 乘 3 等于 6」
+# 预期效果：先打印调用意图（name/args/id/type 四字段）与本地结果 6；最后一行是用上工具结果的自然语言回答。
 ```
 
-result 仍是 AIMessage——模型没有执行任何东西，它只是在消息里留了一段结构化意图：name 调哪个工具，args 是填好的参数，id 是这次调用的编号（回填结果时靠它对账），type 标明条目类型。拿它和手造版逐字段对一眼：这就是 Anthropic 的 tool_use 块与 OpenAI 的 function_call 条目在框架层的合流形态。
+result 仍是 AIMessage——模型没有执行任何东西，它只是在消息里留了一段结构化意图：name 调哪个工具，args 是填好的参数，id 是这次调用的编号（回填结果时靠它对账，上面第 ⑤ 步用上了），type 标明条目类型。拿它和手造版逐字段对一眼：这就是 Anthropic 的 tool_use 块与 OpenAI 的 function_call 条目在框架层的合流形态。上面只演了一轮喂回；带循环、带护栏的完整工具回路，是 05 篇的事，这里先把「结果怎么回到模型嘴里」这一步补齐。
 
 三个配套细节：
 
-（1）**tool_choice 强制出手**。让模型必须调用指定的工具。调试与评测时很好用——把「模型今天想不想调工具」这个变量从实验里排掉。
+（1）**tool_choice 强制出手**。写在 bind_tools 的参数里：`model.bind_tools([multiply], tool_choice="multiply")`。取值三档：auto（模型自己决定，默认）、any 或 required（必须调工具但不限定哪个，各厂商叫法不同）、具体工具名（必须调这一个）。调试与评测时很好用——把「模型今天想不想调工具」这个变量从实验里排掉。
 
 （2）**与结构化输出同用有顺序约束**。先 bind_tools 再 with_structured_output；官方明说反着来会触发 tool resolution errors。with_structured_output 本体见 [02 篇](./02-模型接入与提示词模板.md)。
 
@@ -94,7 +103,7 @@ result 仍是 AIMessage——模型没有执行任何东西，它只是在消息
 | 方法 | 语义 |
 |---|---|
 | invoke | 单输入进，单输出出 |
-| batch | 输入列表进，输出列表出，按输入顺序返回；默认线程池并行，RunnableConfig 的 max_concurrency 控并发；另有 batch_as_completed，完成即返、带输入索引 |
+| batch | 输入列表进，输出列表出，按输入顺序返回；默认线程池并行，`chain.batch(inputs, config={"max_concurrency": 4})` 控并发；另有 batch_as_completed，完成即返、带输入索引 |
 | stream | 单输入进，generator 逐段 yield |
 
 ![LCEL 管道：prompt | model | parser 三组件竖线串成链，下挂 invoke / batch / stream 三种统一调用形态](../assets/lcel-pipeline.png)
@@ -122,19 +131,28 @@ chain = prompt | model | (lambda msg: msg.content)     # 函数自动转 Runnabl
 for chunk in chain.stream({"question": "一句话解释什么是工具调用"}):
     print(chunk, end="", flush=True)
 
-print(chain.batch(["什么是 RAG？", "什么是 Agent？"]))    # 批量：按输入顺序返回列表
+print(chain.batch(["什么是 Agent？", "什么是消息队列？"]))    # 批量：按输入顺序返回列表
 # 预期效果：答案一截一截蹦出来，而不是等全量返回；batch 一行拿到两个问题的回答列表。
 ```
 
-生产里末段更常放现成的输出解析器，有哪些可选以官方文档为准；这里用函数，是为了让「每一段都是 Runnable」看得见摸得着。并行原语顺带一句：RunnableParallel 构造时传字典，如 RunnableParallel({"answer": answer_chain, "keywords": keyword_chain})；直接写在表达式里的字典同样自动转成 RunnableParallel——竖线管道因此也能塞进「分叉」这种形状。
+生产里末段更常放现成的输出解析器，有哪些可选以官方文档为准；这里用函数，是为了让「每一段都是 Runnable」看得见摸得着。
 
-**怎么验证**：跑上面的脚本，亲眼看 stream 逐段出字；换成 invoke 对比「等全量」与「边出边看」的体感。再给 batch 塞五个问题，确认返回仍是按输入顺序的列表——并行是白送的，顺序也没乱。组件之间接不接得上，官方 runnables 概念页给了输入输出速查：Prompt 吃 dictionary、吐 PromptValue；ChatModel 吐 ChatMessage；OutputParser 吐什么取决于具体 parser。链能拼起来，正是因为上一段的输出接得上下一段的输入。
+分叉也长在竖线语法里。除了构造器写法 RunnableParallel({"answer": answer_chain, "keywords": keyword_chain})，字典还可以直接写在表达式末尾：
+
+```python
+fanout = prompt | model | {"answer": 解析链, "keywords": 关键词链}  # 末段字典自动转 RunnableParallel
+# 输出就是那个字典：{"answer": ..., "keywords": ...}，一次输入同时拿到两路结果
+```
+
+段与段为什么接得上？官方 runnables 概念页给了输入输出速查：Prompt 吃 dictionary、吐 PromptValue；ChatModel 吐 ChatMessage；OutputParser 吐什么取决于具体 parser。上一段的输出接得上下一段的输入，链就成立。
+
+**怎么验证**：跑上面的脚本，亲眼看 stream 逐段出字；换成 invoke 对比「等全量」与「边出边看」的体感。再给 batch 塞五个问题，确认返回仍是按输入顺序的列表——并行是白送的，顺序也没乱。最后拿速查表逐段检查 fanout：字典两路吃进去的都是 model 吐的 ChatMessage，对得上。
 
 ## 四、链与图的边界：单向用链，拐弯上图
 
-**为什么**：竖线用顺手了，容易产生「什么都能拼」的错觉。拼不出来的是控制流：链是流水线，数据直着流；一旦流程要拐弯——工具结果要喂回模型再决定下一步、失败要走另一条路、多个角色要协调、中间要卡住问人——竖线就不够了，那是状态机的活，归 LangGraph。判断口诀一句话：**单向用链，拐弯上图。**
+**为什么**：竖线用顺手了，容易产生「什么都能拼」的错觉。拼不出来的是控制流：链是流水线，数据直着流；一旦流程要拐弯——工具结果要喂回模型再决定下一步、失败要走另一条路、多个角色要协调、中间要卡住问人——竖线就不够了，那是状态机的活，归 LangGraph。判断口诀不另编，就是 [01 篇](./01-LangChain全景与生态.md)的原句：**单向流水用链，要回头用图。**（标题里的「单向用链，拐弯上图」是它的四字压缩版，一个意思。）
 
-展开成自查表：
+展开成自查表——也就是 01 篇那三问落到具体场景的版本：
 
 | 你的流程 | 用什么 |
 |---|---|
@@ -162,6 +180,7 @@ print(chain.batch(["什么是 RAG？", "什么是 Agent？"]))    # 批量：按
 
 ## 关联篇目
 
+- [01 LangChain 全景与生态](./01-LangChain全景与生态.md)：口诀「单向流水用链，要回头用图」与三问表的出处。
 - [01 最小可用 Agent](../agent开发/01-最小可用Agent.md)：手造四步原文——本篇对照表的左列。
 - [02 模型接入与提示词模板](./02-模型接入与提示词模板.md)：init_chat_model、ChatPromptTemplate、with_structured_output 的正传。
 - [04 RAG 全家桶实战](./04-RAG全家桶实战.md)：组件最大集散地。

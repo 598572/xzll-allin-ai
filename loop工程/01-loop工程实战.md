@@ -55,10 +55,16 @@
 | 权限提示 | 否（自治） | 可配 | 继承 session |
 | 最小间隔 | **1 小时** | 1 分钟 | 1 分钟 |
 
+五者的归属域差异，一眼看全：
+
+![五种调度原语的归属域对比](../assets/loop-schedule-domains.png)
+
+*图：五种调度原语归属域对比——要开机 / 要 session / 跨重启持久 / 最小间隔四项差异；会话内 /loop 短命，持久得靠 Desktop / Routines / CI。*
+
 ## ④ ScheduleWakeup 与动态自调度（2026-08-27 已获官网正名）
 
 - **省略 interval = 动态模式**：Claude 每轮迭代后**自选 1min–1h 延迟**——build 在跑短等、PR 安静长等，延迟和理由每轮末尾打印。底层工具 `ScheduleWakeup` 现已写进官网 [tools-reference](https://code.claude.com/docs/en/tools-reference)：每轮末尾由 Claude 调用它挑下一轮时间，「你不会直接调它」；要结束循环 Claude 调它时带 `stop: true`（需 v2.1.202+），挂起的 wakeup 会出现在 Stop hook 输入的 `session_crons` 字段里
-- **兜底规则（官网）**：某轮既没 reschedule 也没 stop → CC 自动安排一个约 20 分钟后的 fallback wakeup，那轮再不续就结束循环
+- **兜底规则（官网）**：某轮既没 reschedule 也没 stop → CC 自动安排一个约 20 分钟后的 fallback wakeup（兜底唤醒：给「忘了排下一轮、也没说要结束」的循环一个保底续命机会），那轮再不续就结束循环
 - **边界**：ScheduleWakeup 在 Amazon Bedrock / Claude Platform on AWS / Google Cloud Agent Platform / Microsoft Foundry 上不可用——这些平台「prompt 无 interval」退化成固定 schedule（见 §⑤）；jitter 规则对动态 loop 不生效，但 7 天过期照样生效
 - **中途插话可能被忽略**的已知限制仍然存在（[issue #67880](https://github.com/anthropics/claude-code/issues/67880)）
 - 停 `/loop`：等待下次迭代时按 `Esc` 清掉 pending wakeup 即可；你用自然语言手动排的 task 不受 `Esc` 影响，得单独 cancel
@@ -101,10 +107,13 @@
 - **这几种错会直接清掉 goal**：认证失败、余额耗尽、上下文溢出压缩救不回、模型不可用——提示以 `Goal cleared after an unrecoverable error` 开头，修好重设即可；普通限速不会打断
 - 成本提醒：goal 的 idle check-in 和定时 task 一样**每次都发全量上下文**，挂后台任务的长 goal 别开着不管；`CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0` 可关 check-in
 - 和 `loop.md` 无关：loop.md 只喂裸 `/loop`，对 `/goal` 不生效
-- **check-in 有节奏**：后台工作挂满 30 分钟才到第一个 check-in（`CLAUDE_CODE_GOAL_CHECKIN_MINUTES` 可改这个基线），之后间隔逐次翻倍、封顶首间隔的 4 倍（默认 30m → 1h → 每 2h）；turn 结束时交付是非交互会话（`-p`）唯一路径，「session 空闲时自动起话」只在交互会话有、且你的两个 prompt 之间每 goal 最多 3 次——check-in 本体要 v2.1.234+，idle 型要 v2.1.236+，v2.1.246 前 idle 型无上限
+- **check-in 有节奏**：后台工作挂满 30 分钟才到第一个 check-in（`CLAUDE_CODE_GOAL_CHECKIN_MINUTES` 可改这个基线），之后间隔逐次翻倍、封顶首间隔的 4 倍（默认 30m → 1h → 每 2h）
+- **check-in 的交付时点**：turn 结束时交付是非交互会话（`-p`）唯一路径；「session 空闲时自动起话」只在交互会话有，且你的两个 prompt 之间每 goal 最多 3 次
+- **check-in 版本门槛**：本体要 v2.1.234+，idle 型要 v2.1.236+，v2.1.246 前 idle 型无上限
 - **换判定模型是全局副作用**：`ANTHROPIC_DEFAULT_HAIKU_MODEL` 在所有用到 small fast model 的地方一起生效（含后台会话摘要），不只 `/goal` 判定
 - **卡死保护**：连续数轮零工具调用、光跟评估器来回空转 → 循环暂停、打印警告、控制权还你（goal 保持挂着），你下一句话之后恢复评估
-- **两种例外**：认证失败只在「CC 自己管凭证」时才清 goal——Desktop / VS Code / cloud 托管凭证的场景不清（宿主自己会恢复访问）；`disableAllHooks=true` 或 managed settings 设了 `allowManagedHooksOnly` 时 `/goal` 整个不可用——它本质是 session 级 prompt-based Stop hook 的壳，跟 hooks 同一套信任规则
+- **两种例外**：认证失败只在「CC 自己管凭证」时才清 goal——Desktop / VS Code / cloud 托管凭证的场景不清（宿主自己会恢复访问）
+- **hook 关闭即禁用**：`disableAllHooks=true` 或 managed settings 设了 `allowManagedHooksOnly` 时 `/goal` 整个不可用——它本质是 session 级 prompt-based Stop hook 的壳，跟 hooks 同一套信任规则
 - 另外：一个 session 同时只挂一个 goal，新设覆盖旧设；`/clear` 开新会话也会把活动 goal 清掉；评估用的 token 记在 small fast model 头上，量级可忽略
 
 **什么时候别用 `/goal`**：凡是「没有可验证终点」的活（「让它更完善」这种开放目标）就别上——评估器判不了 Met，只会一直空转到时间/成本爆炸。它的适用面窄，但用对一次就能省你整晚人工盯。有终点用它，没终点用普通会话+人工验收。
@@ -119,7 +128,7 @@
 | **7 天过期** | recurring 7 天后自动失效（最后 fire 一次再删）；one-shot fire 后自删 | 长期任务到期前 cancel + recreate，或改 Routines/Desktop |
 | **session 生命周期** | task 仅在 CC 跑着且 idle 时 fire，忙则等本轮结束；新会话清空 session-scoped task；关终端 = 停。但官网给了一条活路：**后台化（Backgrounding the session）能把 `/loop` 任务带进无终端的后台 session 继续跑** | 要持久用 Desktop/Routines；本机 tmux 或后台化保 session |
 | **`.claude` 目录符号链接** | task 列表存在项目 `.claude` 目录里；该目录或其中 task 文件是 symlink 时排程直接报错 | 符号链接 `.claude` 的非常规仓库结构提前排查 |
-| **平台差异** | Amazon Bedrock / Claude Platform on AWS / Google Cloud Agent Platform / Microsoft Foundry 上：「prompt 无 interval」退化成固定 10 分钟一跑；裸 `/loop` 只打印 usage，不跑 maintenance 也不读 loop.md。关掉 feature-flag fetching 同样触发 | 云厂商用户按「固定模式」做成本预算；这也是 §⑩ 里 feature-flag 相关故障的另一个面向 |
+| **平台差异** | Amazon Bedrock / Claude Platform on AWS / Google Cloud Agent Platform / Microsoft Foundry 上：「prompt 无 interval」退化成固定 10 分钟一跑；裸 `/loop` 只打印 usage，不跑 maintenance 也不读 loop.md。关掉 feature-flag fetching（功能标志拉取——从远端获取功能开关配置的能力，`/schedule` 等命令依赖它）同样触发 | 云厂商用户按「固定模式」做成本预算；这也是 §⑩ 里功能标志相关故障的另一个面向 |
 | **50 任务/会话上限** | 单会话最多 50 scheduled task | 用 cron 表达式批量表达，别一动作一 task |
 | **Jitter** | recurring 最多迟 30min（更高频的任务取间隔一半）；one-shot 整点/半点最多早 90s；offset 从 task ID 推导、同 task 每次相同 | 要精确避开 `:00`/`:30`，用 `3 9 * * *` 偏移分钟，one-shot 的 90s 提前抖动就不适用了 |
 | **时区与语法** | 所有时间按**本机时区**解释；cron 是标准 5 字段，不支持 `L` `W` `?` 和 `MON` 这类别名，周日是 `0` 或 `7`；日+周同时约束时按 vixie-cron「匹配其一」 | 别把 Linux crontab 扩展语法照搬进来 |
@@ -257,3 +266,7 @@ nightly 健康巡检 `loop.md`：
 - [GitHub issue #67880](https://github.com/anthropics/claude-code/issues/67880)（动态模式插话限制）
 
 > **核实纪律**（2026-07-08 首核，2026-08-27 全量复核）：7 天过期（官网，非部分二手文的 3 天）；`/loop` v2.1.71 落地（changelog）；**ScheduleWakeup 已于 2026-08 在官网 tools-reference 正式命名**（本篇旧版「来自社区源」说法已过时）；`--resume` 不恢复 Background Bash / monitor 任务；`/schedule` 需 claude.ai 订阅登录（API 账号不支持），CLI 建 GitHub trigger 需 v2.1.225+，Owner 关 Routines 后 v2.1.227+ 连命令都隐藏——均以官网为准。
+
+---
+
+✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

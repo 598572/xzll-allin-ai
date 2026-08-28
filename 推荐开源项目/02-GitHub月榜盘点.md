@@ -26,7 +26,7 @@
 | **earendil-works/pi** | 统一 LLM API + agent loop + TUI + CLI 的 Agent 工具箱 | 98.0K | +20.2K | MIT | https://github.com/earendil-works/pi |
 | **usestrix/strix** | 自主渗透测试安全 Agent | 58.6K | +14.4K | Apache-2.0 | https://github.com/usestrix/strix |
 | **stablyai/orca** | 并行 Agent 舰队的“驾驶舱”（ADE），Agent 方向月增第一 | 54.6K | +25.1K | MIT | https://github.com/stablyai/orca |
-| **bojieli/ai-agent-book** | 李博杰开源 Agent 教材：正文 + PDF + 逐章代码 | 42.6K | +22.1K | Apache-2.0 | https://github.com/bojieli/ai-agent-book |
+| **bojieli/ai-agent-book** | 开源 Agent 教材：正文 + PDF + 逐章代码 | 42.6K | +22.1K | Apache-2.0 | https://github.com/bojieli/ai-agent-book |
 | **volcengine/OpenViking** | 自进化“上下文数据库”：Memory / RAG / Skills 三合一 | 33.7K | +6.4K | AGPL-3.0 | https://github.com/volcengine/OpenViking |
 | **zhaoxuya520/reverse-skill** | 逆向 / 授权渗透的 Skill 路由包 | 29.7K | +20.8K | MIT | https://github.com/zhaoxuya520/reverse-skill |
 | **ayghri/i-have-adhd** | 让编码代理结论前置、别铺垫废话的输出 Skill | 24.7K | +14.3K | MIT | https://github.com/ayghri/i-have-adhd |
@@ -154,10 +154,19 @@ cd book && bash build_pdf.sh       # 编译 PDF 版
 npx skills add freestylefly/awesome-gpt-image-2 --global --all --copy
 ```
 
-| 项目 | 为什么值得关注 | 适合谁 | 坑位 |
-|---|---|---|---|
-| **bojieli/ai-agent-book** | 月增 +22.1K 的开源教材（Apache-2.0）：章节正文、编译 PDF、逐章配套代码全部在库里，依赖按章拆分（chN）粒度刚好 | 想系统补 Agent 工程底子的人；纸书读者的电子补充 | 示例按章装 extra 即可，别全量拉依赖 |
-| **freestylefly/awesome-gpt-image-2** | 530+ 案例逆向出来的工业级提示词模板库（MIT），且把套路提炼成了可直接装的 Skills，支持指定 agent 安装 | 做内容生产、电商图、UI 草图的运营与设计 | 模板深度绑定 GPT-Image2 生图链路，换模型要重新校准 |
+### 进阶组合与适用人
+
+| 项目 | 为什么值得关注 | 适合谁 |
+|---|---|---|
+| **bojieli/ai-agent-book** | 月增 +22.1K 的开源教材（Apache-2.0）：章节正文、编译 PDF、逐章配套代码全部在库里，依赖按章拆分（chN）粒度刚好 | 想系统补 Agent 工程底子的人；纸书读者的电子补充 |
+| **freestylefly/awesome-gpt-image-2** | 530+ 案例逆向出来的工业级提示词模板库（MIT），且把套路提炼成了可直接装的 Skills，支持指定 agent 安装 | 做内容生产、电商图、UI 草图的运营与设计 |
+
+### 坑位（资深层）
+
+| 项目 | 注意点 |
+|---|---|
+| **bojieli/ai-agent-book** | 示例按章装 extra 即可，别全量拉依赖 |
+| **freestylefly/awesome-gpt-image-2** | 模板深度绑定 GPT-Image2 生图链路，换模型要重新校准 |
 
 ---
 
@@ -168,6 +177,10 @@ npx skills add freestylefly/awesome-gpt-image-2 --global --all --copy
 3. **上下文工程卷成“数据库”**：`OpenViking` 直接以 Context Database 自居，Memory / RAG / Skills 三合一是明确的信号——省 Token 的小插件正在长大成常驻的基础设施组件。对照五月榜里的 `agentmemory`，同一赛道半年换了一代形态。
 
 ---
+
+![八月 Agent 工具栈六层平台](../assets/agent-toolstack-layers.png)
+
+*图：八月 Agent 工具栈六层平台——执行、内核、驾驶舱、工作台、上下文、纪律，一层一个代表项目、一层一句八月信号。*
 
 ## 一句话收束
 
@@ -183,8 +196,8 @@ npx skills add freestylefly/awesome-gpt-image-2 --global --all --copy
 |---|---|---|---|---|
 | **TencentCloud/TencentDB-Agent-Memory** | 团队级记忆中枢：对话 / 文档 / 代码沉淀成 Chat Memory / Skill / LLM-Wiki / Code-Graph 四类资产 | 24.8K / +15.5K（MIT） | 记忆底座赛道撞上 OpenViking，同类只留一个 | 腾讯云出手，`Chat Memory + Skill` 的团队共享视角是它独一份；个人用 OpenViking 够，团队协作可以看它 |
 | **diegosouzapw/OmniRoute** | 免费 MIT AI 网关：一个端点接 350 家 provider（90+ 免费）、1200+ 模型，自动 fallback + 压缩 | 56.5K / +25.8K（MIT） | 免费路由聚合类，和五月 9router 同类，合规风险自行评估 | 全语言月榜增速最高（比 orca 还高）；免费额度是真香，但“免费聚合”的稳定性和数据流向要自己掂量 |
-| **esengine/DeepSeek-Reasonix** | DeepSeek 原生终端编码代理，围绕 prefix-cache 优化长会话成本（官方披露单日 99.82% 缓存命中，成本从 ~$61 压到 ~$12） | 多源约 16K–35K（MIT，第三方社区项目，非 DeepSeek 官方） | 终端编码代理让位给 openai/codex 官方主流 | 想用 DeepSeek 当主力还心疼 Token 的，这个专门解决“长会话烧钱”；数据来自官方 README 口径 |
-| **can1357/oh-my-pi** | 终端编码 Agent：hash 锚定编辑、LSP、浏览器、子代理，主打“改一行算一行” | ~25K（以仓库为准） | 同上，官方主流更稳 | 和 pi 生态同源的新秀，迭代快但生态浅，尝鲜可以 |
+| **esengine/DeepSeek-Reasonix** | DeepSeek 原生终端编码代理，围绕 prefix-cache（前缀缓存：重复的提示词前缀命中缓存即可省掉重复计算与计费）优化长会话成本（官方披露单日 99.82% 缓存命中，成本从 ~$61 压到 ~$12） | 多源约 16K–35K（MIT，第三方社区项目，非 DeepSeek 官方） | 终端编码代理让位给 openai/codex 官方主流 | 想用 DeepSeek 当主力还心疼 Token 的，这个专门解决“长会话烧钱”；数据口径见 [官方 README](https://github.com/esengine/DeepSeek-Reasonix)，2026-08-27 核验 |
+| **can1357/oh-my-pi** | 终端编码 Agent：hash 锚定编辑（以内容哈希定位待改代码、只重算有改动的位置）、LSP、浏览器、子代理，主打“改一行算一行” | ~25K（以仓库为准） | 同上，官方主流更稳 | 和 pi 生态同源的新秀，迭代快但生态浅，尝鲜可以 |
 
 > 判断依据：TencentDB / OmniRoute / DeepSeek-Reasonix 三条来自 2026-08-27 官网 README 核验；oh-my-pi 星数为多源约数，以仓库为准。
 
@@ -196,8 +209,8 @@ npx skills add freestylefly/awesome-gpt-image-2 --global --all --copy
 
 | 项目 | 一句话定位 | Star / 月增（2026-05） | 当时判词 |
 |---|---|---|---|
-| andrej-karpathy-skills | Karpathy 四条编码铁律塞进 CLAUDE.md | 166.3K / +61.0K | 投入产出比全场第一 |
-| skills（Matt Pocock） | TS 工程技能库（TDD / 调试 / PR 流程） | 115.7K / +61.5K | 当月增速第一，勿一口气全装 |
+| andrej-karpathy-skills | 四条编码铁律塞进 CLAUDE.md 的 skills 集 | 166.3K / +61.0K | 投入产出比全场第一 |
+| skills | TS 工程技能库（TDD / 调试 / PR 流程） | 115.7K / +61.5K | 当月增速第一，勿一口气全装 |
 | Understand-Anything | 代码库扫成可交互知识图谱 | 50.6K / +39.6K | 新人 onboarding / 架构白板 |
 | codegraph | 本地代码导航，Agent 少烧 Token | 38.6K / +37.1K | 工具调用次数近半下降 |
 | CodeWhale | Rust 终端 Agent，宪法治理 | 36.8K / +35.4K | YOLO 模式慎用 |
@@ -207,8 +220,18 @@ npx skills add freestylefly/awesome-gpt-image-2 --global --all --copy
 | MoneyPrinterTurbo | 全自动短视频流水线 | 78.4K / +21.5K | 内容自动化最成熟 |
 | ai-engineering-from-scratch | 503 节 AI 工程系统课 | 27.6K / +21.2K | 补底子，从调 API 到造产品 |
 
-**亲测四件套的沉淀结论**（当时实测，方法仍可用）：`andrej-karpathy-skills` 改一行配置即可见效，“手术式修改”是真的；`codegraph` 在 1619 文件的 IM 项目上把 30 分钟会话的工具调用从 47 次压到 18 次（官方基准 -57% Token / -62% 工具调用）；`Understand-Anything` 约 10 分钟扫出 13 层架构 / 2000+ 节点的可交互图谱；`agentmemory` 以 BM25 + 向量 + 知识图谱 RRF 融合实现跨会话记忆，宣称检索 R@5 达 95.2%。三者互补：codegraph 管 AI 导航、Understand-Anything 给人看全局、agentmemory 解决失忆。
+**亲测四件套的沉淀结论**（当时实测，方法仍可用）：`andrej-karpathy-skills` 改一行配置即可见效，“手术式修改”是真的；`codegraph` 在 1619 文件的 IM 项目上把 30 分钟会话的工具调用从 47 次压到 18 次（官方基准 -57% Token / -62% 工具调用）；`Understand-Anything` 约 10 分钟扫出 13 层架构 / 2000+ 节点的可交互图谱；`agentmemory` 以 BM25 + 向量 + 知识图谱 RRF（Recursive Rank Fusion，多路检索结果加权融合）融合实现跨会话记忆，宣称检索 R@5 达 95.2%（口径见官方 README，2026-08-27 核验）。三者互补：codegraph 管 AI 导航、Understand-Anything 给人看全局、agentmemory 解决失忆。
 
-**当期项目的现状续注（2026-08-27 核实）**：karpathy-skills 已涨至约 207.8K，codegraph 约 68.3K，Understand-Anything 约 80.7K，agentmemory 约 27.6K——四件套全部存活且活跃，结论仍然成立。
+**当期项目的现状续注（2026-08-27 核实）**：karpathy-skills 已涨至约 207.8K，codegraph 约 68.3K，Understand-Anything 约 80.7K，agentmemory 约 27.6K——四件套全部存活且活跃，结论仍然成立（各数口径见官方 README，2026-08-27 核验）。
 
-**当期“未入选”四项的后续**：anthropics 金融行业工具集现约 34.5K；UI-TARS-desktop 现约 38.7K；Datawhale 的 easy-vibe 本次已在 GitHub 查无此仓（疑似更名或下架）；9router 本轮未能定位到公开仓库地址。另：微软 AI 通识课 AI-For-Beginners 八月月增 +14.5K（总 67.2K）依然坚挺，内容偏入门故未进前十。
+**当期“未入选”四项的后续**：anthropics 金融行业工具集现约 34.5K；UI-TARS-desktop 现约 38.7K；easy-vibe 本次已在 GitHub 查无此仓（疑似更名或下架）；9router 本轮未能定位到公开仓库地址。另：微软 AI 通识课 AI-For-Beginners 八月月增 +14.5K（总 67.2K）依然坚挺，内容偏入门故未进前十。
+
+---
+
+## 下期预告
+
+下一期继续盯 9 月榜：驾驶舱层会不会再冒出更多选手、Skills 生态会不会再出垂直爆款、上下文工程会不会从「数据库」卷成「平台」。哪个项目值得进 Top10，欢迎来聊。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

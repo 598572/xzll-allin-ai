@@ -27,7 +27,7 @@
 - **最全功能 + 企业级权限/审计** → `cyanheads/obsidian-mcp-server`（folder 权限、Omnisearch、Docker）
 - **知识图谱语义导航 / 把 Dataview、Bases 当 AI 接口** → `aaronsb/obsidian-mcp-plugin`（graph traversal + dataview/bases 工具组）
 
-> 官方注册表里 MCP 相关新面孔还有一批（2026-08 查目录）：ebullient 的 **Vault as MCP**（vault-as-mcp）、Sébastien Dubois 的 **REST and MCP server**（cli-rest-mcp）、allexcd 的 **MCP Vault Bridge**（mcp-vault-bridge）等——质量参差，装前看仓库活跃度。
+> 官方注册表里 MCP 相关新面孔还有一批（2026-08 查[官方目录](https://community.obsidian.md/plugins/)）：**Vault as MCP**（vault-as-mcp）、**REST and MCP server**（cli-rest-mcp）、**MCP Vault Bridge**（mcp-vault-bridge）等——质量参差，装前看仓库活跃度。
 
 ## ③ MCP 配置示例（照 GitHub README）
 
@@ -124,29 +124,9 @@ HTTP 模式：`MCP_TRANSPORT_TYPE=http OBSIDIAN_API_KEY=... bun run start:http`�
 
 > 图里「RAG 增强层」两条路径的具体落地（模型选择、Ollama 命令、完整实配、排错表）见 [05-RAG深度](./05-RAG深度.md)。
 
-```
-[Obsidian vault 本地 Markdown]
-        │
-        │ ① 插件层（三选一）
-        ├─ Local REST API v5.x         ─→ 内置 MCP @ :27124/mcp（推荐）
-        ├─ aaronsb/obsidian-mcp-plugin ─→ 内置 HTTP MCP @ :3001/mcp（语义图谱）
-        └─ Local REST API + 外挂 bridge ─→ cyanheads（活跃）/ MarkusPfundstein
-                                             （jacksteamdev 已归档，别再选）
-        │
-        │ ② MCP 传输（stdio / Streamable HTTP）
-        │
-[Claude Code / Claude Desktop / OpenCode]
-        │  通过 .mcp.json 或 `claude mcp add` 注册
-        │  拿到 obsidian_* tools：读/写/搜/改 note、tag、frontmatter
-        │
-        │ ③ RAG 增强层（两条路径）
-        ├─ 路径 A：MCP server 自带搜索（cyanheads 支持 BM25 Omnisearch；aaronsb 支持语义搜索）
-        └─ 路径 B：Obsidian 内跑 Smart Connections / Copilot Vault QA
-                  预先 embedding 全 vault → CC 通过 MCP 拉笔记 → 当问答上下文
-        │
-        │ ④ 应用层
-   "总结我上周的会议笔记" / "找出心理学和哲学笔记的关联" / "新建笔记链接我的 Y 想法"
-```
+![Obsidian + MCP + RAG 四层架构：底层 Vault 到 MCP Server 到 CC/OC 工具调用到上层 LLM 问答，右侧是向量化-检索-注入上下文的 RAG 数据流](../assets/obsidian-mcp-rag.png)
+
+*图：vault 变 AI 知识库的四层架构——MCP 让 CC/OC 直读笔记，RAG 让整库可问答。*
 
 **实战最小路径**（适合终端工作流读者）：
 1. Obsidian 升到 ≥1.13.1，装 Local REST API（v5.1.0），复制 key
@@ -188,3 +168,7 @@ HTTP 模式：`MCP_TRANSPORT_TYPE=http OBSIDIAN_API_KEY=... bun run start:http`�
 - [Obsidian 论坛：Agent Client 插件](https://forum.obsidian.md/t/new-plugin-agent-client-bring-claude-code-codex-gemini-cli-inside-obsidian/108448)
 
 > 存疑：Copilot Vault QA 的具体向量库实现官方未点名（疑为 LangChain 本地 VectorStore，issue #1826 暗示 OpenAI 兼容抽象），本文表述为「本地索引库，基于 LangChain 向量抽象」；v4 重写后语义检索由自家本地引擎 Miyo 承担、内部参数仍未公开。Local REST API 内置 MCP 的 tools 清单随版本变（从 OpenAPI spec 动态生成），连上看 `tools/list` 为准，不写死清单。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

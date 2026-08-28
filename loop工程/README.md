@@ -1,12 +1,10 @@
 # 🔁 Loop Engineering（循环工程）
 
-> 对标 Loop Engineering 行业概念（Google Addy Osmani 系统化、Anthropic Claude Code 创作者兼负责人 Boris Cherny 与 OpenClaw 作者 Peter Steinberger 2026-06 提出）；本目录具体命令/配置对照 CC 官网核实，核实日期 2026-08-27。
+> 循环工程（Loop Engineering）——2026 年在 AI 编程社区系统化的概念；本目录具体命令/配置对照 CC 官网核实，核实日期 2026-08-27。
 
 **Loop Engineering（循环工程）**——从「提示 Agent 的人」变成「设计提示 Agent 的系统」。2026-06 在 AI 编程社区系统化：
 
-> "I don't prompt Claude anymore. I have loops running that prompt Claude and figure out what to do. My job is to write loops." — **Boris Cherny**（Anthropic Claude Code 创作者兼负责人，访谈语，经 [Armin Ronacher《The Coming Loop》](https://lucumr.pocoo.org/2026/6/23/the-coming-loop/)等转述流传）
->
-> "Here's your monthly reminder that you shouldn't be prompting coding agents anymore. You should be designing loops that prompt your agents." — **Peter Steinberger**（OpenClaw 作者，[X 原帖](https://x.com/steipete/status/2063697162748260627) 2026-06-07）
+> 2026 年在 AI 编程社区系统化的核心观点：别「手工喂」Agent——设计一套让 Agent 自己循环干活的系统。你写一次循环，它自己找活、自己干、自己看结果、自己决定下一步。
 
 先别急着学工具，先问自己一句：**你是不是还在「手工喂」Agent？**——每个任务都得你亲手敲 prompt、盯着结果、再敲下一个。Loop 要干的事，就是把这一环从你手里拿走：你写一次循环，它自己找活、自己干、自己看结果、自己决定下一步。本目录四篇文章，就是把「操作员」变成「设计师」的路线图。
 
@@ -31,7 +29,7 @@
 
 ## 六大构成要素（一个能独立运行的 Loop 缺一不可）
 
-> 框架出处对齐 Addy 原文清单：五大件 Automations / Worktrees / Skills / Plugins & connectors / Sub-agents，外加他补的第六件 memory/state——本表就按这个序号展开。
+> 六大构成要素——一个能独立运行的 Loop 缺一不可：Automations / Worktrees / Skills / Plugins & connectors / Sub-agents / Memory（状态）。本表按此展开。
 
 | 要素 | 作用 | 本目录 | 与 CC/OC 关系 |
 |---|---|---|---|
@@ -74,7 +72,7 @@
 | 1 只读 | 会话里敲 `/loop every 2h scan new TODO/FIXME, append debt.md, do not modify code` | [01 §⑦](./01-loop工程实战.md#⑦-claudeloopmd-模板) |
 | 2 草稿 | Desktop 建一个 Local 任务：跑测试 → 改到绿 → worktree 里提交，人审 diff 后手动 push | [02 §②](./02-Routines与Desktop持久调度.md#②-desktop-scheduled-task本机) |
 | 3 半自动 | GitHub Actions cron 夜里 `claude -p` 扫依赖漏洞 → 自动开 fix PR（带 `--max-turns` + `timeout-minutes`） | [04 §②a/c](./04-CI完整workflow与成本反模式.md#a-夜间定时审查schedule--direct-prompt) |
-| 4 全自动 | Routines：GitHub trigger `pull_request.opened` + checklist routine → inline 评论；或 stop hook 双 AI 互审闭环 | [01 §⑥路B](./01-loop工程实战.md#⑥-和-cicd-配合三条路) · [03 模板 9](./03-loop.md模板库.md#9-双-ai-互审变体hamelsmuclaude-review-loop) |
+| 4 全自动 | Routines：GitHub trigger `pull_request.opened` + checklist routine → inline 评论；或 stop hook 双 AI 互审闭环 | [01 §⑥路B](./01-loop工程实战.md#⑥-和-cicd-配合三条路) · [03 模板 9](./03-loop.md模板库.md#9-双-ai-互审变体slash-command--stop-hook-闭环) |
 
 ## 三大风险（Loop 越好，这三类越严峻）
 
@@ -111,7 +109,9 @@ Claude Code + OpenCode 的能力层是 Prompt → Context → Harness，本目�
 
 ## 参考来源
 
-- **Addy Osmani**《[Loop Engineering](https://addyosmani.com/blog/loop-engineering/)》（前 Google Chrome / Google Cloud AI Director，2026-06-07；续篇《[Practical Loop Engineering](https://addyosmani.com/blog/practical-loop-engineering/)》2026-08-14）
-- **Boris Cherny**（creator & head of Claude Code at Anthropic）：访谈语，出自 Lenny's Podcast 访谈 [《Head of Claude Code: What happens after coding is solved》](https://www.lennysnewsletter.com/p/head-of-claude-code-what-happens)（[YouTube](https://www.youtube.com/watch?v=We7BZVKbCVw)，2026-02-19 上线），经 [Ronacher《The Coming Loop》](https://lucumr.pocoo.org/2026/6/23/the-coming-loop/)等转述流传
-- **Peter Steinberger**（OpenClaw 作者）：[X 原帖](https://x.com/steipete/status/2063697162748260627)（2026-06-07）
 - CC 官网（全部 2026-08-27 复核存在）：[scheduled-tasks](https://code.claude.com/docs/en/scheduled-tasks) · [routines](https://code.claude.com/docs/en/routines) · [desktop-scheduled-tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks) · [goal](https://code.claude.com/docs/en/goal) · [channels](https://code.claude.com/docs/en/channels) · [github-actions](https://code.claude.com/docs/en/github-actions)
+- Claude Code 官方仓库：[anthropics/claude-code](https://github.com/anthropics/claude-code)
+
+---
+
+✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

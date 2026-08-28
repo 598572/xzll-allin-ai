@@ -4,7 +4,7 @@
 >
 > ← 回 [02-组件总览](./02-组件总览.md) | 完整命令见 [12-命令速查表](./12-命令速查表.md)
 >
-> 对照 [code.claude.com/docs/zh-CN/agents](https://code.claude.com/docs/zh-CN/agents)（+ [`/agent-teams`](https://code.claude.com/docs/zh-CN/agent-teams)、[`/worktrees`](https://code.claude.com/docs/zh-CN/worktrees)）核实，**2026-08-27**。CC 版本以官方为准。
+> 对照 [code.claude.com/docs/zh-CN/agents](https://code.claude.com/docs/zh-CN/agents)（+ [`/agent-teams`](https://code.claude.com/docs/zh-CN/agent-teams)、[`/worktrees`](https://code.claude.com/docs/zh-CN/worktrees)）核实，核实日期 **2026-08-27**。CC 版本以官方为准。
 
 **① 一句话**：Subagent 是「你这次会话里派出去干活的分身」——它在独立的上下文里跑一个子任务（比如「搜遍代码库找所有用到 X 的地方」），干完只把结论汇报回来，不污染你主对话。
 
@@ -82,7 +82,7 @@ skills: [my-backend-check]  # 可选：启动时预载哪些 skill 全文进上�
 
 > Subagent 只是 CC「并行运行代理」的四种方式之一。选错了方式，协调成本和 token 消耗差一个量级。
 >
-> 逐字对照 [agents 官网](https://code.claude.com/docs/zh-CN/agents)「选择一种方法」节，2026-07-08。
+> 逐字对照 [agents 官网](https://code.claude.com/docs/zh-CN/agents)「选择一种方法」节（本节 2026-07-08 核实）。
 
 | 方式 | 它是什么 | 何时用 |
 |---|---|---|
@@ -95,7 +95,7 @@ skills: [my-backend-check]  # 可选：启动时预载哪些 skill 全文进上�
 
 ### 选择三问（决策框架）
 
-> 逐字对照官网「选择一种方法」节，2026-07-08。三个问题决定了该用哪种方式。
+> 逐字对照官网「选择一种方法」节（本节 2026-07-08 核实）。三个问题决定了该用哪种方式。
 
 **问 1 —— 谁来协调工作？**
 
@@ -121,7 +121,7 @@ skills: [my-backend-check]  # 可选：启动时预载哪些 skill 全文进上�
 
 ### 易混命令区分（一图看清）
 
-> 逐字对照官网「检查运行中的工作」节，2026-07-08。`/agents` 与 `claude agents` 是最易混的点。
+> 逐字对照官网「检查运行中的工作」节（本节 2026-07-08 核实）。`/agents` 与 `claude agents` 是最易混的点。
 
 | 命令 | 作用 | 官网原文要点 |
 |---|---|---|
@@ -135,7 +135,7 @@ skills: [my-backend-check]  # 可选：启动时预载哪些 skill 全文进上�
 
 ### Subagent vs Agent team 对比
 
-> 逐字对照 [`/agent-teams`](https://code.claude.com/docs/zh-CN/agent-teams) 官网，2026-07-08。
+> 逐字对照 [`/agent-teams`](https://code.claude.com/docs/zh-CN/agent-teams) 官网（本节 2026-07-08 核实）。
 
 | 维度 | 子代理 Subagent | 代理团队 Agent team |
 |---|---|---|
@@ -148,7 +148,7 @@ skills: [my-backend-check]  # 可选：启动时预载哪些 skill 全文进上�
 
 ### worktree 自动隔离、分叉子代理、baseRef
 
-> 逐字对照 [agents](https://code.claude.com/docs/zh-CN/agents) + [`/worktrees`](https://code.claude.com/docs/zh-CN/worktrees) 官网，2026-07-08。
+> 逐字对照 [agents](https://code.claude.com/docs/zh-CN/agents) + [`/worktrees`](https://code.claude.com/docs/zh-CN/worktrees) 官网（本节 2026-07-08 核实）。
 
 - **worktree 自动隔离**：「Worktrees 为每个会话提供单独的 git 检出，因此并行会话永远不会编辑相同的文件。」**代理视图会自动把每个分派的会话移到自己的 worktree 里**，你生成的子代理也可以各自获得一个。
 - **分叉子代理（forked subagent）**：继承你**完整对话上下文**（而非从头开始）的子代理——它是「生成子代理的一种方式，不是一个单独的界面」。
@@ -159,7 +159,7 @@ skills: [my-backend-check]  # 可选：启动时预载哪些 skill 全文进上�
 
 ### Agent Teams（实验功能）
 
-> 逐字对照 [`/agent-teams`](https://code.claude.com/docs/zh-CN/agent-teams) 官网，2026-07-08。
+> 逐字对照 [`/agent-teams`](https://code.claude.com/docs/zh-CN/agent-teams) 官网（本节 2026-07-08 核实）。
 
 - **默认禁用**：在 `settings.json` 的 `env` 或环境变量里加 `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` 才启用；没这个变量，会话启动时不设任何团队、不写团队目录、Claude 也不生成或提议队友。
 
@@ -171,7 +171,7 @@ skills: [my-backend-check]  # 可选：启动时预载哪些 skill 全文进上�
 }
 ```
 
-- **当前版本 v2.1.178**：设了上述变量后，生成队友不再需要单独的设置步骤，会话退出时自动清理。**此前的 `TeamCreate`/`TeamDelete` 工具现已不存在**；`Agent` 工具上的 `team_name` 入参被接受但被忽略。
+- **当前版本 v2.1.178**（版本号以官方当前为准）：设了上述变量后，生成队友不再需要单独的设置步骤，会话退出时自动清理。**此前的 `TeamCreate`/`TeamDelete` 工具现已不存在**；`Agent` 工具上的 `team_name` 入参被接受但被忽略。
 - 暂不深入 Agent Teams 实战，留作读者按需探索。
 
 **⑤ 踩坑 / 注意**：
@@ -185,3 +185,7 @@ skills: [my-backend-check]  # 可选：启动时预载哪些 skill 全文进上�
 > **最佳实践**：按「分工」理解 subagent，而不是「神奇按钮」。简单独立任务用普通 Subagent；项目专用角色（红队审查、跨章一致性检查）写成 `.claude/agents/*.md`。
 >
 > 自定义 subagent 的 frontmatter 字段、工具白名单、与 Skills 的协作模式见 [`12-命令速查表.md` 第 8 节](./12-命令速查表.md#8-subagent子代理委派)。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

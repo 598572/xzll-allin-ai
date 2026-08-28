@@ -6,7 +6,9 @@
 
 [agent开发/04](../agent开发/04-RAG工程大章.md) 把 RAG 讲到了工程决定点：切片按什么边界、检索单路还是混合、评测闭环怎么建——demo 到生产的距离，全藏在这三件事里。那篇刻意不绑框架，每个决定点都配了手造对应物。这一篇反过来：看 LangChain 把五件套各自做成了什么组件，每个组件替你干了什么、没替你干什么。
 
-结论先给：五组件与手造版概念完全同构，学过手造版，这一篇就是认脸。认完你会发现，框架替掉的是脏活——格式解析、递归切分、不同向量库的 API 差异；替不掉的是决定——切片策略、混合检索、评测闭环。
+没读过那篇也不影响往下读——手造五件套一句话各领走：读文档，自己给每种格式写解析；切片，自己写「按段切、超长再递归」的函数；嵌入，给模型 API 包一层 embed 函数；入库，直接调 Chroma 这类向量库的客户端；检索，自己封一个 search(query)。记住这五个动作，下面看框架把它们各自做成了什么。
+
+结论先给：五组件与手造版概念完全同构，手造过就是认脸，没手造过就当这五个名词的初次点名。认完你会发现，框架替掉的是脏活——格式解析、递归切分、不同向量库的 API 差异；替不掉的是决定——切片策略、混合检索、评测闭环。
 
 ## 核心论点
 
@@ -20,7 +22,8 @@
 | vector stores | 入库与相似搜索 | 直接调具体向量库客户端 |
 | retrievers | 统一检索接口 | 自己封装 search(query) |
 
-- **五组件与手造版一一对应**：document loaders（读文档）/ text splitters（切片）/ embeddings（向量化）/ vector stores（入库）/ retrievers（检索）——概念完全同构，学过手造版这里就是认脸。
+对照表之外，四条先记住：
+
 - **RecursiveCharacterTextSplitter 的参数直觉**：chunk_size 与 chunk_overlap 怎么定，默认值适合什么场景——但切片策略的决定点依然在你（框架给了刀，怎么切是你的事）。
 - **retriever 是关键抽象**：统一接口返回文档列表，后面不管换向量库还是加混合检索，下游代码不动。
 - **框架替不了的三件事**：切片策略选择、混合检索与重排、评测闭环——照常按 agent开发/04 的方法做，框架只是实现载体。
@@ -68,8 +71,8 @@ all_splits = text_splitter.split_documents(docs)
 
 | 参数 | 怎么理解 | 常见取法 |
 |---|---|---|
-| `chunk_size` | 每块目标长度，默认按字符数 | 官方教程用 1000；小文档做实验 100 也够 |
-| `chunk_overlap` | 相邻块重叠长度，防句子被拦腰切断 | 教程用 200，约两成；设 0 则完全不重叠 |
+| `chunk_size` | 每块目标长度，默认按字符数 | 经典教程用 1000；小文档做实验 100 也够 |
+| `chunk_overlap` | 相邻块重叠长度，防句子被拦腰切断 | 经典教程用 200，约两成；设 0 则完全不重叠 |
 | `add_start_index=True` | 把块在原文中的起始偏移写进 metadata 的 start_index | 要溯源“这段出自原文哪里”时开 |
 | `from_tiktoken_encoder` | 长度改按 token 数算而非字符数 | 按 token 计费或限长时用，如 `CharacterTextSplitter.from_tiktoken_encoder(encoding_name="cl100k_base", chunk_size=100, chunk_overlap=0)` |
 
@@ -87,11 +90,11 @@ all_splits = text_splitter.split_documents(docs)
 from langchain_openai import OpenAIEmbeddings
 
 embeddings_model = OpenAIEmbeddings(model="text-embedding-3-large")
-vectors = embeddings_model.embed_documents(["a", "b", "c", "d", "e"])  # 形状 (5, 1536)
+vectors = embeddings_model.embed_documents(["a", "b", "c", "d", "e"])  # 形状 (5, 3072)
 query_embedding = embeddings_model.embed_query("单个查询")             # 单条向量
 ```
 
-**怎么验证**：看返回形状——条数对得上，维度对得上（1536 是 text-embedding-3-large 的维度）。另外记一句老话：换嵌入模型等于全库重嵌，选型想清楚再动手。
+**怎么验证**：看返回形状——条数对得上，维度对得上（3072 是 text-embedding-3-large 的维度）。另外记一句老话：换嵌入模型等于全库重嵌，选型想清楚再动手。
 
 官方文档：[concepts/embedding_models](https://python.langchain.com/docs/concepts/embedding_models/)。
 
@@ -118,12 +121,20 @@ vector_store.delete(ids=["doc1"])                                # 按 id 删
 
 ## retrievers：换库不动下游的关键抽象
 
-**为什么**：五件套里最值钱的抽象。它只约定一件事：输入一个 query 字符串，输出一串 Document。就这一个约定，下游生成代码再也不关心检索背后是哪家向量库、单路还是混合——这就是“换向量库、加混合检索，下游代码不动”的落点。它还是个 runnable，invoke/batch/stream 统一接口白送（03 篇 LCEL 讲过这套接口的用处）。
+**为什么**：五件套里最值钱的抽象。它只约定一件事：输入一个 query 字符串，输出一串 Document。就这一个约定，下游代码再也不关心检索背后是哪家向量库、单路还是混合——这就是“换向量库、加混合检索，下游代码不动”的落点。它还是个 runnable——LCEL（LangChain Expression Language，把组件用竖线拼成链的那套语法，03 篇的主角）拼出来的东西统称 runnable，天生自带 invoke / batch / stream 三个统一方法，retriever 白拿这套接口。
 
-**怎么做**：向量库一步转 retriever：`vectorstore.as_retriever()`，然后 `retriever.invoke(query)`。要调参就透传：`as_retriever(search_type="mmr", search_kwargs={"k": 1, "fetch_k": 5})`——先取 fetch_k 个候选，再按多样性挑出 k 个。要自己造，实现 `_get_relevant_documents(query: str)` 就是一个自定义 retriever。要混合检索，EnsembleRetriever 把 BM25 与向量两路按权重融合，底层用 Reciprocal Rank Fusion：
+**怎么做**：向量库一步转 retriever：`vectorstore.as_retriever()`，然后 `retriever.invoke(query)`。
+
+想换挑法就透传参数：`as_retriever(search_type="mmr", search_kwargs={"k": 1, "fetch_k": 5})`。mmr（Maximal Marginal Relevance，最大边际相关性）：先取 fetch_k 个候选，再在「相关」和「互相不像」之间权衡着挑出 k 个，免得四条结果说的都是同一件事。
+
+要自己造，实现 `_get_relevant_documents(query: str)` 就是一个自定义 retriever。要混合检索，EnsembleRetriever 把 BM25（按关键词匹配打分的老牌检索算法）与向量两路按权重融合，底层用 Reciprocal Rank Fusion（倒数排名融合：两路各自排序，按排名的倒数加权合成一个总排序）：
 
 ```python
+from langchain_community.retrievers import BM25Retriever
 from langchain.retrievers import EnsembleRetriever
+
+bm25_retriever = BM25Retriever.from_documents(all_splits)  # 关键词路：接着上文切好的 all_splits 构造
+vector_store_retriever = vector_store.as_retriever()       # 向量路：就是前一步的向量库转 retriever
 
 retriever = EnsembleRetriever(
     retrievers=[bm25_retriever, vector_store_retriever], weights=[0.5, 0.5]
@@ -132,7 +143,7 @@ retriever = EnsembleRetriever(
 
 **怎么验证**：`retriever.invoke(query)` 返回列表、元素带 page_content 和 metadata；再把底层从单路向量换成 EnsembleRetriever，下游一行不改——抽象就算立住了。
 
-进阶一步：官方教程还有 query analysis——先让模型把用户问题改写成检索 query 加过滤条件（`llm.with_structured_output(Search)`），再带着 filter 去查。口子框架留了，改写策略还是你的（[concepts/retrievers](https://python.langchain.com/docs/concepts/retrievers/)）。
+进阶一步：官方文档里还有 query analysis——先让模型把用户问题改写成检索 query 加过滤条件（`llm.with_structured_output(Search)`），再带着 filter 去查。口子框架留了，改写策略还是你的（[concepts/retrievers](https://python.langchain.com/docs/concepts/retrievers/)）。
 
 ## 完整最小 RAG：六步一条龙
 
@@ -140,17 +151,17 @@ retriever = EnsembleRetriever(
 
 图解：loaders 到 vectorstores 离线建库一次写入，retrievers 与 generate 每次在线问答；框架替掉的是格式解析、递归切分、各家 API 差异这些脏活，替不掉的是切片策略、混合检索、评测闭环三个决定。
 
-load → split → embed → store → retrieve → generate。前三步离线建库，后三步在线问答；官方教程用 LangGraph 把后三步串起来（编排的来龙去脉见下一篇，这里只看组件怎么咬合）：
+load → split → embed → store → retrieve → generate。前三步离线建库，后三步在线问答；下面这份 demo 沿用 v0.3 代际经典教程的 LangGraph 串法——现行官方教程已改走 Deep Agents 路线（create_deep_agent 编排加检索工具），但要看清六步组件怎么咬合，这段编排仍是最短的路径（编排的来龙去脉见下一篇）：
 
 ```python
 # pip install -U langchain langchain-openai langchain-community langchain-text-splitters langgraph beautifulsoup4
 # 运行前设置 OPENAI_API_KEY 环境变量
 from typing import TypedDict
 
-from langchain import hub
 from langchain.chat_models import init_chat_model
 from langchain_community.document_loaders import WebBaseLoader
-from langchain_core.documents import Document  # 该导入路径以官方文档为准
+from langchain_core.documents import Document
+from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -172,9 +183,12 @@ vector_store = InMemoryVectorStore(embeddings)
 document_ids = vector_store.add_documents(documents=all_splits)  # 返回每块的 UUID
 print(f"切出 {len(all_splits)} 块，入库 {len(document_ids)} 条")
 
-# 提示词与模型：提示词直接拉官方现成的，模型任选一家 chat 模型
-prompt = hub.pull("rlm/rag-prompt")
-llm = init_chat_model("gpt-4o-mini", model_provider="openai")  # 签名以官方文档为准
+# 提示词与模型：提示词用本地内联模板（带 {context} / {question} 两个变量槽位），模型任选一家 chat 模型
+prompt = ChatPromptTemplate([
+    ("system", "你是文档问答助手。仅依据给定的上下文回答，上下文里没有的信息就如实说明。"),
+    ("user", "上下文：\n{context}\n\n问题：{question}"),
+])
+llm = init_chat_model("gpt-4o-mini", model_provider="openai")
 
 # 5) Retrieve + 6) Generate：两个节点，LangGraph 串成一条链
 class State(TypedDict):
@@ -199,6 +213,10 @@ graph = graph_builder.compile()
 result = graph.invoke({"question": "什么是 Retriever？输入输出是什么？"})
 print(result["answer"])
 ```
+
+一处黑盒先拆掉。上面的 prompt 是本地内联模板：一条 system 定规则、一条 user 带 `{context}` 与 `{question}` 两个变量槽位——generate 里喂的那两个键，正是对它来的。
+
+建图三行也别慌：add_sequence 负责「链上的先后」，add_edge(START, "retrieve") 只负责「告诉图从哪个节点进场」；retrieve 和 generate 各自返回只带一个字段的 dict，图会把它并进 State（怎么并——覆盖还是追加——下一篇细讲）。这等价于 add_node 加 add_edge 的分步写法，下一篇两种都会见到。
 
 预期效果：终端先打印切块数与入库数（两数相等），再打印一段基于该页面内容作答的回答；检索步不传 k，默认取回 4 块。换个问题重跑 `graph.invoke` 即可，建库部分不用再来一遍。想看中间过程，把 invoke 换成 `graph.stream(..., stream_mode="updates")` 就能逐节点打印更新。
 

@@ -81,3 +81,7 @@ claude --plugin-dir ./.claude/plugins/my-plugin --debug
 > **最佳实践**：Plugin 是 Skills/Commands/Hooks/MCP/LSP/bin/settings 的**超集**（`Plugin = manifest + runtime resources + 文档`）。单一职责（每个 Plugin 专注一个领域）、清晰 README、版本用 SemVer、最小依赖、不硬编码密钥。
 >
 > 插件市场、社区市场、LSP 代码智能插件（pyright-lsp、gopls-lsp 等让 CC 实时看类型错误）见 [`12-命令速查表.md` 第 10 节](./12-命令速查表.md#10-plugins插件)。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。

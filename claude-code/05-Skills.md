@@ -57,6 +57,10 @@ description: 检查当前未提交的改动并标出风险。用户问「我改�
 | `metadata` | 否 | 自由 YAML 键值对，给自家工具链读的（目录字段、entitlement 等），CC 本身不看 |
 | `license` / `compatibility` | 否 | Agent Skills 标准字段；CC 收下但不处理（compatibility 最长 500 字符） |
 
+![图：Skill 渐进式披露三层——YAML 元数据常驻内存供模型预览，Markdown Body 激活时加载，scripts/templates 按需读取](../assets/skill-progressive-disclosure.png)
+
+*图：渐进式披露三层阶梯——从常驻元数据到按需读取的脚本资产，越往下越省上下文。*
+
 **⑤ Skill vs Command 怎么选**：
 
 | 维度 | Commands | Skills |
@@ -68,7 +72,7 @@ description: 检查当前未提交的改动并标出风险。用户问「我改�
 
 **⑥ 捆绑 skills 清单**（官网点名的内置 skill）
 
-> 逐字对照 [skills 官网](https://code.claude.com/docs/zh-CN/skills)「捆绑 skills」节，2026-07-08。
+> 逐字对照 [skills 官网](https://code.claude.com/docs/zh-CN/skills)「捆绑 skills」节（本节 2026-07-08 核实）。
 >
 > 官网原文：「Claude Code 包括一组捆绑 skills，在每个会话中都可用，除非通过 `disableBundledSkills` 设置禁用。」捆绑 skill 是**基于提示**的（给 Claude 详细说明让它编排工具），不同于内置命令直接执行固定逻辑；命令参考里在「目的」列标 **Skill**。
 
@@ -88,7 +92,7 @@ description: 检查当前未提交的改动并标出风险。用户问「我改�
 
 **⑦ 调用控制：谁能调这个 skill（四象限）**
 
-> 逐字对照 [skills/configuring-skills](https://code.claude.com/docs/zh-CN/skills/configuring-skills)「控制谁调用 skill」节，2026-07-08。两个 frontmatter 字段组合出可见/可调性。
+> 逐字对照 [skills/configuring-skills](https://code.claude.com/docs/zh-CN/skills/configuring-skills)「控制谁调用 skill」节（本节 2026-07-08 核实）。两个 frontmatter 字段组合出可见/可调性。
 
 | Frontmatter 设置 | 你能调吗 | Claude 能自动调吗 | 何时进上下文 | 适用场景 |
 |---|---|---|---|---|
@@ -101,7 +105,7 @@ description: 检查当前未提交的改动并标出风险。用户问「我改�
 
 **⑧ `skillOverrides`：在 settings 层控可见性（不动 SKILL.md）**
 
-> 逐字对照官网「从设置覆盖 skill 可见性」节，2026-07-08。用于不想改 SKILL.md 的场景（共享仓库里检入的 skill、MCP server 提供的 skill）。
+> 逐字对照官网「从设置覆盖 skill 可见性」节（本节 2026-07-08 核实）。用于不想改 SKILL.md 的场景（共享仓库里检入的 skill、MCP server 提供的 skill）。
 
 | 值 | 列给 Claude | 在 `/` 菜单 |
 |---|---|---|
@@ -124,7 +128,7 @@ description: 检查当前未提交的改动并标出风险。用户问「我改�
 
 **⑨ 用权限规则控 Skill**
 
-> 逐字对照官网「限制 Claude 的 skill 访问」「为 skill 预先批准工具」节，2026-07-08。
+> 逐字对照官网「限制 Claude 的 skill 访问」「为 skill 预先批准工具」节（本节 2026-07-08 核实）。
 
 | 权限规则 | 作用 |
 |---|---|
@@ -138,7 +142,7 @@ description: 检查当前未提交的改动并标出风险。用户问「我改�
 
 **⑩ 描述预算：skill 列表怎么挤进上下文**
 
-> 逐字对照官网「Skill 描述被截断」节，2026-07-08。
+> 逐字对照官网「Skill 描述被截断」节（本节 2026-07-08 核实）。
 
 - **预算按模型上下文窗口的 1% 伸缩**：skill 多了，描述被缩短以适应字符预算；**所有 skill 名称始终保留**。
 - **溢出时优先删调用最少的 skill 的描述**——你常用的 skill 保留完整文本。
@@ -156,14 +160,14 @@ description: 检查当前未提交的改动并标出风险。用户问「我改�
 
 **⑪ 多 skill 堆叠（v2.1.199+）**
 
-> 逐字对照官网「将参数传递给 skills」节末，2026-07-08。
+> 逐字对照官网「将参数传递给 skills」节末（本节 2026-07-08 核实）。
 
 - 一条消息开头可堆叠多个 skill：`/code-review /fix-issue 123` 会**同时加载两个 skill**，把尾部文本 `123` 作为 `$ARGUMENTS` 传给每个 skill。
 - **v2.1.199 之前**：只加载第一个 skill，把 `/fix-issue 123` 当字面参数文本传给它。
 
 **⑫ 自动压缩后重附加**
 
-> 逐字对照官网「自动压缩」节，2026-07-08。压缩总结时 skill 不会全丢。
+> 逐字对照官网「自动压缩」节（本节 2026-07-08 核实）。压缩总结时 skill 不会全丢。
 
 - 自动压缩在 token 预算内**转发已调用的 skills**：总结后重新附加每个 skill 的**最近一次调用，保留前 5000 token**。
 - **重附加的 skills 共享 25000 token 总预算**；从最近调用的 skill 开始填，旧 skill 可能在压缩后被完全删除。
@@ -171,7 +175,7 @@ description: 检查当前未提交的改动并标出风险。用户问「我改�
 
 **⑬ `disableSkillShellExecution`：禁掉动态 `!`cmd`` 注入**
 
-> 逐字对照官网「注入动态上下文」节，2026-07-08。
+> 逐字对照官网「注入动态上下文」节（本节 2026-07-08 核实）。
 
 - 在 settings 设 `"disableSkillShellExecution": true` 后，每条动态命令被替换成 `[shell command execution disabled by policy]` 而非执行。
 - **范围**：禁的是来自用户、项目、插件或其他目录源的 skills 与自定义命令。
@@ -192,3 +196,7 @@ description: 检查当前未提交的改动并标出风险。用户问「我改�
 > **最佳实践**：渐进式披露三层——YAML 元数据常驻内存（极小）→ Markdown Body 激活时加载 → scripts/templates 按需读取。脚本输出用标准 JSON（`{ "success": true, "data": {...} }`），方便 Claude 解析。
 >
 > Skills 是 CC 工程化沉淀的核心机制。frontmatter 字段、动态上下文注入（`` !`cmd` ``）、目录结构见 [`12-命令速查表.md` 第 9 节](./12-命令速查表.md#9-skills可复用工作流)。
+
+---
+
+> ✍️ **写在最后**：我是蝎子莱莱爱打怪，8 年+ 资深全栈开发（AI、Flutter、Java、运维、数据库）。本文所属系列与我的新书**《驾驭存量项目：Claude Code + OpenCode 实现 AI 全链路开发》**（清华大学出版社签约，编写中——出版后这里会更新对应章节导读）一脉相承。同时在维护开源即时通讯项目 **XZLL-IM**（实战拆解见[掘金专栏 · 万字拆解分布式 IM 架构](https://juejin.cn/post/7648926496766296114)）。公众号「蝎子莱莱爱打怪」、[掘金主页](https://juejin.cn/user/1239904847403927/posts)，欢迎来聊。
