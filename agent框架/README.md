@@ -4,18 +4,18 @@
 
 [agent开发](../agent开发/) 教你**不绑框架亲手造**一个真 Agent——造过一遍的人再看框架，看的是「它替我做了什么、藏了什么」。本目录正面回答后者：LangChain 与 LangGraph 的当代架构怎么用、每个概念对应手造时的哪一块、哪些坑官方文档没写。
 
-| 篇目 | 一句话 |
-|---|---|
-| [01 LangChain 全景与生态](./01-LangChain全景与生态.md) | 1.0 时代的分层架构：core / partner packages / community |
-| [02 模型接入与提示词模板](./02-模型接入与提示词模板.md) | init_chat_model 一行换百模，模板与结构化输出 |
-| [03 工具调用与 LCEL 链](./03-工具调用与LCEL链.md) | @tool 声明工具，LCEL 管道把组件串成链 |
-| [04 RAG 全家桶实战](./04-RAG全家桶实战.md) | loaders → splitters → embeddings → vectorstores → retrievers |
-| [05 从 AgentExecutor 到 LangGraph](./05-从AgentExecutor到LangGraph.md) | 传统 Agent 的写法与局限，为什么社区转向图编排 |
-| [06 LangGraph 核心概念](./06-LangGraph核心概念.md) | StateGraph：状态 / 节点 / 边 / 条件边 / Checkpointer |
-| [07 用 LangGraph 造 Agent](./07-用LangGraph造Agent.md) | prebuilt 的 create_react_agent 与手搓图版工具循环 |
-| [08 多 Agent 编排](./08-多Agent编排.md) | supervisor / swarm / handoff / 子图四种拓扑 |
-| [09 持久化与人机协同](./09-持久化与人机协同.md) | Checkpointer 断点续跑，interrupt 卡点问人 |
-| [10 Agentic RAG 与部署](./10-Agentic-RAG与部署.md) | 让 Agent 决定何时检索 + LangSmith 可观测 + 上线路径 |
+| 篇目 | 一句话 | 难度 |
+|---|---|---|
+| [01 LangChain 全景与生态](./01-LangChain全景与生态.md) | 1.0 时代的分层架构：core / partner packages / community | 入门 |
+| [02 模型接入与提示词模板](./02-模型接入与提示词模板.md) | init_chat_model 一行换百模，模板与结构化输出 | 上手 |
+| [03 工具调用与 LCEL 链](./03-工具调用与LCEL链.md) | @tool 声明工具，LCEL 管道把组件串成链 | 上手 |
+| [04 RAG 全家桶实战](./04-RAG全家桶实战.md) | loaders → splitters → embeddings → vectorstores → retrievers | 进阶 |
+| [05 从 AgentExecutor 到 LangGraph](./05-从AgentExecutor到LangGraph.md) | 传统 Agent 的写法与局限，为什么社区转向图编排 | 上手 |
+| [06 LangGraph 核心概念](./06-LangGraph核心概念.md) | StateGraph：状态 / 节点 / 边 / 条件边 / Checkpointer | 上手 |
+| [07 用 LangGraph 造 Agent](./07-用LangGraph造Agent.md) | prebuilt 的 create_react_agent 与手搓图版工具循环 | 上手 |
+| [08 多 Agent 编排](./08-多Agent编排.md) | supervisor / swarm / handoff / 子图四种拓扑 | 进阶 |
+| [09 持久化与人机协同](./09-持久化与人机协同.md) | Checkpointer 断点续跑，interrupt 卡点问人 | 进阶 |
+| [10 Agentic RAG 与部署](./10-Agentic-RAG与部署.md) | 让 Agent 决定何时检索 + LangSmith 可观测 + 上线路径 | 进阶 |
 
 **学习路径**：没用过框架的按 01 → 顺序读；直接想上图编排的从 05 过渡进 06；只关心 RAG 的看 04（组件全家桶）与 10（Agentic RAG）。
 

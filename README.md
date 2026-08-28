@@ -52,6 +52,22 @@ irm https://claude.ai/install.ps1 | iex
 
 </div>
 
+## 🧭 按身份选路线
+
+不知道从哪下手？先对号入座——不同身份，第一站不同：
+
+| 你是谁 | 先解决什么问题 | 从这里进 |
+|---|---|---|
+| 🆕 **刚接触 AI 编程工具** | 装一个能用的，跑通第一个任务 | [Claude Code 安装与配置](./claude-code/01-安装与配置.md) → [组件总览](./claude-code/02-组件总览.md) |
+| 💻 **已在用 Claude Code** | 想更高效、少踩坑、多模型/国产模型 | [设置与权限](./claude-code/14-设置与权限.md) · [命令速查](./claude-code/12-命令速查表.md) · [Skills 精选](./claude-code/13-Skills与MCP精选.md) |
+| 🔓 **想脱离闭源，自托管** | 开源替代 + 从 CC 平滑迁移 | [OpenCode 目录](./opencode/) → [从 CC 迁移](./opencode/11-从CC迁移.md) |
+| 👥 **团队负责人 / 想建规范** | 权限、沙箱、事件门禁、CI 自动化 | [设置与权限](./claude-code/14-设置与权限.md) · [Hooks](./claude-code/07-Hooks.md) · [非交互 CI](./claude-code/10-非交互CI.md) |
+| 🏗️ **想亲手造 Agent** | 不满足于「用」，想懂原理 | [Agent 开发目录](./agent开发/) → [00 全景总纲](./agent开发/00-Agent全景总纲.md) |
+| 🧠 **想管好知识库 + RAG** | 本地笔记 + 让 AI 可问答 | [Obsidian 目录](./obsidian/) → [MCP+RAG 知识库](./obsidian/03-MCP与RAG知识库.md) |
+| 🦙 **想本地跑模型** | 数据不出内网、断网照常干活 | [本地模型目录](./本地模型/) → [为什么要本地化](./本地模型/01-为什么要本地化.md) |
+
+> 上方的「工具选型决策树」从「你想干嘛」出发一图定工具；这张表从「你是谁」出发直达入口——一张图管选型，一张表管入门。
+
 ## 💎 这里和官网的区别
 
 官网教你「怎么装」，这里还告诉你「怎么选、别踩什么坑」：
@@ -116,6 +132,29 @@ irm https://claude.ai/install.ps1 | iex
 ## 📖 质量红线
 
 每条命令 / 参数 / 配置字段 / 文件路径**对照官方文档核实并标注核实日期**。工具更新较快，本仓库尽量跟随，但**以官方文档为最终权威**。
+
+## 🛠️ 环境要求总览
+
+想跑哪一个，先看它对系统 / 账号的要求——一眼决定要不要装：
+
+| 工具 | 系统 | 装什么 | 要什么账号 |
+|---|---|---|---|
+| **Claude Code** | macOS / Linux / WSL / Windows | 原生二进制（无需 Node），一条命令装 | Claude 账号登录一次 |
+| **OpenCode** | macOS / Linux / Windows | npm 包 + Node 18+ | 各家模型 API key（可选本地模型） |
+| **Codex** | macOS / Windows / Linux | 桌面应用 或 CLI | OpenAI 账号 |
+| **Obsidian** | macOS / Windows / Linux / 移动端 | 本体免费安装 | 无（纯本地） |
+| **Ollama / vLLM** | macOS / Linux / Windows | 各自安装包 | 无（模型本地跑，需 GPU 选配） |
+
+> 每篇正文都有对应安装篇（如 [Claude Code 安装](./claude-code/01-安装与配置.md)），这里是「要不要装」的快速判断，详细步骤以正文为准。
+
+## 📊 仓库规模
+
+| 指标 | 数值 |
+|---|---|
+| 正文篇目 | **82 篇** |
+| 手绘配图 | **70 张**（drawio 源码 70 个，可改可重导） |
+| 覆盖工具 | 11 个目录：CC / OC / Codex / Hermes / OpenClaw / Obsidian / Loop / Prompt / 本地模型 / Agent 开发 / Agent 框架 |
+| 官方核实 | 每篇头部标注核实日期，以官方文档为最终权威 |
 
 ## 关于作者
 
