@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="hermes-learning-loop-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="Hermes 闭环学习：任务 → 技能 → 审批 → 复用" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="380" y="20" width="840" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 环上五节点（顺时针） -->
+        <mxCell id="n1" value="&lt;b&gt;① 任务完成&lt;/b&gt;&lt;br&gt;干完一类重复的活" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.5;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="690" y="90" width="220" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="ctr" value="&lt;b&gt;越用越懂我&lt;/b&gt;&lt;br&gt;&lt;br&gt;用得越久越聪明" style="ellipse;whiteSpace=wrap;html=1;sketch=1;fillColor=#FFEDD5;strokeColor=#F97316;strokeWidth=2;fontFamily=PingFang SC;fontSize=20;fontStyle=1;fontColor=#7C2D12;" vertex="1" parent="1">
+          <mxGeometry x="640" y="300" width="320" height="320" as="geometry"/>
+        </mxCell>
+        <mxCell id="n2" value="&lt;b&gt;② 提炼技能&lt;/b&gt;&lt;br&gt;自动生成 SKILL.md 技能文件" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#FAE8FF;strokeColor=#C026D3;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#701A75;" vertex="1" parent="1">
+          <mxGeometry x="970" y="303" width="300" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="n3" value="&lt;b&gt;③ 技能审批&lt;/b&gt;&lt;br&gt;pending → approve / reject" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="850" y="670" width="300" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="n4" value="&lt;b&gt;④ 复用改进&lt;/b&gt;&lt;br&gt;下次同类任务直接调用" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="450" y="670" width="300" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="n5" value="&lt;b&gt;⑤ 再完成任务&lt;/b&gt;&lt;br&gt;带着旧技能回到起点" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="330" y="303" width="300" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- 环形主链（顺时针） -->
+        <mxCell id="e1" value="任务完成即触发" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n1" target="n2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="写入要经你审批" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="approve 入库 · reject 丢弃" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n3" target="n4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="同类任务直接调用" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="n4" target="n5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="循环不止 · 越用越懂我" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=3;strokeColor=#EF4444;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#991B1B;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n5" target="n1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;审批把住入口，复用把住进化&lt;/b&gt;：技能越磨越准，这就是「越用越懂我」的底层机制" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="880" width="1200" height="70" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

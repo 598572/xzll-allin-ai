@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="chunk-split-vs-window-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="两种切块：按标题结构 vs 固定滑窗" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="380" y="20" width="840" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 左侧：结构切块 -->
+        <mxCell id="lh" value="&lt;b&gt;按标题结构切块&lt;/b&gt;&lt;br&gt;每个 heading 下一段，自带语义边界" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.8;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="120" y="100" width="580" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="ls" value="一篇笔记（Markdown 结构）" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;align=left;" vertex="1" parent="1">
+          <mxGeometry x="150" y="230" width="520" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="ld" value="# H1 概述 ……&lt;br&gt;## H2 细节 ……&lt;br&gt;### H3 例子 ……" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="170" y="252" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="le" value="按 heading 边界切" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#D97706;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#92400E;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ls" target="lc1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lc1" value="&lt;b&gt;Chunk①&lt;/b&gt;&lt;br&gt;# H1 概述段落…" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="150" y="430" width="520" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="lc2" value="&lt;b&gt;Chunk②&lt;/b&gt;&lt;br&gt;## H2 细节段落…" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="150" y="560" width="520" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="lc3" value="&lt;b&gt;Chunk③&lt;/b&gt;&lt;br&gt;### H3 例子段落…" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="150" y="690" width="520" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="lc" value="✅ 语义完整 · 边界自然" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="150" y="820" width="520" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- 右侧：固定滑窗 -->
+        <mxCell id="rh" value="&lt;b&gt;固定滑窗&lt;/b&gt;&lt;br&gt;按 token 数滑动切，不管结构" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="900" y="100" width="580" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="rs" value="连续文本流（从头到尾）" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;align=left;" vertex="1" parent="1">
+          <mxGeometry x="930" y="230" width="520" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="rsd" value="…… 词 · 词 · 词 词 ……&lt;br&gt;…… 词 · 词 · 词 词 ……" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="950" y="252" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="re" value="按固定 token 数滑动" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#3B82F6;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#1E40AF;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rs" target="rc1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rc1" value="&lt;b&gt;窗口①&lt;/b&gt; token 1–300" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="930" y="430" width="520" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="rc2" value="&lt;b&gt;窗口②&lt;/b&gt; token 200–500" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="930" y="560" width="520" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="rc3" value="&lt;b&gt;窗口③&lt;/b&gt; token 400–700" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="930" y="690" width="520" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="rc" value="⚠️ 省事，但可能切断语义" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.6;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="930" y="820" width="520" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- 中间取舍卡 -->
+        <mxCell id="mid" value="&lt;b&gt;取舍&lt;/b&gt;&lt;br&gt;结构切 → 保语义、召回准&lt;br&gt;滑窗 → 实现省事、通用&lt;br&gt;但也可能把一句话拦腰切断" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#FDF2F8;strokeColor=#DB2777;strokeWidth=3;fontFamily=PingFang SC;fontSize=16;fontColor=#831843;" vertex="1" parent="1">
+          <mxGeometry x="730" y="430" width="140" height="250" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

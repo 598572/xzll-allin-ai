@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="codex-vs-cc-oc-tree-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="三工具选型决策树 —— 从「你想干嘛」出发" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="1000" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 根问题 -->
+        <mxCell id="root" value="&lt;b&gt;你想干嘛？&lt;/b&gt;&lt;br&gt;按工作流需求选&lt;br&gt;别按模型名 / 跑分选" style="ellipse;whiteSpace=wrap;html=1;sketch=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="660" y="110" width="280" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- 三个判断 -->
+        <mxCell id="d1" value="&lt;b&gt;要开源自托管&lt;/b&gt;&lt;br&gt;多模型自由切换 · 本地部署" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="120" y="300" width="360" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="d2" value="&lt;b&gt;要闭源最稳生态&lt;/b&gt;&lt;br&gt;深度治理 · 全家桶体验" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="620" y="300" width="360" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="d3" value="&lt;b&gt;要 OpenAI 系 / 沙箱&lt;/b&gt;&lt;br&gt;云端隔离 · 可视化 Review" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="300" width="360" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- 根 → 判断 -->
+        <mxCell id="er1" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="root" target="d1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="er2" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="root" target="d2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="er3" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="root" target="d3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 三张结果卡 -->
+        <mxCell id="r1" value="&lt;b&gt;OpenCode&lt;/b&gt;&lt;br&gt;&lt;br&gt;多模型 · 本地优先&lt;br&gt;TUI + 可程序化扩展" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="120" y="480" width="360" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" value="&lt;b&gt;Claude Code&lt;/b&gt;&lt;br&gt;&lt;br&gt;hooks 治理最深&lt;br&gt;Agent Teams · 多端接力" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#FFEDD5;strokeColor=#F97316;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#7C2D12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="480" width="360" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" value="&lt;b&gt;Codex&lt;/b&gt;&lt;br&gt;&lt;br&gt;Review 面板 · Cloud 派活&lt;br&gt;OpenAI 全家桶" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#831843;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="480" width="360" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- 判断 → 结果 -->
+        <mxCell id="ed1" value="选它" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d1" target="r1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ed2" value="选它" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d2" target="r2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ed3" value="选它" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3" target="r3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;对号入座&lt;/b&gt;：终端深读老代码 → CC / OC；桌面可视化 + 云端 handoff → Codex App；本地无网 / 多模型 → OC；重度 GitHub 协作派活 → Codex Cloud" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="120" y="710" width="1360" height="72" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

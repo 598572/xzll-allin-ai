@@ -1,0 +1,53 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="oc-serve-sdk-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="opencode serve：headless 核心，各方接入" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="380" y="20" width="840" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- serve 核心 -->
+        <mxCell id="srv" value="&lt;b&gt;opencode serve&lt;/b&gt;&lt;br&gt;本地 headless server&lt;br&gt;HTTP · --port 4096&lt;br&gt;--mdns 局域网发现 · --cors 跨域" style="ellipse;whiteSpace=wrap;html=1;sketch=1;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontStyle=1;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="90" y="250" width="500" height="270" as="geometry"/>
+        </mxCell>
+
+        <!-- 认证小卡 -->
+        <mxCell id="auth" value="认证：&lt;font face=Monaco&gt;OPENCODE_SERVER_PASSWORD&lt;/font&gt;&lt;br&gt;HTTP Basic · 用户名默认 opencode" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=14;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="90" y="580" width="500" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- 三个接入客户端 -->
+        <mxCell id="cl1" value="&lt;b&gt;SDK 客户端&lt;/b&gt;&lt;br&gt;createOpencodeClient({ baseUrl })&lt;br&gt;JS/TS 编程控制 · 类型安全" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.3;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="760" y="110" width="480" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="cl2" value="&lt;b&gt;CLI attach&lt;/b&gt;&lt;br&gt;opencode attach &amp;lt;url&amp;gt;&lt;br&gt;TUI 配远程后端" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="760" y="350" width="480" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="cl3" value="&lt;b&gt;HTTP 请求 / Web&lt;/b&gt;&lt;br&gt;REST API · opencode web 界面&lt;br&gt;opencode run --attach 复用常驻" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="760" y="590" width="480" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;serve 是 headless 核心&lt;/b&gt;——SDK / CLI attach / HTTP 全挂到这一个服务上，CI 与脚本免冷启动" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="790" width="1200" height="66" as="geometry"/>
+        </mxCell>
+
+        <!-- 箭头：serve → 三个客户端 -->
+        <mxCell id="e1" value="API" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#3B82F6;fontFamily=PingFang SC;fontSize=14;fontColor=#1E3A8A;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="srv" target="cl1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="attach" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#D97706;fontFamily=PingFang SC;fontSize=14;fontColor=#78350F;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="srv" target="cl2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="HTTP" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#16A34A;fontFamily=PingFang SC;fontSize=14;fontColor=#14532D;labelBackgroundColor=#ffffff;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="srv" target="cl3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="oc-mcp-transport-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="两种 MCP 传输：本地 stdio vs 远程 HTTP" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="340" y="20" width="920" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 左栏标题 -->
+        <mxCell id="lh" value="&lt;b&gt;本地传输 · stdio&lt;/b&gt;&lt;br&gt;本地进程，命令行启动的 server" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="100" y="110" width="640" height="80" as="geometry"/>
+        </mxCell>
+        <!-- 右栏标题 -->
+        <mxCell id="rh" value="&lt;b&gt;远程传输 · Streamable HTTP&lt;/b&gt;&lt;br&gt;远程服务 / SaaS MCP" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="860" y="110" width="640" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- 左栏：OpenCode 进程 -->
+        <mxCell id="l1" value="&lt;b&gt;OpenCode 进程&lt;/b&gt;&lt;br&gt;type: local&lt;br&gt;随对话启动 server" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="210" y="250" width="420" height="110" as="geometry"/>
+        </mxCell>
+        <!-- 左栏：本地 MCP server -->
+        <mxCell id="l2" value="&lt;b&gt;本地 MCP server 进程&lt;/b&gt;&lt;br&gt;npx -y 启动的命令行工具&lt;br&gt;工具接到本地就能调" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="210" y="430" width="420" height="120" as="geometry"/>
+        </mxCell>
+        <!-- 左栏：配置形态 -->
+        <mxCell id="l3" value="&lt;b&gt;配置形态&lt;/b&gt;&lt;br&gt;&lt;font face=Monaco&gt;command&lt;/font&gt; 数组 + &lt;font face=Monaco&gt;environment&lt;/font&gt;&lt;br&gt;&lt;font face=Monaco&gt;cwd&lt;/font&gt; / &lt;font face=Monaco&gt;timeout&lt;/font&gt; 可调" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;dashed=1;dashPattern=6 6;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="210" y="630" width="420" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- 右栏：OpenCode 进程 -->
+        <mxCell id="r1" value="&lt;b&gt;OpenCode 进程&lt;/b&gt;&lt;br&gt;type: remote&lt;br&gt;按需连远程地址" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="970" y="250" width="420" height="110" as="geometry"/>
+        </mxCell>
+        <!-- 右栏：远程 MCP server -->
+        <mxCell id="r2" value="&lt;b&gt;远程 MCP server&lt;/b&gt;&lt;br&gt;HTTPS 地址 · Sentry / Context7&lt;br&gt;OAuth 自动认证（401 即拉起）" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="970" y="430" width="420" height="120" as="geometry"/>
+        </mxCell>
+        <!-- 右栏：配置形态 -->
+        <mxCell id="r3" value="&lt;b&gt;配置形态&lt;/b&gt;&lt;br&gt;&lt;font face=Monaco&gt;url&lt;/font&gt; + &lt;font face=Monaco&gt;headers&lt;/font&gt;（{env:VAR} 注入）&lt;br&gt;&lt;font face=Monaco&gt;oauth&lt;/font&gt; 精细控制 / 动态注册" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;dashed=1;dashPattern=6 6;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="970" y="630" width="420" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;远程优先选 Streamable HTTP，慎用 SSE&lt;/b&gt;——两种传输共一套配置键，工具自动并入对话" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="200" y="810" width="1200" height="66" as="geometry"/>
+        </mxCell>
+
+        <!-- 箭头 -->
+        <mxCell id="e1" value="stdio 本地管道" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l1" target="l2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="HTTPS 请求" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r1" target="r2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="照着配" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#EF4444;fontFamily=PingFang SC;fontSize=14;fontColor=#991B1B;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l2" target="l3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="照着配" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#EF4444;fontFamily=PingFang SC;fontSize=14;fontColor=#991B1B;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r2" target="r3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

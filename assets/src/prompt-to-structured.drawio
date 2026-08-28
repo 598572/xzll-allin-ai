@@ -1,0 +1,64 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="prompt-to-structured-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="540" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="三件套串一条链：从一段文本到结构化对象" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="1000" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 步骤一：原始文本 -->
+        <mxCell id="n1" value="&lt;b&gt;一段原始文本&lt;/b&gt;&lt;br&gt;老周今年 34 岁住杭州" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="90" y="160" width="290" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="d1" value='输入字典：{"text": "..."}' style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="90" y="296" width="290" height="28" as="geometry"/>
+        </mxCell>
+
+        <!-- 步骤二：模板填槽 -->
+        <mxCell id="n2" value="&lt;b&gt;ChatPromptTemplate&lt;/b&gt;&lt;br&gt;槽位填槽 · 渲染消息序列" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="470" y="160" width="290" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="d2" value="template.invoke(...) 可单测" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#1E40AF;" vertex="1" parent="1">
+          <mxGeometry x="470" y="296" width="290" height="28" as="geometry"/>
+        </mxCell>
+
+        <!-- 步骤三：模型 -->
+        <mxCell id="n3" value="&lt;b&gt;模型 · 统一入口&lt;/b&gt;&lt;br&gt;换厂商只改一行前缀" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="850" y="160" width="290" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="d3" value="model.invoke(...) 推理" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#166534;" vertex="1" parent="1">
+          <mxGeometry x="850" y="296" width="290" height="28" as="geometry"/>
+        </mxCell>
+
+        <!-- 步骤四：Pydantic 对象 -->
+        <mxCell id="n4" value="&lt;b&gt;Pydantic 结构化对象&lt;/b&gt;&lt;br&gt;字段校验过，点出来用" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FAE8FF;strokeColor=#C026D3;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#701A75;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="160" width="290" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="d4" value="type(result) == PersonInfo" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#86198F;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="296" width="290" height="28" as="geometry"/>
+        </mxCell>
+
+        <!-- 主线箭头 -->
+        <mxCell id="e1" value="invoke 填槽" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n1" target="n2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="PromptValue" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="校验后对象" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontSize=15;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n3" target="n4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 尾部结论条 -->
+        <mxCell id="tk" value="&lt;b&gt;结论：输出契约变成类型&lt;/b&gt;&lt;br&gt;不抠 JSON，字段直接点出来用" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.4;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#312E81;" vertex="1" parent="1">
+          <mxGeometry x="90" y="420" width="1430" height="72" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

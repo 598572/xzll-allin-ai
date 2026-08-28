@@ -1,0 +1,68 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="oc-agent-hierarchy-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="主 agent 派活，子 agent 干活" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="420" y="20" width="760" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 主 agent -->
+        <mxCell id="main" value="&lt;b&gt;主 agent · main&lt;/b&gt;&lt;br&gt;&lt;br&gt;Tab 切换 · @名字 调子 agent&lt;br&gt;只保留你自己的对话主线" style="ellipse;whiteSpace=wrap;html=1;sketch=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="120" width="460" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- 四个子 agent -->
+        <mxCell id="s1" value="&lt;b&gt;Explore&lt;/b&gt;&lt;br&gt;子 agent · 只读翻代码&lt;br&gt;搜文件 / 搜关键字 / 答代码库问题" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.4;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="70" y="420" width="340" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="&lt;b&gt;General&lt;/b&gt;&lt;br&gt;子 agent · 通用研究&lt;br&gt;多步任务，可改文件" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="460" y="420" width="340" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="&lt;b&gt;Plan&lt;/b&gt;&lt;br&gt;主 agent · 受限规划&lt;br&gt;只分析不改码（ask）" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="850" y="420" width="340" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4" value="&lt;b&gt;Review&lt;/b&gt;&lt;br&gt;自定义 · 只读代码评审&lt;br&gt;不给 edit / bash 权限" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.4;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#831843;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="420" width="340" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;子干完只回报结论，不污染主上下文&lt;/b&gt;——主 agent 一次只干一件事" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="280" y="650" width="1040" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- 箭头：主 → 子（派活） -->
+        <mxCell id="e1" value="派活" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.12;exitY=1;exitDx=0;exitDy=0;entryX=0.28;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main" target="s1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="派活" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.38;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="派活" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.62;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="派活" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.88;exitY=1;exitDx=0;exitDy=0;entryX=0.72;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main" target="s4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 箭头：子 → 主（回报结论），青色 -->
+        <mxCell id="e5" value="回报结论" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#0D9488;fontFamily=PingFang SC;fontSize=14;fontColor=#134E4A;labelBackgroundColor=#ffffff;exitX=0.28;exitY=0;exitDx=0;exitDy=0;entryX=0.08;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="s1" target="main">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="回报结论" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#6366F1;fontFamily=PingFang SC;fontSize=14;fontColor=#3730A3;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="s2" target="main">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="回报结论" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#D97706;fontFamily=PingFang SC;fontSize=14;fontColor=#78350F;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="s3" target="main">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="回报结论" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#DB2777;fontFamily=PingFang SC;fontSize=14;fontColor=#831843;labelBackgroundColor=#ffffff;exitX=0.72;exitY=0;exitDx=0;exitDy=0;entryX=0.92;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="s4" target="main">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

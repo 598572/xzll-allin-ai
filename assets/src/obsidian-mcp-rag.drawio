@@ -1,0 +1,71 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="obsidian-mcp-rag-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="Obsidian + MCP + RAG：vault 变 AI 知识库的四层架构" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="380" y="20" width="840" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 左列：四层堆栈 -->
+        <mxCell id="l4" value="&lt;b&gt;④ LLM 问答&lt;/b&gt;&lt;br&gt;读上下文、出答案&lt;br&gt;「总结 / 找关联 / 新建笔记」" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FAE8FF;strokeColor=#C026D3;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#701A75;" vertex="1" parent="1">
+          <mxGeometry x="180" y="150" width="560" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="l3" value="&lt;b&gt;③ Claude Code / OpenCode 工具调用&lt;/b&gt;&lt;br&gt;通过 .mcp.json 或 claude mcp add 注册&lt;br&gt;拿到 obsidian_* 工具：读 / 写 / 搜 / 改笔记" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="180" y="350" width="560" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="l2" value="&lt;b&gt;② MCP Server&lt;/b&gt;&lt;br&gt;读笔记 / 全文搜索 / 语义检索&lt;br&gt;Local REST API 内置 · 或社区 server" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="180" y="560" width="560" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="l1" value="&lt;b&gt;① Vault（底层 .md 笔记库）&lt;/b&gt;&lt;br&gt;纯 Markdown + [[双向链接]] + properties&lt;br&gt;天然 RAG 友好，chunk 直接喂 embedding" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.8;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="180" y="770" width="560" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- 层间箭头 -->
+        <mxCell id="ea" value="MCP 协议（stdio / Streamable HTTP）" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="l2" target="l3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eb" value="模型调用工具意图" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="l3" target="l4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ec" value="插件层读取 / 搜索 vault" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="l1" target="l2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 右列：RAG 数据流 -->
+        <mxCell id="rh" value="&lt;b&gt;RAG 数据流（另一条增强路径）&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.6;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="110" width="500" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1" value="&lt;b&gt;向量化&lt;/b&gt;&lt;br&gt;chunk 切分 + embedding&lt;br&gt;全 vault 预建索引" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#831843;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="250" width="460" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" value="&lt;b&gt;检索&lt;/b&gt;&lt;br&gt;top-k 召回相关段落&lt;br&gt;向量 / BM25 / hybrid" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#FFEDD5;strokeColor=#F97316;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#7C2D12;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="430" width="460" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" value="&lt;b&gt;注入上下文&lt;/b&gt;&lt;br&gt;检索结果拼进 prompt&lt;br&gt;喂回 LLM 当依据" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="610" width="460" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="ra" value="切块 + 建索引" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="r1" target="r2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rb" value="召回相关段落" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="r2" target="r3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 虚线：RAG 注入回 LLM -->
+        <mxCell id="rc" value="检索结果当上下文" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=3;strokeColor=#DB2777;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#9D174D;labelBackgroundColor=#ffffff;exitX=0.05;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="r3" target="l4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;两条路都通&lt;/b&gt;：左路 CC/OC 直接调 MCP 读原文；右路先 RAG 召回再问答 —— 笔记上千条时右路更省心" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="180" y="930" width="1240" height="66" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

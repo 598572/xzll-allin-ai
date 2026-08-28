@@ -1,0 +1,40 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="cost-down-3step-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="660" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="成本降本三步：从轮询到离散" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="100" y="20" width="1400" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 三步卡片 -->
+        <mxCell id="s1" value="&lt;b&gt;① 定频 → 动态&lt;/b&gt;&lt;br&gt;用 /loop，让 Claude 自选 1min–1h 延迟&lt;br&gt;build 在跑短等 · PR 安静长等&lt;br&gt;省：闲时不再整轮重发全量上下文" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="105" y="200" width="430" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="&lt;b&gt;② 动态 + Monitor 事件驱动&lt;/b&gt;&lt;br&gt;stdout 每行流回当事件，有变化才响应&lt;br&gt;盯 build · tail 日志 · watch 文件&lt;br&gt;省：把「每 N 分钟重跑」换成「事件到了才醒」" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="585" y="200" width="430" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="&lt;b&gt;③ 离散化&lt;/b&gt;&lt;br&gt;Desktop / Routines / claude -p&lt;br&gt;一次性跑完就收，不留长 session&lt;br&gt;省：无 idle 上下文重发 · 无 7 天续命" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="200" width="430" height="270" as="geometry"/>
+        </mxCell>
+
+        <!-- 省 token 因果箭头 -->
+        <mxCell id="e1" value="省 token ↑" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=3;strokeColor=#059669;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#064E3B;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="省 token ↑" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=3;strokeColor=#059669;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#064E3B;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;三步叠加的效果&lt;/b&gt;：动态间隔 × 事件响应 × 无长 session——从「烧着等」变成「有事才醒」，省下的是重复重发全量上下文的钱。" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="520" width="1520" height="72" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

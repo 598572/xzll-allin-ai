@@ -1,0 +1,104 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="agent-toolstack-layers-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1290" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="Agent 工具栈 · 八月的六层平台" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="1000" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- ⑥ 纪律层 -->
+        <mxCell id="L6" value="&lt;b&gt;⑥ 纪律层&lt;/b&gt;&lt;br&gt;skills 双星 · 垂直技能包" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.4;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontColor=#831843;" vertex="1" parent="1">
+          <mxGeometry x="160" y="130" width="840" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="L6s" value="&lt;b&gt;八月信号&lt;/b&gt;&lt;br&gt;从行为铁律到垂直插件市场" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-1.2;fillColor=#FFFFFF;strokeColor=#DB2777;strokeWidth=2;fontFamily=PingFang SC;fontSize=14;fontColor=#831843;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="153" width="400" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="cL6" value="" style="endArrow=none;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#F9A8D4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="L6" target="L6s">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ⑤ 上下文层 -->
+        <mxCell id="L5" value="&lt;b&gt;⑤ 上下文层&lt;/b&gt;&lt;br&gt;OpenViking · 上下文数据库" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.4;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="160" y="310" width="840" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="L5s" value="&lt;b&gt;八月信号&lt;/b&gt;&lt;br&gt;记忆 / RAG / Skills 三合一" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=1.2;fillColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=14;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="333" width="400" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="cL5" value="" style="endArrow=none;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#86EFAC;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="L5" target="L5s">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ④ 工作台 -->
+        <mxCell id="L4" value="&lt;b&gt;④ 工作台&lt;/b&gt;&lt;br&gt;openwork · 自托管协作台" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="160" y="490" width="840" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="L4s" value="&lt;b&gt;八月信号&lt;/b&gt;&lt;br&gt;自托管的人机协作桌" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-1.2;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=14;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="513" width="400" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="cL4" value="" style="endArrow=none;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#FCD34D;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="L4" target="L4s">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ③ 驾驶舱 -->
+        <mxCell id="L3" value="&lt;b&gt;③ 驾驶舱&lt;/b&gt;&lt;br&gt;orca · 并行 Agent 舰队" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="160" y="670" width="840" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="L3s" value="&lt;b&gt;八月信号&lt;/b&gt;&lt;br&gt;一人指挥多个编码代理" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=1.2;fillColor=#FFFFFF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=14;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="693" width="400" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="cL3" value="" style="endArrow=none;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#A5B4FC;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="L3" target="L3s">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ② 内核层 -->
+        <mxCell id="L2" value="&lt;b&gt;② 内核层&lt;/b&gt;&lt;br&gt;pi · Agent 内核积木" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.4;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="160" y="850" width="840" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="L2s" value="&lt;b&gt;八月信号&lt;/b&gt;&lt;br&gt;Agent 内核拆成可拼装积木" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-1.2;fillColor=#FFFFFF;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=14;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="873" width="400" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="cL2" value="" style="endArrow=none;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#5EEAD4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="L2" target="L2s">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ① 执行层 -->
+        <mxCell id="L1" value="&lt;b&gt;① 执行层&lt;/b&gt;&lt;br&gt;codex · 终端编码代理" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.4;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="160" y="1030" width="840" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="L1s" value="&lt;b&gt;八月信号&lt;/b&gt;&lt;br&gt;写代码默认装一个的日常机" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=1.2;fillColor=#FFFFFF;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=14;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="1053" width="400" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="cL1" value="" style="endArrow=none;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#93C5FD;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="L1" target="L1s">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 层间上升箭头（执行层 → 纪律层） -->
+        <mxCell id="ar12" value="内核承上启下" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="L1" target="L2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ar23" value="积木拼好就开船" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="L2" target="L3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ar34" value="调度完落工作台" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="L3" target="L4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ar45" value="工作台靠上下文" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="L4" target="L5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ar56" value="数据之上套纪律" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="L5" target="L6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;别急着叠满六层&lt;/b&gt;：挑你最缺的那一层装上，其余等它卷完再抄作业" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="160" y="1190" width="1280" height="64" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,62 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="oc-provider-abstraction-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="Provider 抽象层：换模型不改工作流" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="340" y="20" width="920" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 顶层：OpenCode 代码层 -->
+        <mxCell id="app" value="&lt;b&gt;OpenCode 代码层&lt;/b&gt;&lt;br&gt;你的工作流：同一套 prompt / skill / permission&lt;br&gt;只认 Provider 接口，不认具体厂商" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="320" y="120" width="960" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- 中层：Provider 接口 -->
+        <mxCell id="intf" value="&lt;b&gt;Provider 接口 · 统一抽象&lt;/b&gt;&lt;br&gt;&lt;br&gt;AI SDK 抹平各家差异 · Models.dev 自动识别模型与上下文&lt;br&gt;`/connect` 加凭据 → `/models` 选模型" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=1;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontStyle=1;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="320" y="340" width="960" height="150" as="geometry"/>
+        </mxCell>
+
+        <!-- 底层：各家 API -->
+        <mxCell id="a1" value="&lt;b&gt;Anthropic&lt;/b&gt;&lt;br&gt;Claude 全家桶" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.5;fillColor=#FAE8FF;strokeColor=#C026D3;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#701A75;" vertex="1" parent="1">
+          <mxGeometry x="60" y="600" width="340" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" value="&lt;b&gt;OpenAI&lt;/b&gt;&lt;br&gt;GPT 系列" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="430" y="600" width="340" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" value="&lt;b&gt;本地 Ollama&lt;/b&gt;&lt;br&gt;离线 / 内网合规" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="800" y="600" width="340" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="a4" value="&lt;b&gt;国产模型&lt;/b&gt;&lt;br&gt;DeepSeek / Kimi / GLM" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.5;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="600" width="340" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;模型层开放&lt;/b&gt;——75+ 家提供商随便接，不绑死任何厂商" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="320" y="790" width="960" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- 箭头 -->
+        <mxCell id="e1" value="统一调用" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="app" target="intf">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="各走各的 API" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#C026D3;fontFamily=PingFang SC;fontSize=14;fontColor=#701A75;labelBackgroundColor=#ffffff;exitX=0.14;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="intf" target="a1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="各走各的 API" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#D97706;fontFamily=PingFang SC;fontSize=14;fontColor=#78350F;labelBackgroundColor=#ffffff;exitX=0.38;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="intf" target="a2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="本地端点" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#16A34A;fontFamily=PingFang SC;fontSize=14;fontColor=#14532D;labelBackgroundColor=#ffffff;exitX=0.62;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="intf" target="a3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="各走各的 API" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#6366F1;fontFamily=PingFang SC;fontSize=14;fontColor=#3730A3;labelBackgroundColor=#ffffff;exitX=0.86;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="intf" target="a4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

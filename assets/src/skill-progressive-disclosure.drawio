@@ -1,0 +1,49 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="skill-progressive-disclosure-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1040" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="Skill 渐进式披露三层：从常驻到按需" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="800" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 提示卡：模型先看元数据 -->
+        <mxCell id="hint" value="模型先读 description 判断要不要激活&lt;br&gt;YAML 极小，常驻几乎零成本" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=0.8;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="620" y="90" width="320" height="72" as="geometry"/>
+        </mxCell>
+
+        <!-- 第一层：YAML frontmatter -->
+        <mxCell id="l1" value="&lt;b&gt;① YAML frontmatter 元数据&lt;/b&gt;&lt;br&gt;description · allowed-tools · model…&lt;br&gt;&lt;br&gt;常驻内存 · 极小 · 供模型预览" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.4;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="140" y="130" width="400" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- 第二层：Markdown Body -->
+        <mxCell id="l2" value="&lt;b&gt;② Markdown Body 指令&lt;/b&gt;&lt;br&gt;激活时才进上下文&lt;br&gt;正文步骤 · 动态注入&lt;br&gt;!cmd 实时结果" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="560" y="340" width="460" height="150" as="geometry"/>
+        </mxCell>
+
+        <!-- 第三层：scripts / templates -->
+        <mxCell id="l3" value="&lt;b&gt;③ scripts / templates 资产&lt;/b&gt;&lt;br&gt;按需读取 · 省 token&lt;br&gt;${CLAUDE_SKILL_DIR} 引用同目录脚本&lt;br&gt;SKILL.md 过大就拆到这一层" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="570" width="480" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- 层间箭头 -->
+        <mxCell id="e1" value="激活时加载" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="l1" target="l2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="用到才读取" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="l2" target="l3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;渐进式披露&lt;/b&gt;：description 常驻让模型知道何时激活，Body 与脚本到用才加载——长参考材料几乎零成本。&lt;br&gt;&lt;b&gt;CLAUDE.md 写事实，Skill 写流程&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="140" y="820" width="1360" height="96" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

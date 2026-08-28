@@ -1,0 +1,80 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="dotclaude-two-trees-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value=".claude 两套目录：项目级 + 用户级" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="430" y="20" width="740" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 左侧：项目级 .claude/ -->
+        <mxCell id="lh" value="&lt;b&gt;项目级 .claude/&lt;/b&gt;&lt;br&gt;进 git · 团队共享" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="100" y="110" width="560" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="lr1" value="CLAUDE.md · 每次会话加载的指令" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=0.8;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;align=left;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="100" y="192" width="560" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="lr2" value="rules/ · 主题指令，可路径门控" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-0.8;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;align=left;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="100" y="254" width="560" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="lr3" value="skills/ · /name 调用（可带 scripts/templates）" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=0.9;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;align=left;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="100" y="316" width="560" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="lr4" value="subagents/ · agents/*.md 子代理定义" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-0.9;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;align=left;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="100" y="378" width="560" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="lr5" value="commands/ · 单文件命令（与 skill 同机制）" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=0.8;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;align=left;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="100" y="440" width="560" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="lr6" value="settings.local.json · 个人覆盖（自动 gitignore）" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-0.8;fillColor=#FEF2F2;strokeColor=#F87171;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;align=left;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="100" y="502" width="560" height="52" as="geometry"/>
+        </mxCell>
+
+        <!-- 右侧：用户级 ~/.claude/ -->
+        <mxCell id="rh" value="&lt;b&gt;用户级 ~/.claude/&lt;/b&gt;&lt;br&gt;个人全局 · 适用所有项目" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="940" y="110" width="560" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="rr1" value="CLAUDE.md · 全局指令" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-0.8;fillColor=#F0FDF4;strokeColor=#86EFAC;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;align=left;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="940" y="192" width="560" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="rr2" value="skills/ · 全局 skill（所有项目）" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=0.8;fillColor=#F0FDF4;strokeColor=#86EFAC;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;align=left;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="940" y="254" width="560" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="rr3" value="settings.json · 全局配置（权限 / hooks / env）" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-0.9;fillColor=#F0FDF4;strokeColor=#86EFAC;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;align=left;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="940" y="316" width="560" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="rr4" value="projects/ · 会话记录 / 自动记忆" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=0.9;fillColor=#F0FDF4;strokeColor=#86EFAC;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;align=left;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="940" y="378" width="560" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="rr5" value="plugins/ · 已装插件（认证 / 偏好）" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=-0.8;fillColor=#F0FDF4;strokeColor=#86EFAC;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;align=left;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="940" y="440" width="560" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="rr6" value="keybindings.json · 快捷键" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=0.8;fillColor=#F0FDF4;strokeColor=#86EFAC;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;align=left;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="940" y="502" width="560" height="52" as="geometry"/>
+        </mxCell>
+
+        <!-- 中间：优先级 -->
+        <mxCell id="prio" value="&lt;b&gt;优先级&lt;/b&gt;&lt;br&gt;&lt;br&gt;项目级 &gt; 全局级&lt;br&gt;同名配置项目级覆盖&lt;br&gt;settings.local.json&lt;br&gt;覆盖 settings.json&lt;br&gt;&lt;br&gt;越贴近本项目 · 权重越高" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0;fillColor=#FAE8FF;strokeColor=#C026D3;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#701A75;" vertex="1" parent="1">
+          <mxGeometry x="680" y="240" width="240" height="240" as="geometry"/>
+        </mxCell>
+
+        <!-- 优先级箭头 -->
+        <mxCell id="pa1" value="优先" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#C026D3;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#701A75;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lh" target="prio">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="pa2" value="兜底" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#16A34A;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#14532D;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="rh" target="prio">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;gitignore 一句话&lt;/b&gt;：要团队共享的（CLAUDE.md · settings.json · rules/ · skills/）提交进 git；&lt;br&gt;settings.local.json 是 CC 自动 gitignore 的私人覆盖；~/.claude 是私人家当，别拖进任何仓库。改全局目录位置设 &lt;b&gt;CLAUDE_CONFIG_DIR&lt;/b&gt;。" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="100" y="640" width="1400" height="96" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

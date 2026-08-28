@@ -1,0 +1,53 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="eval-graduation-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1280" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题与副标题 -->
+        <mxCell id="ttl" value="灰度放权三级晋升：信任是攒出来的" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="400" y="24" width="800" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="sub" value="每一级用真实流量攒出数字，达标才升；出了事当场回退——不是开关，是阶梯" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="400" y="70" width="800" height="28" as="geometry"/>
+        </mxCell>
+
+        <!-- 三级晋升卡：L1 只读（底）→ L2 低风险写（中）→ L3 高风险操作（顶） -->
+        <mxCell id="l1" value="&lt;b&gt;L1 · 只读&lt;/b&gt;&lt;br&gt;能做什么：查询 / 总结 / 给建议&lt;br&gt;人审：初期逐条，稳定后抽检&lt;br&gt;&lt;b&gt;晋级条件&lt;/b&gt;：抽检通过率 ≥95% 持续两周&lt;br&gt;&lt;b&gt;回退触发&lt;/b&gt;：同类问题连续错答 · 一次越权" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="140" y="660" width="440" height="380" as="geometry"/>
+        </mxCell>
+        <mxCell id="l2" value="&lt;b&gt;L2 · 低风险写&lt;/b&gt;&lt;br&gt;能做什么：起草 / 改文档不发布 / 建待审工单&lt;br&gt;人审：全量人审后执行，稳定后抽检&lt;br&gt;&lt;b&gt;晋级条件&lt;/b&gt;：L1 达标期间无回退&lt;br&gt;&lt;b&gt;回退触发&lt;/b&gt;：一次未被人审拦下的误写" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="590" y="480" width="440" height="380" as="geometry"/>
+        </mxCell>
+        <mxCell id="l3" value="&lt;b&gt;L3 · 高风险操作&lt;/b&gt;&lt;br&gt;能做什么：碰生产数据 / 对外发布 / 涉资金&lt;br&gt;人审：逐条人审 + 关键操作双人复核&lt;br&gt;&lt;b&gt;晋级条件&lt;/b&gt;：长期零事故后逐步降复核密度&lt;br&gt;&lt;b&gt;回退触发&lt;/b&gt;：立即回退 · 复盘 · 重走 L2" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="300" width="440" height="380" as="geometry"/>
+        </mxCell>
+
+        <!-- 上行晋升虚线导轨 -->
+        <mxCell id="rail" value="晋升路径 · 达标才升" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=8 6;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l1" target="l3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="470"/>
+              <mxPoint x="1080" y="330"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 下行回退红色虚线：L3→L2、L2→L1 -->
+        <mxCell id="r2" value="回退：立即回退复盘" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#EF4444;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#991B1B;labelBackgroundColor=#ffffff;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l3" target="l2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1" value="回退：误写未拦下" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#EF4444;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#991B1B;labelBackgroundColor=#ffffff;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l2" target="l1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底座护栏：回归集 + 成本护栏 -->
+        <mxCell id="gb" value="&lt;b&gt;底座 · 回归集 + 成本护栏&lt;/b&gt;&lt;br&gt;回归集：判官校准 + 通过率门禁 + 定时跑当哨兵&lt;br&gt;成本护栏：单任务 token 上限 · 最大步数 · 并发总额——超限要有动作，静默截断最伤信任" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=13;rotation=0.5;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="120" y="1100" width="1360" height="120" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

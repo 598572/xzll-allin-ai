@@ -1,0 +1,52 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="cn-models-positioning-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="国产模型四强：五维定位卡" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="360" y="20" width="880" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 五维轴 -->
+        <mxCell id="p1" value="&lt;b&gt;编码能力&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=40;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="275" y="90" width="190" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2" value="&lt;b&gt;中文语感&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=40;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="490" y="90" width="190" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3" value="&lt;b&gt;推理&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=40;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="705" y="90" width="190" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4" value="&lt;b&gt;生态&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=40;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="920" y="90" width="190" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p5" value="&lt;b&gt;性价比&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=40;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#831843;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="90" width="190" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- 四家定位卡 -->
+        <mxCell id="card1" value="&lt;b&gt;DeepSeek&lt;/b&gt; · 效率派&lt;br&gt;&lt;br&gt;· 编码 / 推理双在线&lt;br&gt;· 协议双修：OpenAI + Anthropic&lt;br&gt;· 非高峰半价，性价比拉满" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="150" y="200" width="620" height="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="card2" value="&lt;b&gt;GLM&lt;/b&gt; · 兼容门面&lt;br&gt;&lt;br&gt;· 工具链生态成熟&lt;br&gt;· CC 兼容做成一等入口&lt;br&gt;· 免费 Flash 档可试水" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.3;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="830" y="200" width="620" height="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="card3" value="&lt;b&gt;Qwen&lt;/b&gt; · 开源军团&lt;br&gt;&lt;br&gt;· 尺寸矩阵最全&lt;br&gt;· 本地化覆盖第一&lt;br&gt;· 权重开源可私有化" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="150" y="570" width="620" height="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="card4" value="&lt;b&gt;Kimi&lt;/b&gt; · 长上下文招牌&lt;br&gt;&lt;br&gt;· 1M 长文本起家&lt;br&gt;· 整库文档问答&lt;br&gt;· OpenAI 兼容零改造接入" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=18;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="830" y="570" width="620" height="330" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;五维对号入座&lt;/b&gt;：四家各有主场——先定你的高频任务，再看哪张牌替你说话" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="300" y="960" width="1000" height="64" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

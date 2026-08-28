@@ -1,0 +1,60 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="codex-layer-matrix-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="580" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="Codex 五层产品矩阵 —— 按工作界面选层" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="1000" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 五层 -->
+        <mxCell id="l1" value="&lt;b&gt;① 桌面应用&lt;/b&gt;&lt;br&gt;&lt;br&gt;可视化 Review + 线程管理&lt;br&gt;不熟终端的开发者首选" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.5;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="110" width="280" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="l2" value="&lt;b&gt;② Codex CLI&lt;/b&gt;&lt;br&gt;&lt;br&gt;终端 TUI + exec 无头模式&lt;br&gt;CI / SSH 远程主场" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="360" y="110" width="280" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="l3" value="&lt;b&gt;③ Web / Cloud&lt;/b&gt;&lt;br&gt;&lt;br&gt;浏览器云端隔离环境&lt;br&gt;长任务托管 · 从 GitHub 派活" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="660" y="110" width="280" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="l4" value="&lt;b&gt;④ Codex SDK&lt;/b&gt;&lt;br&gt;&lt;br&gt;Python / Node 编程调用&lt;br&gt;嵌进自家产品与工具" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.5;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="960" y="110" width="280" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="l5" value="&lt;b&gt;⑤ IDE 扩展&lt;/b&gt;&lt;br&gt;&lt;br&gt;VS Code / Cursor / Windsurf&lt;br&gt;Xcode · JetBrains 内置" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#831843;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="110" width="280" height="190" as="geometry"/>
+        </mxCell>
+
+        <!-- 底层共用配置 -->
+        <mxCell id="cfg" value="&lt;b&gt;共用底层：一份 ~/.codex 配置&lt;/b&gt;&lt;br&gt;配置 · 凭据 · AGENTS.md 全层共享 —— 装了即互通、可共存" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="60" y="370" width="1480" height="88" as="geometry"/>
+        </mxCell>
+
+        <!-- 每层落到共用配置 -->
+        <mxCell id="e1" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.1;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l1" target="cfg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l2" target="cfg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l3" target="cfg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l4" target="cfg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.9;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l5" target="cfg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;别把 CLI 和桌面应用当二选一&lt;/b&gt;：两个都装共花不了十分钟——干重活用 CLI，看 diff / 管线程切桌面应用" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="60" y="500" width="1480" height="60" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

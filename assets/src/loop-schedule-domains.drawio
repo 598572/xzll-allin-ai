@@ -1,0 +1,108 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="loop-schedule-domains-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="五种调度原语 · 归属域对比" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="100" y="20" width="1400" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 表头：五列 -->
+        <mxCell id="h1" value="&lt;b&gt;/loop&lt;/b&gt;&lt;br&gt;会话内 · 短命" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontStyle=1;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="280" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="h2" value="&lt;b&gt;CronCreate&lt;/b&gt;&lt;br&gt;底层 · 定频" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="350" y="110" width="280" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="h3" value="&lt;b&gt;Desktop scheduled&lt;/b&gt;&lt;br&gt;本机 · 持久" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.2;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontStyle=1;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="660" y="110" width="280" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="h4" value="&lt;b&gt;Routines&lt;/b&gt;&lt;br&gt;云托管 · 跨机器" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.1;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontStyle=1;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="970" y="110" width="280" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="h5" value="&lt;b&gt;claude -p + CI&lt;/b&gt;&lt;br&gt;无头 · 离散" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1.1;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontStyle=1;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="110" width="280" height="96" as="geometry"/>
+        </mxCell>
+
+        <!-- 列 1：/loop 琥珀 -->
+        <mxCell id="c1r1" value="&lt;b&gt;开机？&lt;/b&gt; 是" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.8;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="40" y="226" width="280" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="c1r2" value="&lt;b&gt;要 session？&lt;/b&gt; 是" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="40" y="318" width="280" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="c1r3" value="&lt;b&gt;跨重启持久&lt;/b&gt; 仅 --resume（7 天）" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.8;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="40" y="410" width="280" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="c1r4" value="&lt;b&gt;最小间隔&lt;/b&gt; 1 分钟" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="40" y="502" width="280" height="78" as="geometry"/>
+        </mxCell>
+
+        <!-- 列 2：CronCreate 蓝 -->
+        <mxCell id="c2r1" value="&lt;b&gt;开机？&lt;/b&gt; 是" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.8;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="350" y="226" width="280" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2r2" value="&lt;b&gt;要 session？&lt;/b&gt; 是" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="350" y="318" width="280" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2r3" value="&lt;b&gt;跨重启持久&lt;/b&gt; 仅 --resume（7 天）" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.8;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="350" y="410" width="280" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2r4" value="&lt;b&gt;最小间隔&lt;/b&gt; 1 分钟" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="350" y="502" width="280" height="78" as="geometry"/>
+        </mxCell>
+
+        <!-- 列 3：Desktop 绿 -->
+        <mxCell id="c3r1" value="&lt;b&gt;开机？&lt;/b&gt; 是（app 开着）" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.8;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="660" y="226" width="280" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3r2" value="&lt;b&gt;要 session？&lt;/b&gt; 否" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="660" y="318" width="280" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3r3" value="&lt;b&gt;跨重启持久&lt;/b&gt; 是 · 补最近一次" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.8;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="660" y="410" width="280" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3r4" value="&lt;b&gt;最小间隔&lt;/b&gt; 1 分钟" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="660" y="502" width="280" height="78" as="geometry"/>
+        </mxCell>
+
+        <!-- 列 4：Routines 紫 -->
+        <mxCell id="c4r1" value="&lt;b&gt;开机？&lt;/b&gt; 否 · 跑在云端" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.8;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="970" y="226" width="280" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4r2" value="&lt;b&gt;要 session？&lt;/b&gt; 否" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="970" y="318" width="280" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4r3" value="&lt;b&gt;跨重启持久&lt;/b&gt; 是 · 云账户" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.8;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="970" y="410" width="280" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4r4" value="&lt;b&gt;最小间隔&lt;/b&gt; 1 小时" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="970" y="502" width="280" height="78" as="geometry"/>
+        </mxCell>
+
+        <!-- 列 5：claude -p + CI 青 -->
+        <mxCell id="c5r1" value="&lt;b&gt;开机？&lt;/b&gt; 否 · GitHub 跑" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.8;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="226" width="280" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5r2" value="&lt;b&gt;要 session？&lt;/b&gt; 否" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="318" width="280" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5r3" value="&lt;b&gt;跨重启持久&lt;/b&gt; 是 · 仓库配置" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.8;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="410" width="280" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5r4" value="&lt;b&gt;最小间隔&lt;/b&gt; cron 粒度" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="502" width="280" height="78" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;一句话选型&lt;/b&gt;：要长期持久 → Routines（云）/ Desktop（本机）/ CI（仓库）；会话内 /loop 是短命鬼——7 天过期 + 关终端就死，仅 --resume 能续未过期任务" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="604" width="1520" height="72" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="loop-template-skeleton-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1240" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="loop.md 六段式共性骨架 · 闭环" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="100" y="20" width="1400" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 六段节点 -->
+        <mxCell id="s1" value="&lt;b&gt;① 状态头&lt;/b&gt;&lt;br&gt;goal · 预算 · 模式（L1/L2/L3）&lt;br&gt;开局先读状态文件，跨 run 续写" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="520" y="100" width="540" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="&lt;b&gt;② 输入约束&lt;/b&gt;&lt;br&gt;不可逆动作禁令 · paths 黑名单&lt;br&gt;subagent 配额 · worktree 隔离" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="520" y="280" width="540" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="&lt;b&gt;③ 行动清单&lt;/b&gt;&lt;br&gt;显式编号步骤 · 开局先 sync&lt;br&gt;一步一件事，别贪多" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="520" y="460" width="540" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4" value="&lt;b&gt;④ 验证规则&lt;/b&gt;&lt;br&gt;测试先过 · 完成可机器验证&lt;br&gt;重试上限：同一招失败两次换路" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="520" y="640" width="540" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="s5" value="&lt;b&gt;⑤ 提交规则&lt;/b&gt;&lt;br&gt;不直接 push · 先 draft PR&lt;br&gt;每 run 产一行可机读总结" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#3730A3;" vertex="1" parent="1">
+          <mxGeometry x="520" y="820" width="540" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="s6" value="&lt;b&gt;⑥ 运行日志&lt;/b&gt;&lt;br&gt;记 run 日志 · 状态回写&lt;br&gt;下一轮从日志接力，回到 ①" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#831843;" vertex="1" parent="1">
+          <mxGeometry x="520" y="1000" width="540" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- 段间箭头 -->
+        <mxCell id="d1" value="约束先行" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d2" value="动手做事" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d3" value="先验证" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d4" value="按规则提交" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d5" value="回写日志" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s5" target="s6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 闭环：日志回写回状态头 -->
+        <mxCell id="lb" value="闭环 · 状态续写，下一轮接力" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=3;strokeColor=#EF4444;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#991B1B;labelBackgroundColor=#ffffff;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=1;entryY=0.1;entryDx=0;entryDy=0;" edge="1" parent="1" source="s6" target="s1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

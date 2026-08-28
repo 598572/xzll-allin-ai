@@ -1,0 +1,74 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="react-retry-ladder-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1240" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题与副标题 -->
+        <mxCell id="ttl" value="失败重试的三层阶梯：各管一段，别糊在一起" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="380" y="24" width="840" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="sub" value="每层认领一类失败，救不回来就往下降一层——边界清晰，才能各自管好" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="400" y="70" width="800" height="28" as="geometry"/>
+        </mxCell>
+
+        <!-- 入口 -->
+        <mxCell id="en" value="&lt;b&gt;工具调用失败&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=0.5;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="920" y="118" width="260" height="56" as="geometry"/>
+        </mxCell>
+
+        <!-- 层一：重试同一工具 -->
+        <mxCell id="l1" value="&lt;b&gt;① 重试同一工具（固定）&lt;/b&gt;&lt;br&gt;&lt;br&gt;认领：瞬时错误 —— 超时 / 连接重置 / 限流&lt;br&gt;做法：指数退避自动重试 0.5s → 1s → 2s&lt;br&gt;预算：2~3 次，烧完上抛给上层" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1.2;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="660" y="210" width="780" height="200" as="geometry"/>
+        </mxCell>
+
+        <!-- 层二：换参数重试 -->
+        <mxCell id="l2" value="&lt;b&gt;② 换参数重试&lt;/b&gt;&lt;br&gt;&lt;br&gt;认领：参数错误 —— schema 校验不过 / 业务拒绝&lt;br&gt;做法：报错原文退回模型，让它重新填参&lt;br&gt;预算：1~2 轮，再错继续往下降" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="450" y="470" width="780" height="200" as="geometry"/>
+        </mxCell>
+
+        <!-- 层三：换策略 / 上报 -->
+        <mxCell id="l3" value="&lt;b&gt;③ 换策略 / 上报&lt;/b&gt;&lt;br&gt;&lt;br&gt;认领：逻辑性失败 —— 权限不足 / 资源不存在 / 前置不成立&lt;br&gt;做法：终止循环，带进展向人求助&lt;br&gt;预算：不重试 —— 重试只是放大噪音" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.8;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="240" y="730" width="780" height="200" as="geometry"/>
+        </mxCell>
+
+        <!-- 层三出口：向人求助 -->
+        <mxCell id="ex" value="带进展摘要退出&lt;br&gt;交给人定夺" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=14;rotation=1;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="790" width="250" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- 主链：入口 → 层一 → 层二 → 层三 → 出口 -->
+        <mxCell id="e0" value="" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="en" target="l1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="救不回来 → 降一层" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.68;exitY=1;exitDx=0;exitDy=0;entryX=0.55;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l1" target="l2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="还不行 → 再降一层" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.68;exitY=1;exitDx=0;exitDy=0;entryX=0.55;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l2" target="l3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="带进展退出" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=2;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=14;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="l3" target="ex">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 兜底护栏：左侧竖轨 + 底部横箱 -->
+        <mxCell id="gb" value="&lt;b&gt;死循环防护 · 兜底&lt;/b&gt;&lt;br&gt;步数硬顶 + 重复熔断 + 预算硬顶——三层都没救回来时，由它收走，不许静默失败&lt;br&gt;三板斧实现见本篇第 4 节" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=13;rotation=-0.5;fillColor=#FFF1F2;strokeColor=#EF4444;strokeWidth=2;dashed=1;dashPattern=6 6;fontFamily=PingFang SC;fontSize=15;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="150" y="1000" width="1300" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="vr" value="" style="endArrow=none;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#EF4444;exitX=0.05;exitY=0;exitDx=0;exitDy=0;" edge="1" parent="1" source="gb">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="215" y="300" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vrlbl" value="兜底护栏" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=16;fontStyle=1;fontColor=#991B1B;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="120" y="560" width="60" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="ga" value="三层都没救回来" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;dashed=1;dashPattern=6 6;strokeWidth=2;strokeColor=#EF4444;fontFamily=PingFang SC;fontSize=14;fontStyle=1;fontColor=#991B1B;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.22;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l3" target="gb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

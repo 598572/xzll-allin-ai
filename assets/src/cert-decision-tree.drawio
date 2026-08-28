@@ -1,0 +1,42 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="cert-decision-tree-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="本地 REST API 证书问题：两条出路" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="380" y="20" width="840" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 起点菱形 -->
+        <mxCell id="start" value="&lt;b&gt;证书校验不过？&lt;/b&gt;&lt;br&gt;UNABLE_TO_GET_ISSUER_CERT&lt;br&gt;（本地自签证书）" style="rhombus;whiteSpace=wrap;html=1;sketch=1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="610" y="110" width="380" height="200" as="geometry"/>
+        </mxCell>
+
+        <!-- 出路一：装系统根证书 -->
+        <mxCell id="o1" value="&lt;b&gt;出路一 · 装系统根证书信任链&lt;/b&gt;&lt;br&gt;让客户端认可本地自签证书&lt;br&gt;&lt;br&gt;例：&lt;br&gt;NODE_EXTRA_CA_CERTS 指向证书&lt;br&gt;+ NODE_OPTIONS=--use-openssl-ca&lt;br&gt;&lt;br&gt;最稳、官方推荐" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#14532D;align=left;" vertex="1" parent="1">
+          <mxGeometry x="120" y="440" width="600" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="o1b" value="&lt;b&gt;出路二 · 禁用证书校验&lt;/b&gt;&lt;br&gt;直接跳过 TLS 验证&lt;br&gt;&lt;br&gt;例：DISABLE_SSL 类开关&lt;br&gt;或 NODE_TLS_REJECT_UNAUTHORIZED=0&lt;br&gt;&lt;br&gt;⚠️ 仅限本地测试&lt;br&gt;别全局关校验" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=15;fontColor=#78350F;align=left;" vertex="1" parent="1">
+          <mxGeometry x="880" y="440" width="600" height="260" as="geometry"/>
+        </mxCell>
+
+        <!-- 分叉箭头 -->
+        <mxCell id="ea" value="首选" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=3;strokeColor=#16A34A;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#15803D;labelBackgroundColor=#ffffff;exitX=0;exitY=0.85;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="o1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eb" value="兜底 · 仅限本地" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=3;strokeColor=#D97706;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#B45309;labelBackgroundColor=#ffffff;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="o1b">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部警示卡 -->
+        <mxCell id="warn" value="&lt;b&gt;红线&lt;/b&gt;：别拿 NODE_TLS_REJECT_UNAUTHORIZED=0 当默认 —— 全局关掉整个进程的 TLS 校验，不只是 Obsidian 一个连接&lt;br&gt;「为了修一扇窗，把整栋楼的门锁都卸了」" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#991B1B;dashed=1;dashPattern=6 6;" vertex="1" parent="1">
+          <mxGeometry x="120" y="820" width="1360" height="100" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

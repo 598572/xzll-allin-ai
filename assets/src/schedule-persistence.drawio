@@ -1,0 +1,49 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="schedule-persistence-v1" name="Page-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="830" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="ttl" value="持久性阶梯：云托管 → 本机 → 会话内" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="100" y="20" width="1400" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 三档持久性卡片 -->
+        <mxCell id="c1" value="&lt;b&gt;Routines（云托管）&lt;/b&gt;&lt;br&gt;开机？否 · 机器关也跑　　　session？否 · 全自治&lt;br&gt;跨重启持久：是（云账户绑定）　最小间隔：1 小时&lt;br&gt;适用：跨机器持久 · 接 GitHub 事件 · 无人值守" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="1210" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="&lt;b&gt;Desktop scheduled（本机）&lt;/b&gt;&lt;br&gt;开机？是 · Desktop app 开着 + 电脑醒着　　session？否&lt;br&gt;跨重启持久：是（漏跑补最近一次）　最小间隔：1 分钟&lt;br&gt;适用：本机巡检 · 读 trusted 文件 · 任务可自改排程" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="1210" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" value="&lt;b&gt;/loop（会话内）&lt;/b&gt;&lt;br&gt;开机？是 · CC 跑着且 idle　　session？是 · session-scoped&lt;br&gt;跨重启持久：否（仅 --resume 续未过期，7 天过期）　最小间隔：1 分钟&lt;br&gt;适用：交互陪护 · 动态自适应 · 关终端就停" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="520" width="1210" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- 右侧持久性刻度 -->
+        <mxCell id="lhi" value="高 · 机器关也跑" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#16A34A;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="180" width="200" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="llo" value="低 · 关终端就停" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#EF4444;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="660" width="200" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt" value="" style="opacity=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="170" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="pb" value="" style="opacity=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="680" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="parr" value="持久性" style="endArrow=block;html=1;rounded=1;curved=1;sketch=1;strokeWidth=3;strokeColor=#64748B;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#334155;" edge="1" parent="1" source="pt" target="pb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部要点卡 -->
+        <mxCell id="tk" value="&lt;b&gt;选型一句话&lt;/b&gt;：要读本机文件 → Desktop；机器关了也要跑 → Routines；只陪当前会话 → /loop（短命）。" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;arcSize=12;rotation=-0.6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC;fontSize=16;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="730" width="1520" height="64" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
