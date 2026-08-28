@@ -98,10 +98,10 @@ Loop 不是万能药，这几类活别硬套：
 
 | 文件 | 对应要素 | 难度 |
 |---|---|---|
-| 🔧 [01-loop工程实战](./01-loop工程实战.md) | ① 触发器：五种调度原语（`/loop` / `CronCreate` / Desktop / Routines / `claude -p`+CI）+ `/goal` 条件循环 + Monitor/Channels 事件驱动 + 九场景 + 五组合 | 入门 |
-| ☁️ [02-Routines与Desktop持久调度](./02-Routines与Desktop持久调度.md) | ① 触发器：云托管 vs 本机持久 + API trigger 安全模型 + `--resume` 精确范围 | 上手 |
-| 📚 [03-loop.md模板库](./03-loop.md模板库.md) | ③ Skill + ⑥ 记忆：10 个真实在跑的 `.claude/loop.md` 模板 + 六段式骨架 | 上手 |
-| 🔧 [04-CI完整workflow与成本反模式](./04-CI完整workflow与成本反模式.md) | ④ 连接器 + CI + 成本 + 风险：3 个可跑 yaml + 成本工程 + 反模式决策表 | 进阶 |
+| 🔧 [01-loop工程实战](./01-loop工程实战.md) | ① 触发器：五种调度原语（`/loop` / `CronCreate` / Desktop / Routines / `claude -p`+CI）+ `/goal` 条件循环 + Monitor/Channels 事件驱动 + 九场景 + 五组合 | 🟢 入门 |
+| ☁️ [02-Routines与Desktop持久调度](./02-Routines与Desktop持久调度.md) | ① 触发器：云托管 vs 本机持久 + API trigger 安全模型 + `--resume` 精确范围 | 🟡 上手 |
+| 📚 [03-loop.md模板库](./03-loop.md模板库.md) | ③ Skill + ⑥ 记忆：10 个真实在跑的 `.claude/loop.md` 模板 + 六段式骨架 | 🟡 上手 |
+| 🔧 [04-CI完整workflow与成本反模式](./04-CI完整workflow与成本反模式.md) | ④ 连接器 + CI + 成本 + 风险：3 个可跑 yaml + 成本工程 + 反模式决策表 | 🔴 进阶 |
 
 ## 和 CC/OC 的关系
 

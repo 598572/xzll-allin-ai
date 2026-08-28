@@ -12,15 +12,15 @@ Claude Code（CC）是把 Claude 塞进终端、让它帮你改代码的**工程
 
 | 组件 | 一句话主题 | 难度 | 详解 |
 |---|---|---|---|
-| [CLAUDE.md](./03-CLAUDE.md) | 项目说明书，跨会话携带的项目记忆 | 最易 | |
-| [Commands](./04-Commands.md) | `/` 开头的斜杠命令，固定操作一键触发 | 易 | |
-| [Skills](./05-Skills.md) | 可复用工作流，`SKILL.md` 按需加载 | 易-中 | |
-| [MCP](./06-MCP.md) | Model Context Protocol，连外部工具的「USB 口」 | 中 | |
-| [Hooks](./07-Hooks.md) | 事件门禁，脚本拦截危险命令 | 中 | |
-| [Subagent](./08-Subagent.md) | 子代理，独立上下文里跑子任务 | 中 | |
-| [Plan mode](./09-Plan-mode.md) | 只读规划模式，先想清楚再动手 | 易 | |
-| [`claude -p`](./10-非交互CI.md) | 非交互 / CI 模式，脚本里跑 CC | 中 | |
-| [Plugins](./11-Plugins.md) | 打包好的能力合集，一键装齐 | 进阶 | |
+| [CLAUDE.md](./03-CLAUDE.md) | 项目说明书，跨会话携带的项目记忆 | 🟢 入门 | |
+| [Commands](./04-Commands.md) | `/` 开头的斜杠命令，固定操作一键触发 | 🟢 入门 | |
+| [Skills](./05-Skills.md) | 可复用工作流，`SKILL.md` 按需加载 | 🟡 上手 | |
+| [MCP](./06-MCP.md) | Model Context Protocol，连外部工具的「USB 口」 | 🟡 上手 | |
+| [Hooks](./07-Hooks.md) | 事件门禁，脚本拦截危险命令 | 🟡 上手 | |
+| [Subagent](./08-Subagent.md) | 子代理，独立上下文里跑子任务 | 🟡 上手 | |
+| [Plan mode](./09-Plan-mode.md) | 只读规划模式，先想清楚再动手 | 🟢 入门 | |
+| [`claude -p`](./10-非交互CI.md) | 非交互 / CI 模式，脚本里跑 CC | 🟡 上手 | |
+| [Plugins](./11-Plugins.md) | 打包好的能力合集，一键装齐 | 🔴 进阶 | |
 
 ## 其余正文
 

@@ -52,21 +52,21 @@ irm https://claude.ai/install.ps1 | iex
 
 </div>
 
-## 🧭 对号入座：现在该看哪一篇
+## 🧭 按场景导航
 
-上方的武器库按「工具」分，是给知道要找什么的人看的；如果你刚点进来还懵着——**先回答一个问题：你现在是干嘛的？** 对号入座，第一站就定了：
+不知道从哪下手？先看你当前的场景，第一站就不同：
 
-| 你现在是 | 最想先解决什么 | 第一站 |
+| 场景 | 目标 | 推荐起点 |
 |---|---|---|
-| 🆕 头一回用 AI 编程工具 | 装一个能跑的，把第一个任务干完 | [CC 安装与配置](./claude-code/01-安装与配置.md) → [组件总览](./claude-code/02-组件总览.md) |
-| 💻 Claude Code 用了一阵了 | 想更高效、换模型、少踩坑 | [设置与权限](./claude-code/14-设置与权限.md) · [Skills 精选](./claude-code/13-Skills与MCP精选.md) |
-| 🔓 受够闭源，想自己掌控 | 找个开源替代，把 CC 的习惯平移过去 | [OpenCode](./opencode/) → [从 CC 迁移](./opencode/11-从CC迁移.md) |
-| 👥 要给团队立规矩 | 权限、沙箱、自动化，别让 AI 乱来 | [权限与沙箱](./claude-code/14-设置与权限.md) · [Hooks](./claude-code/07-Hooks.md) |
-| 🏗️ 不满足于「用」，想搞懂 | 手搓一个 Agent，看它到底怎么转 | [Agent 开发](./agent开发/) → [00 全景总纲](./agent开发/00-Agent全景总纲.md) |
-| 🧠 想给笔记接上 AI | 本地知识库 + RAG 问答 | [Obsidian](./obsidian/) → [MCP+RAG](./obsidian/03-MCP与RAG知识库.md) |
-| 🦙 想让模型住自己机器 | 数据不出门，断网也能跑 | [本地模型](./本地模型/) → [为什么要本地化](./本地模型/01-为什么要本地化.md) |
+| 🆕 刚接触 AI 编程工具 | 装一个能跑的，完成第一个任务 | [Claude Code 安装与配置](./claude-code/01-安装与配置.md) → [组件总览](./claude-code/02-组件总览.md) |
+| 💻 已在使用 Claude Code | 提升效率、切换模型、避开常见坑 | [设置与权限](./claude-code/14-设置与权限.md) · [Skills 精选](./claude-code/13-Skills与MCP精选.md) |
+| 🔓 计划脱离闭源方案 | 采用开源替代，迁移现有习惯 | [OpenCode](./opencode/) → [从 CC 迁移](./opencode/11-从CC迁移.md) |
+| 👥 团队需建立规范 | 权限管控、沙箱隔离、自动化流程 | [设置与权限](./claude-code/14-设置与权限.md) · [Hooks](./claude-code/07-Hooks.md) |
+| 🏗️ 希望深入 Agent 原理 | 手写 Agent，理解底层运作 | [Agent 开发](./agent开发/) → [全景总纲](./agent开发/00-Agent全景总纲.md) |
+| 🧠 需要知识库与 RAG | 本地笔记 + 可问答知识库 | [Obsidian](./obsidian/) → [MCP+RAG](./obsidian/03-MCP与RAG知识库.md) |
+| 🦙 需要本地部署模型 | 数据本地化、离线运行 | [本地模型](./本地模型/) → [本地化决策](./本地模型/01-为什么要本地化.md) |
 
-知道自己在找什么了？那就不用对号入座，直接翻上面武器库按目录进。
+已明确目标？直接使用上方武器库按目录进入。
 
 ## 💎 这里和官网的区别
 
@@ -133,29 +133,27 @@ irm https://claude.ai/install.ps1 | iex
 
 每条命令 / 参数 / 配置字段 / 文件路径**对照官方文档核实并标注核实日期**。工具更新较快，本仓库尽量跟随，但**以官方文档为最终权威**。
 
-## 🛠️ 装之前看一眼：它要什么
+## 🛠️ 系统与账号要求
 
-每篇正文都有详细安装篇，但先别急着进去——**先问一句：这工具要什么系统、要什么账号、装起来麻不麻烦。** 心里有数再决定装不装：
+每个工具都有独立安装篇，这里先给一张快速判断表——系统、依赖、账号，决定要不要装：
 
-| 工具 | 系统 | 装什么 | 要什么账号 |
+| 工具 | 系统 | 安装方式 | 账号要求 |
 |---|---|---|---|
-| **Claude Code** | macOS / Linux / WSL / Windows | 原生二进制（无需 Node），一条命令 | Claude 账号，登一次 |
-| **OpenCode** | macOS / Linux / Windows | npm 包 + Node 18+ | 各家模型 API key（或接本地模型，零账号） |
+| **Claude Code** | macOS / Linux / WSL / Windows | 原生二进制（无需 Node），一条命令 | Claude 账号，登录一次 |
+| **OpenCode** | macOS / Linux / Windows | npm 包 + Node 18+ | 模型 API key（或本地模型，无需账号） |
 | **Codex** | macOS / Windows / Linux | 桌面应用 或 CLI | OpenAI 账号 |
-| **Obsidian** | macOS / Windows / Linux / 移动端 | 本体免费安装 | 不用，纯本地 |
-| **Ollama / vLLM** | macOS / Linux / Windows | 各装各的包 | 不用，模型住你机器上（吃 GPU） |
+| **Obsidian** | macOS / Windows / Linux / 移动端 | 本体免费安装 | 无 |
+| **Ollama / vLLM** | macOS / Linux / Windows | 各自安装包 | 无（依赖 GPU） |
 
-一句话挑：想「零账号、全本地」→ Obsidian + Ollama；愿意登一次账号换最强编码体验 → CC / Codex。详细安装步骤还是以各篇正文为准。
+选择参考：追求零账号、全本地 → Obsidian + Ollama；需要最强编码体验 → Claude Code / Codex。详细安装步骤以各篇正文为准。
 
-## 📊 数字说话
+## 📊 仓库概览
 
-懒得一篇篇翻？几个数先给你个底：
+- **82 篇正文**，11 个目录，覆盖从安装到手写 Agent 的完整链路
+- **70 张手绘配图**，全部为可编辑的 drawio 源文件
+- **每篇标注核实日期**，以官方文档为最终权威
 
-- **82 篇正文**，11 个目录，从「装好 Claude Code」到「手搓一个 Agent」一次铺开
-- **70 张手绘彩图**，全是 drawio 源文件可改可重导，不是网图
-- **每篇头部标注核实日期**，以官方文档为最终权威——查得到出处，用得放心
-
-正文是沉淀版，想看持续更新的实战直播 → [掘金主页](https://juejin.cn/user/1239904847403927/posts)。
+正文为沉淀版本，持续更新的实战内容见 [掘金主页](https://juejin.cn/user/1239904847403927/posts)。
 
 ## 关于作者
 
