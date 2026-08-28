@@ -1,65 +1,33 @@
 <mxfile host="app.diagrams.net" type="device">
   <diagram id="xzll-banner" name="Banner">
-    <mxGraphModel dx="2400" dy="640" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="640" math="0" shadow="0">
+    <mxGraphModel dx="900" dy="360" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="360" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
 
-        <!-- 左侧标题区 -->
-        <mxCell id="title" value="&lt;font color=&quot;#DC2626&quot;&gt;XZLL&lt;/font&gt; · AI 开发工具中文指南" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=42;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
-          <mxGeometry x="60" y="120" width="760" height="62" as="geometry"/>
+        <!-- 大标题区（上） -->
+        <mxCell id="title" value="&lt;font color=&quot;#DC2626&quot;&gt;XZLL&lt;/font&gt; · AI 开发工具中文指南" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=38;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="0" y="30" width="900" height="52" as="geometry"/>
         </mxCell>
-        <mxCell id="subtitle" value="工具 · 框架 · 实战 · 无废话，源自官网" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=19;fontColor=#475569;" vertex="1" parent="1">
-          <mxGeometry x="66" y="192" width="660" height="32" as="geometry"/>
+        <mxCell id="subtitle" value="工具 · 框架 · 实战 · 无废话，源自官网" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=17;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="0" y="86" width="900" height="28" as="geometry"/>
         </mxCell>
-        <mxCell id="underline" value="" style="endArrow=open;html=1;rounded=1;curved=1;sketch=1;strokeWidth=3;strokeColor=#F59E0B;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="72" y="238" as="sourcePoint"/>
-            <mxPoint x="780" y="232" as="targetPoint"/>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="meta" value="82 篇指南 · 70 张手绘彩图 · 全部对照官方文档核实" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=15;fontColor=#94A3B8;" vertex="1" parent="1">
-          <mxGeometry x="70" y="258" width="620" height="28" as="geometry"/>
-        </mxCell>
-        <mxCell id="stamp" value="无废话 · 源自官网" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;sketch=1;rotation=-3;fontFamily=PingFang SC;fontSize=16;fontStyle=1;fontColor=#DC2626;fillColor=#FFFFFF;strokeColor=#DC2626;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="2120" y="18" width="220" height="56" as="geometry"/>
+        <mxCell id="meta" value="82 篇指南 · 70 张手绘彩图 · 全部对照官方文档核实" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=13;fontColor=#94A3B8;" vertex="1" parent="1">
+          <mxGeometry x="0" y="118" width="900" height="24" as="geometry"/>
         </mxCell>
 
-        <!-- 第一排：5 个工具 -->
-        <mxCell id="tool-cc" value="Claude Code&lt;br&gt;&lt;font style=&quot;font-size:13px&quot; color=&quot;#14532D&quot;&gt;终端编程主力&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;sketch=1;rotation=1.2;fontFamily=PingFang SC;fontSize=21;fontStyle=1;fontColor=#14532D;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="900" y="90" width="280" height="110" as="geometry"/>
+        <!-- 四张代表卡 -->
+        <mxCell id="tool-cc" value="Claude Code&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#14532D&quot;&gt;终端编程主力&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;sketch=1;rotation=1.2;fontFamily=PingFang SC;fontSize=26;fontStyle=1;fontColor=#14532D;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="180" width="190" height="120" as="geometry"/>
         </mxCell>
-        <mxCell id="tool-oc" value="OpenCode&lt;br&gt;&lt;font style=&quot;font-size:13px&quot; color=&quot;#1E3A8A&quot;&gt;开源自托管首选&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;sketch=1;rotation=-1.4;fontFamily=PingFang SC;fontSize=21;fontStyle=1;fontColor=#1E3A8A;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="1190" y="86" width="280" height="110" as="geometry"/>
+        <mxCell id="tool-oc" value="OpenCode&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#1E3A8A&quot;&gt;开源自托管首选&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;sketch=1;rotation=-1.4;fontFamily=PingFang SC;fontSize=26;fontStyle=1;fontColor=#1E3A8A;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="270" y="176" width="190" height="120" as="geometry"/>
         </mxCell>
-        <mxCell id="tool-codex" value="Codex&lt;br&gt;&lt;font style=&quot;font-size:13px&quot; color=&quot;#3730A3&quot;&gt;OpenAI 官方 Agent&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;sketch=1;rotation=1.5;fontFamily=PingFang SC;fontSize=21;fontStyle=1;fontColor=#3730A3;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="1480" y="92" width="280" height="110" as="geometry"/>
+        <mxCell id="tool-codex" value="Codex&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#3730A3&quot;&gt;OpenAI 官方 Agent&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;sketch=1;rotation=1.5;fontFamily=PingFang SC;fontSize=26;fontStyle=1;fontColor=#3730A3;fillColor=#E0E7FF;strokeColor=#6366F1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="480" y="182" width="190" height="120" as="geometry"/>
         </mxCell>
-        <mxCell id="tool-hermes" value="Hermes&lt;br&gt;&lt;font style=&quot;font-size:13px&quot; color=&quot;#78350F&quot;&gt;自我改进型 Agent&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;sketch=1;rotation=-1.1;fontFamily=PingFang SC;fontSize=21;fontStyle=1;fontColor=#78350F;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="1770" y="88" width="280" height="110" as="geometry"/>
-        </mxCell>
-        <mxCell id="tool-openclaw" value="OpenClaw&lt;br&gt;&lt;font style=&quot;font-size:13px&quot; color=&quot;#831843&quot;&gt;消息平台 AI 助手&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=13;sketch=1;rotation=-1.3;fontFamily=PingFang SC;fontSize=21;fontStyle=1;fontColor=#831843;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="2060" y="90" width="280" height="110" as="geometry"/>
-        </mxCell>
-
-        <!-- 第二排：6 个目录 -->
-        <mxCell id="tool-obsidian" value="Obsidian&lt;br&gt;&lt;font style=&quot;font-size:13px&quot; color=&quot;#134E4A&quot;&gt;本地知识库 AI 化&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;sketch=1;rotation=1.1;fontFamily=PingFang SC;fontSize=21;fontStyle=1;fontColor=#134E4A;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="900" y="285" width="225" height="108" as="geometry"/>
-        </mxCell>
-        <mxCell id="tool-loop" value="Loop 工程&lt;br&gt;&lt;font style=&quot;font-size:13px&quot; color=&quot;#7C2D12&quot;&gt;长期自动化&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;sketch=1;rotation=-1.5;fontFamily=PingFang SC;fontSize=21;fontStyle=1;fontColor=#7C2D12;fillColor=#FFEDD5;strokeColor=#F97316;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="1155" y="291" width="225" height="108" as="geometry"/>
-        </mxCell>
-        <mxCell id="tool-prompt" value="Prompt 工程&lt;br&gt;&lt;font style=&quot;font-size:13px&quot; color=&quot;#4C1D95&quot;&gt;上下文工程&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=13;sketch=1;rotation=1.3;fontFamily=PingFang SC;fontSize=21;fontStyle=1;fontColor=#4C1D95;fillColor=#EDE9FE;strokeColor=#8B5CF6;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="1410" y="285" width="225" height="108" as="geometry"/>
-        </mxCell>
-        <mxCell id="tool-local" value="本地模型&lt;br&gt;&lt;font style=&quot;font-size:13px&quot; color=&quot;#064E3B&quot;&gt;Ollama · vLLM&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;sketch=1;rotation=-1.2;fontFamily=PingFang SC;fontSize=21;fontStyle=1;fontColor=#064E3B;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="1665" y="291" width="225" height="108" as="geometry"/>
-        </mxCell>
-        <mxCell id="tool-agendev" value="Agent 开发&lt;br&gt;&lt;font style=&quot;font-size:13px&quot; color=&quot;#1E3A8A&quot;&gt;亲手造 Agent&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=13;sketch=1;rotation=1.4;fontFamily=PingFang SC;fontSize=21;fontStyle=1;fontColor=#1E3A8A;fillColor=#DBEAFE;strokeColor=#60A5FA;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="1920" y="285" width="225" height="108" as="geometry"/>
-        </mxCell>
-        <mxCell id="tool-agengraph" value="Agent 框架&lt;br&gt;&lt;font style=&quot;font-size:13px&quot; color=&quot;#701A75&quot;&gt;LangChain · LangGraph&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;sketch=1;rotation=-1.3;fontFamily=PingFang SC;fontSize=21;fontStyle=1;fontColor=#701A75;fillColor=#FAE8FF;strokeColor=#C026D3;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="2175" y="281" width="225" height="108" as="geometry"/>
+        <mxCell id="tool-agendev" value="Agent 开发&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#1E3A8A&quot;&gt;亲手造 Agent&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=13;sketch=1;rotation=-1.2;fontFamily=PingFang SC;fontSize=26;fontStyle=1;fontColor=#1E3A8A;fillColor=#DBEAFE;strokeColor=#60A5FA;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="690" y="178" width="180" height="120" as="geometry"/>
         </mxCell>
       </root>
     </mxGraphModel>
