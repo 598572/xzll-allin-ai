@@ -113,21 +113,19 @@ irm https://claude.ai/install.ps1 | iex
 
 👉 **[还有 97 篇，去掘金主页继续逛 →](https://juejin.cn/user/1239904847403927/posts)**
 
-<details>
-<summary><b>🖼️ 先看看里面的内容长什么样</b></summary>
-<br/>
+## 🖼️ 里面长什么样
+
+空口无凭，直接看图——全仓 70 张这种手绘彩图，处处是这种一眼抓住重点的图：
 
 <img src="./assets/cc-components.png" width="720" alt="Claude Code 组件全景"/>
 
-<sub>↑ Claude Code 组件全景——全仓 60+ 张这种手绘彩图，处处是这种一眼抓住重点的图。</sub>
+<sub>↑ Claude Code 组件全景——九大组件围着 Tool Loop 内核转，入口、权限、能力复用一目了然。</sub>
 
 <br/>
 
 <img src="./assets/codex-sandbox-matrix.png" width="720" alt="审批模式×沙箱档位九宫格"/>
 
 <sub>↑ Codex 审批×沙箱九宫格——四个推荐落点直接标好命令，照抄就能用。</sub>
-
-</details>
 
 ## 📖 质量红线
 
