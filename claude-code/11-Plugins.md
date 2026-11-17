@@ -4,7 +4,7 @@
 >
 > ← 回 [02-组件总览](./02-组件总览.md) | 完整命令见 [12-命令速查表](./12-命令速查表.md) | Skills 与 MCP 精选见 [13-Skills与MCP精选](./13-Skills与MCP精选.md)
 >
-> 对照 [code.claude.com/docs/en/plugins](https://code.claude.com/docs/en/plugins) 核实，核实日期 **2026-08-27**，CC 版本以官方为准。
+> 对照 [code.claude.com/docs/en/plugins](https://code.claude.com/docs/en/plugins) 与 [plugins 参考页](https://code.claude.com/docs/en/plugins-reference) 核实，核实日期 2026-08-27，**2026-11-17 增量复核字段表/数据目录/LSP 节**；CC 版本以官方为准。
 
 **① 一句话**：插件是「打包好的能力合集」——一个插件里可以同时装几个 Skills、几个 Subagent、几个 Hooks、几个 MCP 服务，你一键装上就全有。
 
@@ -47,6 +47,33 @@ my-plugin/
 ```
 
 - `name` 是唯一标识，也是 skill 的命名空间前缀；`version` 可选（没写就从市场源取）；`author` 可选、推荐对象形式。要挂主页、仓库、许可证，可加 `homepage` / `repository` / `license` 字段。
+
+**plugin.json 完整字段参考**（对照官方参考页，2026-11-17 核实；`strict` / `compatibility` 是 **marketplace 条目**的字段，不在 plugin.json 里——别写错地方）：
+
+| 字段 | 说明 |
+|---|---|
+| `name` | **唯一必填**；kebab-case，禁 `@` `:` 空格、路径分隔符、控制字符与双向格式字符 |
+| `displayName` / `version` / `description` | 展示名、版本、描述 |
+| `author` | 对象：`name` 必填，`email` / `url` 可选 |
+| `homepage` / `repository` / `license` | 主页 / 仓库 / 许可证（SPDX 标识） |
+| `keywords` | 目录检索关键词 |
+| `defaultEnabled` | 默认 `true`；设 `false` 则装了不启用，需用户手动开 |
+| `userConfig` | **插件的用户设置项声明**：每项 `type`（string/number/boolean/directory/file）+ `title` + `description` 必填，可选 `default` / `options` / `required` / `sensitive` / `min` / `max`——装插件时向用户收集，hook 进程里用 `CLAUDE_PLUGIN_OPTION_<KEY>` 读值 |
+| `metadata` | 自由 JSON 对象，放你的自定义元数据 |
+| `icon` / `documentationUrl` / `supportUrl` / `privacyPolicyUrl` / `termsOfServiceUrl` | 目录列表展示用 |
+| `dependencies` | 依赖的其他插件 |
+| 资源声明字段 | `skills` / `commands` / `agents` / `hooks` / `mcpServers` / `lspServers` / `outputStyles` / `workflows` / `types` / `channels` / `experimental`（含 themes / monitors / evals）——不写则按默认目录约定扫描 |
+
+**数据与运行时环境**（写有状态插件必读）：
+
+| 变量 | 指向 | 生命周期 |
+|---|---|---|
+| `${CLAUDE_PLUGIN_ROOT}` | 当前安装版本的绝对路径 | **插件更新即变——只读资源用，别存状态** |
+| `${CLAUDE_PLUGIN_DATA}` | `~/.claude/plugins/data/<id>/` | 首次引用自动创建；**跨插件更新保留**；卸载最后一处安装时默认删除（`--keep-data` 可保留）。缓存、数据库、用户产出一律放这 |
+
+一句口诀：**代码资源读 ROOT，用户状态写 DATA**——分不清这条，插件一升级用户数据就丢。
+
+**LSP 插件**：`.lsp.json`（或 plugin.json 的 `lspServers` 字段，接受 JSON 文件/内联 map/数组）把语言服务器接进 CC——装了 gopls-lsp 这类插件后，CC 能实时看到类型错误与诊断，等 于给它配了「IDE 的眼睛」。核心字段（官方参考页口径）：`command`（必填）、`extensionToLanguage`（必填，`.go`→`go` 的映射）、`args` / `env` / `transport`（默认 stdio）、`initializationOptions` / `settings`、超时三件套 `startupTimeout` / `shutdownTimeout` / `requestTimeout`（默认 60000ms，需 v2.1.288+）、`restartOnCrash`（默认 true）/ `maxRestarts`、`diagnostics`（默认 true）。
 
 本地开发调试：
 

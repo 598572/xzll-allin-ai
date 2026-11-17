@@ -4,7 +4,7 @@
 >
 > ← 回 [02-组件总览](./02-组件总览.md) | 完整命令见 [12-命令速查表](./12-命令速查表.md)
 >
-> 对照 [code.claude.com/docs/zh-CN/hooks](https://code.claude.com/docs/zh-CN/hooks) 核实，核实日期 **2026-08-27**，CC 版本以官方为准。
+> 对照 [code.claude.com/docs/zh-CN/hooks](https://code.claude.com/docs/zh-CN/hooks) 核实，核实日期 **2026-08-27**，CC 版本以官方为准。**2026-11-17 增量复核**官方 [hooks reference（英文页）](https://code.claude.com/docs/en/hooks)，新增：stdin JSON 输入 schema 专节、两份可跑脚本、`PreModelSwitch`/`PostModelSwitch` 事件、`onFailure` 字段、prompt/agent hook 并发上限。
 
 **① 一句话**：Hooks 是「在 CC 执行特定动作的瞬间自动触发的处理器」——比如每次 CC 要跑 `Bash` 命令前，先过你的检查脚本，危险命令（`rm -rf /`）直接拦下。
 
@@ -66,10 +66,12 @@
 | `command` | 跑 shell 命令；stdin 收 JSON，靠退出码 + stdout 传结果 | 稳定 / 600s | 拦危险命令、格式化、跑测试（**推荐主力**） |
 | `http` | 把事件 JSON POST 给一个 URL；响应体用同一套 JSON 输出格式 | 实验性 / 600s | 送到本地验证服务、企业审计网关 |
 | `mcp_tool` | 调用已连接 MCP 服务器的工具；工具文本输出当 stdout | 实验性 / 600s | 写文件后调 `security_scan` 工具 |
-| `prompt` | 发提示给快速模型（默认 Haiku）做单轮 yes/no 判断 | 实验性 / 30s | 「该不该让它停」「提示是否合规」 |
+| `prompt` | 发提示给模型（默认用 CC 后台功能模型）做单轮 yes/no 判断 | 实验性 / 30s | 「该不该让它停」「提示是否合规」 |
 | `agent`（实验性） | 生成 subagent，能用 Read/Grep/Glob 查文件后返回判断 | 实验性 / 60s | 要看实际文件 / 测试输出才能判的复杂条件 |
 
-> `command` / `http` / `mcp_tool` 默认 600s；`prompt` 默认 30s；`agent` 默认 60s。`UserPromptSubmit` 把前三个压到 30s，`MessageDisplay` 压到 10s；`SessionEnd` 全事件**共享 1.5 秒预算**（单 hook 设了更长 timeout 会抬到该值，最高 60s）。**单位统一是秒**（http 也是秒，不是毫秒）。
+> `command` / `http` / `mcp_tool` 默认 600s；`prompt` 默认 30s；`agent` 默认 60s。`UserPromptSubmit`、`PreModelSwitch`、`PostModelSwitch` 把前三个压到 30s，`MessageDisplay` 压到 10s；`SessionEnd` 全事件**共享 1.5 秒预算**（单 hook 设了更长 timeout 会抬到该值，最高 60s）。**单位统一是秒**（http 也是秒，不是毫秒）。
+>
+> **并发与去重（2026-11-17 核实）**：同一事件匹配到的 hook 并行跑；**prompt / agent 型同时最多 12 个**在跑，超出的排队等空位、各自 timeout 从开跑才计时。同一 handler 在多个 settings 文件里重复定义**只跑一次**（插件/skill 里的副本独立计算）。同期可用的 handler 新字段：`statusMessage`（hook 运行时的自定义 spinner 文案）、`onFailure`（见下文专节）、skill frontmatter hook 专属的 `once: true`（首次成功跑完自动移除）。
 
 **MCP 工具 hook 字段**（`type: "mcp_tool"`）：
 
@@ -103,7 +105,7 @@
 | | `StopFailure` | 轮次因 API 错误（限流 / 鉴权）结束 | 否 | 输出与退出码全被忽略 |
 | | `PreCompact` / `PostCompact` | 压缩前 / 压缩后 | Pre 可阻止 | Pre：`decision:"block"` |
 | **工具调用** | `PreToolUse` | 工具执行前 | 是 | `permissionDecision`：allow/deny/ask/defer |
-| | `PostToolUse` | 工具成功后 | 否（已跑完） | `decision:"block"` 反馈 + `updatedToolOutput` 改结果 |
+| | `PostToolUse` | 工具成功后 | 否（已跑完） | `decision:"block"` 反馈 + `updatedToolOutput` 改结果 + `classifierContext` 给 auto 分类器注记（v2.1.236+） |
 | | `PostToolUseFailure` | 工具失败后 | 否 | additionalContext |
 | | `PostToolBatch` | 一整批并行工具调用都跑完、下一次模型调用前 | 是 | additionalContext / `decision:"block"` 停循环 |
 | **权限** | `PermissionRequest` | 权限对话框要弹给用户时 | 是 | `decision.behavior`：allow/deny + `updatedInput` |
@@ -121,6 +123,8 @@
 | | `FileChanged` | 监视的磁盘文件改动 | 否 | `watchPaths` 动态更新 |
 | | `WorktreeCreate` | `claude --worktree` 或 subagent `isolation:"worktree"` | 是（任何非零退出都中止） | 返回新建 worktree 绝对路径 |
 | | `WorktreeRemove` | worktree 被移除（退出 / subagent 结束） | 否 | 清理副作用 |
+| **模型切换** | `PreModelSwitch` | 模型切换应用前（`/model`、`Option+P` 选择器、fast mode 换模型、SDK `set_model`；不含自动回退） | 是（v2.1.251+） | `permissionDecision`：allow/deny/ask + 切换成本预估字段 |
+| | `PostModelSwitch` | 会话模型已变更后（含自动回退、`opusplan` 进出 plan、恢复会话） | 否（v2.1.251+） | `additionalContext` 随切换后首个请求注入 |
 | **MCP 引出** | `Elicitation` | MCP 服务器在工具调用中请求用户输入 | 是 | `action`：accept/decline/cancel + `content` |
 | | `ElicitationResult` | 用户回应 MCP 引出后、回包发回服务器前 | 是 | `action` 覆盖用户响应 |
 
@@ -189,6 +193,173 @@ PreToolUse 不用顶级 `decision`，而是在 `hookSpecificOutput` 里返回 `p
 
 > 已弃用：PreToolUse 旧版顶级 `decision` / `reason`（值 `approve` / `block`）→ 改用 `permissionDecision`（`approve→allow`、`block→deny`）。`PostToolUse` / `Stop` 等其他事件仍用顶级 `decision`。
 
+## stdin JSON 输入 schema（hook 收到什么）
+
+`command` 型 hook 从 stdin 收一份事件 JSON（`http` 型 hook 收同一份作为 POST body）。字段分两层：**所有事件共有的公共字段 + 各事件专属字段**（对照官方 hooks reference 核实，2026-11-17）。
+
+### 公共字段（所有事件都可能出现）
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `session_id` | string | 当前会话 ID |
+| `prompt_id` | string | 当前用户提示的 UUID（与 OpenTelemetry 的 `prompt.id` 对应，可做链路关联）；首条用户输入前缺席 |
+| `transcript_path` | string | 会话转录 JSONL 路径。**异步写入、可能滞后**——要拿本轮最终回复别读它，用 Stop / SubagentStop 的 `last_assistant_message` |
+| `cwd` | string | hook 触发时的工作目录 |
+| `scratchpad_dir` | string | 会话 scratchpad 目录（临时工作文件所在）；无 scratchpad 时缺席（v2.1.257+） |
+| `permission_mode` | string | 当前权限模式：`default` / `plan` / `acceptEdits` / `auto` / `dontAsk` / `bypassPermissions`。界面叫 **Manual 的模式传回来仍是 `default`**、绝不是 `manual`，匹配 `default` 的旧脚本不受影响。并非每个事件都带此字段，以各事件示例为准 |
+| `effort` | object | `{ "level": "..." }`：hook 运行时的实际 effort 档（含 skill / subagent / ultrathink 抬档后的结果）。带工具上下文的事件（PreToolUse / PostToolUse / Stop / SubagentStop 等）在支持 effort 的模型上才有；`$CLAUDE_EFFORT` 环境变量同值 |
+| `hook_event_name` | string | 触发的事件名，脚本按它分发逻辑 |
+
+**代理身份字段**（hook 跑在子代理 / in-process teammate / `--agent` 会话里时）：
+
+| 字段 | 说明 |
+|---|---|
+| `agent_id` | 所在子代理或 teammate 的唯一 ID |
+| `agent_type` | 代理名（如 `"Explore"`、自定义代理 frontmatter 的 `name`；插件代理是 `插件名:代理名` 形式）。会话用 `--agent` 启动、或 hook 在子代理内触发时出现；子代理自身的 type 优先于会话的 `--agent` 值 |
+
+> `model` 字段**只有 SessionStart 可能带**且不保证有（`/clear` 后或会话恢复时可能缺席）；模型切换事件带的是 `from_model` / `to_model`。**没有 `$CLAUDE_MODEL` 环境变量**——脚本里能读到的 `$ANTHROPIC_MODEL` 是你自己 export 的那份，`/model` 切换不会更新它。
+
+### 各事件专属字段（常用事件速查）
+
+| 事件 | 专属字段 |
+|---|---|
+| `PreToolUse` / `PermissionRequest` | `tool_name`、`tool_input`（工具入参；文件工具的 `file_path` **恒为绝对路径**，Windows 带反斜杠分隔符）、`tool_use_id`；MCP 工具另有 `mcp_server` 对象（`name` + `source` 来源，v2.1.274+） |
+| `PostToolUse` | 同上 + `tool_response`（工具结果，schema 随工具） |
+| `PostToolUseFailure` | `tool_name`、`tool_input`、`tool_use_id` + 顶层 `error`（错误文本）、`is_interrupt`（是否用户打断）、`duration_ms`（耗时毫秒） |
+| `PostToolBatch` | `tool_calls`：数组，每项含 `tool_name` / `tool_input` / `tool_use_id` / `tool_response`（与模型看到的 `tool_result` 同内容，可能很大，按需解析） |
+| `PermissionDenied` | `tool_name`、`tool_input`、`tool_use_id`、`reason`（分类器判定多数会带规则名如 `[Data Exfiltration]`；无判定 / 分类器不可用是固定文案） |
+| `UserPromptSubmit` | `prompt`（提交原文；折叠的粘贴内容会展开；键入 `/skill` 时收到的就是你敲的那行、不是展开后的内容）、`session_title`（有自定义标题时） |
+| `UserPromptExpansion` | `expansion_type`（`slash_command` / `mcp_prompt`）、`command_name`、`command_args`、`command_source`、`prompt` |
+| `Stop` / `SubagentStop` | `stop_hook_active`、`last_assistant_message`（本轮最终回复文本，**别去 parse transcript**）、`background_tasks`、`session_crons`（区分「会话真结束」还是「等后台任务唤醒」，v2.1.251+）；SubagentStop 另有 `agent_id`、`agent_type`、`agent_transcript_path`（子代理自己的转录，嵌在主转录的 `subagents/` 下） |
+| `SessionStart` | `source`（`startup` / `resume` / `clear` / `compact` / `fork`，即 matcher 取值）、可选 `model` / `agent_type` / `session_title`；`resume` / `fork` 且转录已有回复时再给 4 个恢复成本预估字段：`seconds_since_last_response`、`context_tokens`、`prompt_cache_likely_expired`、`estimated_cache_write_usd`（v2.1.251+） |
+| `PreCompact` / `PostCompact` | `trigger`（`manual` / `auto`）、`custom_instructions`（`/compact` 传入的指令；auto 时为 null） |
+| `Notification` | `message`（通知文本）、`title`（可选）、`notification_type`（即 matcher 匹配的通知类型） |
+| `MessageDisplay` | `turn_id`、`message_id`、`index`（本消息第几批，0 起）、`final`（最后一批为 true）、`delta`（自上批新增的整行文本） |
+| `PreModelSwitch` / `PostModelSwitch` | `from_model`、`to_model`、`requested_model`（请求点名的别名/ID，default 请求为 null）、`source`（`command` / `picker` / `sdk`；PostModelSwitch 另有 `auto` / `resume`）、`context_tokens`、`prompt_cache_warm`、`cache_ttl`、`estimated_cache_write_usd`、`pricing`（详见下文「模型切换 hook」） |
+| `SessionEnd` | `reason`（会话结束原因） |
+| `SubagentStart` | `agent_id`、`agent_type`（matcher 按它过滤） |
+
+一个 PreToolUse（Bash 工具）的完整 stdin 示例：
+
+```json
+{
+  "session_id": "abc123",
+  "prompt_id": "550e8400-e29b-41d4-a716-446655440000",
+  "transcript_path": "/home/user/.claude/projects/.../transcript.jsonl",
+  "cwd": "/home/user/my-project",
+  "permission_mode": "default",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "npm test",
+    "description": "Run test suite",
+    "timeout": 120000,
+    "run_in_background": false
+  },
+  "tool_use_id": "toolu_01ABC123..."
+}
+```
+
+## 两份可直接跑的入门脚本
+
+### block-rm.sh：拦 `rm -rf`（PreToolUse）
+
+存到 `${CLAUDE_PROJECT_DIR}/.claude/hooks/block-rm.sh` 并 `chmod +x`。依赖 `jq` 解析 stdin JSON（官方示例同款依赖）：
+
+```bash
+#!/usr/bin/env bash
+# PreToolUse hook：拦截指向关键路径的 rm -rf
+# 配置建议：matcher "Bash" + if "Bash(rm *)" 预过滤，减少无关触发
+
+set -euo pipefail
+
+# 1. stdin 只能读一次，先存变量
+INPUT=$(cat)
+
+# 2. 提取工具名与命令字段；jq 解析失败时 exit 0 放行（fail-open，别把会话卡死）
+TOOL_NAME=$(echo "$INPUT" | jq -r '.tool_name // empty') || exit 0
+COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command // empty') || exit 0
+
+# 3. 只处理 Bash 工具
+[ "$TOOL_NAME" = "Bash" ] || exit 0
+
+# 4. 危险判定：rm 带 r+f 标志，且目标串出现关键路径
+#    （教学版正则，够拦 rm -rf /、rm -rf ~、rm -rf $HOME、rm -rf ~/*；
+#      分离标志 rm -r -f /、长标志 --recursive 不在覆盖内——生产请按
+#      团队风险面扩模式，硬保证配合 deny 规则与关键路径熔断）
+if echo "$COMMAND" | grep -qE 'rm[[:space:]]+(-[a-zA-Z]+[[:space:]]+)*(-[a-zA-Z]*[rR][a-zA-Z]*[fF][a-zA-Z]*|-[a-zA-Z]*[fF][a-zA-Z]*[rR][a-zA-Z]*)[[:space:]]+(/|~|\*|\$HOME)([[:space:]/*]|$)'; then
+  # 5. exit 2 = 强制阻止；stderr 会反馈给 Claude，让它知道为什么被拦
+  echo "blocked: 检测到 rm -rf 指向关键路径（/ ~ \$HOME），已由 block-rm.sh 拦截" >&2
+  exit 2
+fi
+
+# 6. 其余命令放行
+exit 0
+```
+
+要点：**要阻止必须 exit 2**（exit 1 只是普通错误、命令照跑）；判断逻辑要落在脚本里而不是只信 `if` 预过滤——`if` 是尽力而为，复合命令解析不了照样放行；模式列表按团队风险面扩充（fork 炸弹、`mkfs.`、`dd if=.+of=/dev/`）。文首 ③ 说「返回 `permissionDecision: deny`」是 JSON 输出写法（stdout 打印 JSON、exit 0），与本脚本的 exit 2 写法**两选一即可**，效果等价。
+
+### auto-format.py：写文件后自动格式化（PostToolUse）
+
+存到 `${CLAUDE_PROJECT_DIR}/.claude/hooks/auto-format.py` 并 `chmod +x`。Python 3 标准库即可，无第三方依赖：
+
+```python
+#!/usr/bin/env python3
+"""PostToolUse hook：Write/Edit 成功后对目标文件跑 formatter。
+
+示例按 .py 扩展名分流（换成 prettier / black / clang-format 同理）。
+"""
+import json
+import os
+import subprocess
+import sys
+
+
+def main():
+    # 1. stdin 是 UTF-8 JSON；显式按 utf-8 解码，防 Windows GBK 控制台下中文乱码
+    raw = sys.stdin.buffer.read()
+    event = json.loads(raw.decode("utf-8", errors="replace"))
+
+    # 2. 事件与工具双重过滤：只关心成功的文件写入
+    if event.get("hook_event_name") != "PostToolUse":
+        return
+    if event.get("tool_name") not in ("Write", "Edit"):
+        return
+
+    # 3. 文件工具的 file_path 恒为绝对路径，直接用；Windows 下是反斜杠，同样可用
+    file_path = (event.get("tool_input") or {}).get("file_path", "")
+    if not file_path or not file_path.endswith(".py"):
+        return
+    if not os.path.isfile(file_path):  # 文件可能已被后续操作移走
+        return
+
+    # 4. 跑 formatter（示例 ruff；换 black 则 ["black", "-q", file_path]）
+    try:
+        result = subprocess.run(
+            ["ruff", "format", file_path],
+            capture_output=True, text=True, timeout=25,
+        )
+    except subprocess.TimeoutExpired:
+        print(f"auto-format: ruff 超时，跳过 {file_path}", file=sys.stderr)
+        return
+
+    # 5. PostToolUse 无法向用户界面输出（CC 只显示「Hook 执行成功」），
+    #    失败结果落日志文件便于排查
+    if result.returncode != 0:
+        log = os.path.join(os.path.dirname(os.path.abspath(__file__)), "auto-format.log")
+        with open(log, "a", encoding="utf-8") as f:
+            f.write(f"[fail] {file_path}\n{result.stderr}\n")
+
+    # 6. 无论成败都正常退出：格式化失败不该阻断主流程（exit 1 在这里
+    #    也只是非阻断错误，但保持 0 语义最干净）
+
+
+if __name__ == "__main__":
+    main()
+```
+
+要点：PostToolUse **已无法阻止**工具执行，别在它上面做门禁（那是 PreToolUse 的事）；要给 Claude 反馈用 JSON 输出的 `decision:"block"` + `reason`（回喂工具结果旁）或 `additionalContext`；中文/编码统一 `encoding="utf-8"`，Windows 脚本开头可再包一层 `sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")`。
+
 ## 退出码：0 / 2 / 其他
 
 退出码是 hook 的「允许 / 阻止 / 出错」三态信号（仅 command hook）：
@@ -202,6 +373,19 @@ PreToolUse 不用顶级 `decision`，而是在 `hookSpecificOutput` 里返回 `p
 > **关键坑**：传统 Unix 失败码是 1，但 hook 里 **exit 1 不阻止**——CC 当成非阻止错误继续走。要阻止**必须 exit 2**。唯一例外：`WorktreeCreate` 任何非零退出码都中止创建。
 
 不同事件 exit 2 的效果不同（详见官网「每个事件的退出代码 2 行为」）：PreToolUse 阻止工具调用、UserPromptSubmit 删提示、Stop 让 Claude 继续、ConfigChange 阻止配置生效（`policy_settings` 例外）；PostToolUse / SessionStart / Notification / SessionEnd / CwdChanged / FileChanged 等**不可阻止**，exit 2 只是把 stderr 显示给用户。
+
+## onFailure：hook 挂掉时放不放行（v2.1.295+）
+
+`command` / `http` 型 hook 可加 `"onFailure": "block"`：hook **失败**（脚本崩了、settings 里路径写错起不来）或**超时**时，把触发它的动作一并拦下，而不是默认的「当非阻断错误、动作照跑」：
+
+```json
+{ "type": "command",
+  "command": "node ${CLAUDE_PROJECT_DIR}/.claude/hooks/check-command.js",
+  "onFailure": "block" }
+```
+
+- 官方明确：**超时**的 PreToolUse `command`/`http`/`mcp_tool` hook 默认**不拦**工具调用（调用继续走正常权限流）——别指望一个卡死的 hook 当门禁；要拦就配 `onFailure: "block"`。拦下时错误信息带 `failed; blocking because onFailure is "block"`。
+- 适合策略型 hook：路径写错时 **fail-closed**（拦）而不是 fail-open（全放行）。策略 hook 首跑时盯一眼——settings 里拼错路径意味着 hook 从未执行、一切照放。
 
 ## 注入上下文：additionalContext（四种位置）
 
@@ -245,6 +429,38 @@ SessionStart 除了通用字段和 `additionalContext`，还能返回这些事�
 | `reloadSkills` | `true` 时让 CC 在 SessionStart hook 跑完后**重扫 skill / 命令目录**——hook 现装的 skill 同会话就能用 |
 
 matcher 值对应会话启动方式：`startup` / `resume` / `clear` / `compact` / `fork`（分叉子代理/`context: fork` 也走 SessionStart）。
+
+## 模型切换 hook（PreModelSwitch / PostModelSwitch，v2.1.251+）
+
+官方 hooks reference 新增的一对事件（2026-11-17 核实），覆盖「换模型」这个动作的前后门禁：
+
+| 事件 | 触发 | 可阻断 | 典型用法 |
+|---|---|---|---|
+| `PreModelSwitch` | `/model <名>`、`Option+P` 选择器、`/config` 的 Model 设置、fast mode 换模型、SDK `set_model` 等**用户/客户端请求的切换**应用前 | 是（block / ask） | 拦退休模型、切前先确认；stdin 自带**切换成本预估**（`context_tokens`、`prompt_cache_warm`、`cache_ttl`、`estimated_cache_write_usd`），可先亮给用户再决定 |
+| `PostModelSwitch` | 会话模型已变更后：用户切换、**自动回退**、`opusplan` 进出 plan 模式、恢复会话还原模型 | 否 | 按当前模型注入模型专属指引（`additionalContext` 随切换后的首个请求发给 Claude） |
+
+- **matcher 匹配目标模型的规范名**（忽略 `[1m]` 后缀；别名、带日期的 ID、provider 专属 ID 都归一到同一规范名，`claude-opus-5` 一种写法覆盖 Opus 5 全部拼法）。无法归位时（如 gateway 私有 ID）**所有** PreModelSwitch hook 都会跑——block 判断要靠读 `to_model`，别只信 matcher。
+- **决策输出**：exit 2 或顶级 `decision:"block"` 取消切换；更细的用 `hookSpecificOutput.permissionDecision`（`allow` / `deny` / `ask`，**不支持** `defer` / `updatedInput` / `additionalContext`）；多个 hook 冲突时优先级 `deny` > `ask` > `allow`。`ask` 只在交互会话的 `/model` 上有效，其余表面（`-p`、`/config`、SDK `set_model`）当拒绝处理。
+- **超时即拦截**：PreModelSwitch hook 到超时还没回话，切换直接被拦（fail-closed）；该事件的 command/http/mcp_tool 默认超时压到 30s。
+- fallback 链的**单轮顶替不触发** PostModelSwitch（会话模型没变）；`source` 为 `auto` 时 `requested_model` 为 null、`resume` 时是恢复的已存模型设置。
+
+官方示例——拦切换到指定模型（读 `to_model` 判断，exit 2 阻止）：
+
+```json
+{
+  "hooks": {
+    "PreModelSwitch": [
+      {
+        "matcher": "claude-opus-4-6",
+        "hooks": [
+          { "type": "command",
+            "command": "jq -e '.to_model | test(\"opus-4-6\")' > /dev/null && { echo 'Opus 4.6 已在本项目退休，请换新模型。' >&2; exit 2; }; exit 0" }
+        ]
+      }
+    ]
+  }
+}
+```
 
 ## 异步 hook（不阻塞 Claude）
 
