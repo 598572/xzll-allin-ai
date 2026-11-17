@@ -186,7 +186,24 @@ ollama run reviewer
 | ollama launch claude --model qwen3.5 | 一条命令拉起集成工具（官方还有 launch openclaw 等示例） |
 | ollama signin / ollama signout | 账号登录、登出 |
 
-两个容易踩的点。环境变量：官方文档页没有直接罗列变量清单，提示语是跑 `ollama serve --help` 查看——想让局域网其他设备访问你的服务端，也是在这份清单里找监听地址相关的变量，别背网上抄来的变量名，以这条官方入口现查为准。多行输入：对话里用三引号包裹多行内容，贴长文档专用。
+两个容易踩的点。多行输入：对话里用三引号包裹多行内容，贴长文档专用。环境变量：官方 FAQ 给出了清单（2026-11-17 核实），高频项全表如下：
+
+| 变量 | 作用 | 默认 |
+|---|---|---|
+| `OLLAMA_HOST` | 服务监听地址/端口（局域网访问就改它） | 127.0.0.1:11434 |
+| `OLLAMA_MODELS` | 模型存储目录（系统盘紧张时挪到大盘） | macOS `~/.ollama/models`；Linux `/usr/share/ollama/.ollama/models`；Windows `C:\Users\%username%\.ollama\models` |
+| `OLLAMA_CONTEXT_LENGTH` | 默认上下文窗口（token 数）——长文档场景必动它 | 4096 |
+| `OLLAMA_NUM_PARALLEL` | 每模型并行请求数；**内存按 并行数 × 上下文长度 的乘积增长**，调大前先算账 | 1 |
+| `OLLAMA_MAX_LOADED_MODELS` | 同时常驻的模型数上限 | 3 × GPU 数（纯 CPU 为 3） |
+| `OLLAMA_KEEP_ALIVE` | 模型驻留内存时长（`5m`/秒数/`-1` 永久/`0` 用完即卸） | 5 分钟 |
+| `OLLAMA_FLASH_ATTENTION` | Flash Attention 开关 | 支持时自动启用 |
+| `OLLAMA_KV_CACHE_TYPE` | KV 缓存量化（全局）：`f16` 精度高内存大 / `q8_0` 省一半、损失极小（非 f16 时的官方推荐）/ `q4_0` 省四分之三、长上下文损失较明显——与 [03 篇](./03-vLLM生产级部署.md) vLLM 的 `--kv-cache-dtype fp8` 是同一件事的桌面版 | f16 |
+| `OLLAMA_MAX_QUEUE` | 排队请求上限 | 512 |
+| `OLLAMA_ORIGINS` | 额外允许的跨域来源（浏览器直连 API 时配） | 127.0.0.1、0.0.0.0 |
+| `OLLAMA_NO_CLOUD` | 设 1 禁用云功能（云模型与网页搜索） | — |
+| `HTTPS_PROXY` | 拉模型的代理；官方明确**不建议**设 `HTTP_PROXY`（拉取只走 HTTPS） | — |
+
+三个最常救命的变量：`OLLAMA_HOST`（共享服务）、`OLLAMA_MODELS`（挪盘）、`OLLAMA_NUM_PARALLEL` + `OLLAMA_CONTEXT_LENGTH`（并发内存账——这两个是乘积关系，只调一个看不见全貌）。GGUF 量化档位的深讲（Q4_K_M 里 K 和 M 的含义、K-quant 体系与 AWQ/GPTQ/FP8 的关系）独立成篇见 [06 量化与推理引擎横评](./06-量化与推理引擎横评.md)，本篇速读表够日常用。
 
 **怎么验证。** 新机器上按「pull → ls → run → ps」四连跑一遍，四条输出都对得上，环境就没问题。
 

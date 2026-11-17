@@ -106,6 +106,80 @@ CUDA 与驱动的版本对齐值得单独一提：官方预编译二进制对应
 
 多数翻车都出在只算第一笔：卡装得下模型，装不下三十二个人同时问长问题。
 
+### 放不下之后：三条出路
+
+第二笔账算出「64 GB」而手里只有 80 GB 单卡装完权重后余量不足时，出路按「先便宜后贵」排：
+
+1. **砍 `--max-model-len`**：业务真实上下文用不到 4K 就别给 32K——KV 账按配置上限预留，直接按业务分布砍到 P95 + 余量。最便宜的杠杆，先动它。
+2. **量化**：第一笔账直接砍半或砍到四分之一（`--quantization`，见下文量化节与 [06 量化与推理引擎横评](./06-量化与推理引擎横评.md)）；KV 缓存本身也能量化（`--kv-cache-dtype fp8`，KV 账约省一半，精度影响独立于权重量化需单独评测）。
+3. **多卡并行**：单卡物理放不下，上 `--tensor-parallel-size` 切分——下一节展开。
+
+另有两条辅助路：`--cpu-offload-gb N` 把部分权重挪到内存（官方口径把它当「虚拟扩显存」：24 GB 卡 + 10 = 当 34 GB 用，代价是每次前向都要 CPU→GPU 搬数据，要求快互联，吞吐明显下降——救急可以，常态不推荐）；`--gpu-memory-utilization`（默认 0.9）在卡上还有别的进程时往下调，给邻居留地。
+
+## 多卡并行：TP / PP / DP / EP 四把刀
+
+模型放不进一张卡，或吞吐要横向扩，就要切。vLLM 四种并行策略（参数与默认值对照官方 engine args 页，2026-11-17 核实）：
+
+| 策略 | 参数 | 切什么 | 直觉 | 什么时候用 |
+|---|---|---|---|---|
+| **张量并行 TP** | `--tensor-parallel-size, -tp`（默认 1） | 把**每层权重矩阵**切成 N 份，N 张卡各算一片再通信汇总 | 「一件事 N 人分工干」 | **默认首选**：切完每张卡都参与每个请求，延迟低；要求卡间带宽高（NVLink 同机最佳） |
+| **流水线并行 PP** | `--pipeline-parallel-size, -pp`（默认 1） | 把**层**切成 N 段，各卡管一段，请求像流水线穿过 | 「N 道工序接力」 | TP 切不动时的补充（超深模型）；单请求延迟不降反升，通信少但利用率有气泡 |
+| **数据并行 DP** | `--data-parallel-size, -dp`（默认 1） | 不切模型，起 N 个副本各接各的请求 | 「N 个窗口各自营业」 | **扩吞吐**而不是放大模型：模型装得下单卡，扛不住请求量时加副本 |
+| **专家并行 EP** | `--enable-expert-parallel`（默认 False） | MoE 模型按**专家**分组放卡 | 「专科医生分诊」 | MoE 专用：专家比层更好切，避免专家权重冗余复制 |
+
+两条组合纪律：①**TP 优先、PP 兜底、DP 扩量**——单机多卡直接 `-tp N`；跨机多机 TP 受网络拖累时再考虑 PP/DP 混合；②总并行度 = tp × pp ≤ GPU 数时 vLLM 走单机多进程（mp 后端），超出或跨机自动切 Ray（`--distributed-executor-backend` 可显式指定 ray/mp/uni）。
+
+两卡跑 70B 的完整实例（权重 AWQ 4bit 约 40 GB，2×A100 80G 从容装下 + 大 KV 余量）：
+
+```bash
+vllm serve Qwen/Qwen2.5-72B-Instruct-AWQ \
+  --tensor-parallel-size 2 \
+  --quantization awq \
+  --max-model-len 32768 \
+  --gpu-memory-utilization 0.92 \
+  --served-model-name qwen72b \
+  --port 8000
+# 预期效果：两张卡各加载一半权重（nvidia-smi 可见），OpenAI 请求打 --served-model-name 的名字
+```
+
+决策顺序总结成一句话：**先砍长度、再上量化、最后切卡**——每一步都比下一步便宜，能不动 GPU 拓扑就别动。
+
+## 核心启动参数全表
+
+按「容量—性能—功能」分组，参数名与默认值以官方 engine args 文档为准（2026-11-17 核实；`--flag/--no-flag` 形式表示可开关）：
+
+| 组 | 参数 | 默认 | 作用与什么时候动它 |
+|---|---|---|---|
+| 容量 | `--max-model-len` | 从模型 config 推导 | 上下文上限，支持 `32k` 写法。KV 账的总闸——按业务 P95 砍，第一省钱杠杆 |
+| 容量 | `--gpu-memory-utilization` | 0.9 | 实例可用显存比例（per-instance）。卡上有邻居时下调；独占可到 0.92+ |
+| 容量 | `--kv-cache-dtype` | auto（=模型精度） | 设 `fp8` 把 KV 缓存量化，KV 账约省一半；独立于权重量化，需单独评测掉点 |
+| 容量 | `--swap-space` | 4（GiB/GPU） | KV 溢出到 CPU 的交换区；抢占模式下用 |
+| 容量 | `--cpu-offload-gb` | 0 | 权重挪 CPU 的量，「虚拟扩显存」；吞吐明显受损，救急用 |
+| 容量 | `--block-size` | 引擎定 | KV 块大小（8/16/32/64/128），CUDA 上限 32；一般不动 |
+| 并行 | `--tensor-parallel-size, -tp` | 1 | 权重切 N 卡，默认首选并行 |
+| 并行 | `--pipeline-parallel-size, -pp` | 1 | 层切 N 段，TP 的兜底 |
+| 并行 | `--data-parallel-size, -dp` | 1 | N 副本扩吞吐（不放大单模型容量） |
+| 并行 | `--enable-expert-parallel` | False | MoE 专家并行 |
+| 调度 | `--max-num-seqs` | 按上下文定 | 单轮最大并发序列数——并发闸门，按三笔账的安全并发设 |
+| 调度 | `--max-num-batched-tokens` | 按上下文定 | 单轮迭代最多处理的 token 数；配合 chunked prefill 控长提示词的延迟 |
+| 调度 | `--enable-chunked-prefill` | 引擎默认 | 长提示词切块算，避免一条长 prefill 堵住整批解码 |
+| 缓存 | `--enable-prefix-caching` | **V1 引擎默认启用** | 相同前缀（系统提示、多轮历史）只算一次，Agent 场景的吞吐命脉；V0 才需要手动开 |
+| 精度 | `--dtype` | auto | auto 按 checkpoint 定；AWQ 权重官方推荐配 `half` |
+| 精度 | `--quantization, -q` | None（读模型 config） | 权重量化格式：awq/gptq/fp8/nvfp4/marlin/gguf/bitsandbytes/compressed-tensors/torchao 等；模型自带量化配置时可省 |
+| 性能 | `--enforce-eager` | False（默认 CUDA graph 混合） | 关闭图捕获纯 eager，排障用（慢但行为可预期） |
+| 性能 | `--compilation-config, -O` | 0 | torch.compile 优化级；官方口径 level 3 为生产推荐 |
+| 功能 | `--served-model-name` | =模型路径 | API 里暴露的名字，多别名时 metrics 取第一个 |
+| 功能 | `--enable-lora` + `--max-loras`/`--max-lora-rank`/`--max-cpu-loras` | 16 / 1 | 挂 LoRA 适配器在线服务（见下节） |
+| 功能 | `--speculative-config` | 无 | 投机解码（见下节） |
+| 功能 | `--guided-decoding-backend` | auto | 约束解码后端：outlines / lm-format-enforcer / xgrammar——[prompt工程/03](../prompt工程/03-结构化提示词模式.md) 的 structured output 在引擎侧的落点 |
+| 功能 | `--enable-reasoning` + `--reasoning-parser` | 无 | 把 R1 类模型的思考内容解析进 OpenAI 格式的 reasoning_content（parser 现有 deepseek_r1/granite） |
+
+## 投机解码与多 LoRA：两个生产力附加件
+
+**投机解码（speculative decoding）**：小模型（draft）先猜 K 个 token，大模型（target）一次前向同时验证这 K 个——猜对的部分直接采纳，猜错才回退重算。小模型与大模型同 tokenizer 才能配对（官方常见组合是同系列大小杯）。收益形态：**解码阶段从「逐 token 串行」变成「一批批验证」，延迟显著降**；代价是 draft 与 target 不匹配时接受率低、反而不划算。vLLM 用 `--speculative-config` 的 JSON 开启，字段与方法（draft/ngram/medusa/eagle 等）以官方 speculative decoding 文档现行为准。适合：单请求延迟敏感（在线对话）而非纯吞吐场景——吞吐场景 continuous batching 已经把卡喂饱了。
+
+**多 LoRA 服务**：一个基模 + N 个轻量适配器，按请求路由（请求里带 adapter 名），显存远小于 N 个完整模型。`--enable-lora` 开启，`--max-loras`（单批内最多几个，默认 1）、`--max-lora-rank`（默认 16，按你训练的 rank 调）、`--max-cpu-loras`（内存里缓存几个热换）配套。微调多风格/多租户场景的标准解，微调本身不在本目录范围。
+
 ## 服务化配套十条
 
 把推理服务当一个正经微服务对待，Spring Boot 那套运维经验全部适用。再进一步：它是个**有状态**微服务，显存里的 KV 缓存就是状态。把长连接服务当有状态服务做容量规划、探活与过载保护，这套方法是我在维护 XZLL-IM 即时通讯项目时趟出来的，迁移到推理服务上几乎无缝（架构拆解见文末掘金专栏）。十条清单，条条给做法与验证：
@@ -125,17 +199,34 @@ CUDA 与驱动的版本对齐值得单独一提：官方预编译二进制对应
 
 ## 量化再出场
 
-生产场景下，量化是“用一点质量换数倍容量”的杠杆：第一笔账直接砍半甚至砍到四分之一，省出来的显存全让给 KV 缓存，并发容量跟着涨。但它是杠杆不是免费午餐——必须拿评测集验证掉点在业务可接受范围内，评测怎么做见 [agent开发/05](../agent开发/05-评测与上线.md)。一句话：别拍脑袋上量化，也别一票否决，让评测说话。
+生产场景下，量化是"用一点质量换数倍容量"的杠杆：第一笔账直接砍半甚至砍到四分之一，省出来的显存全让给 KV 缓存，并发容量跟着涨。但它是杠杆不是免费午餐——必须拿评测集验证掉点在业务可接受范围内，评测怎么做见 [agent开发/05](../agent开发/05-评测与上线.md)。一句话：别拍脑袋上量化，也别一票否决，让评测说话。
+
+vLLM 加载量化模型的三种姿势（以官方文档为准，2026-11-17 核实）：
+
+```bash
+# ① 用现成的量化权重（HF 上带 AWQ/GPTQ 后缀的仓库）——最省事，量化配置已写进模型 config，
+#    --quantization 可省；dtype 官方建议 AWQ 配 half
+vllm serve Qwen/Qwen2.5-72B-Instruct-AWQ --dtype half
+
+# ② 显式指定量化方法（weights 在手、config 没写或想覆盖时）
+vllm serve <model> --quantization awq        # 可选：awq / gptq / fp8 / gptq_marlin / bitsandbytes …
+
+# ③ 在线 FP8 量化：原始 BF16 权重直接压成 FP8 跑（Hopper 及以上卡收益最大，需 --calculate-kv-scales 可选算 KV scale）
+vllm serve <model> --quantization fp8
+```
+
+量化格式的原理、各家格式的选型矩阵与「格式 × 引擎」支持表，独立成篇见 [06 量化与推理引擎横评](./06-量化与推理引擎横评.md)——本篇只管「怎么在 vLLM 里用」。
 
 ## 与本仓其他篇目的关系
 
-部署完去 [05 接入编码工具](./05-接入编码工具.md) 把它接进 Claude Code / OpenCode；量化验证依赖的评测方法在 [agent开发/05](../agent开发/05-评测与上线.md)；vLLM 内部原理深挖不在本目录范围内，认准官方文档为准。
+部署完去 [05 接入编码工具](./05-接入编码工具.md) 把它接进 Claude Code / OpenCode；量化验证依赖的评测方法在 [agent开发/05](../agent开发/05-评测与上线.md)；引擎怎么选、量化怎么选，[06 量化与推理引擎横评](./06-量化与推理引擎横评.md) 展开。
 
 ## 官方源
 
 - vLLM 官方文档首页：https://docs.vllm.ai （顶部若标注 developer preview，切到稳定版 https://docs.vllm.ai/en/stable/）
 - Quickstart（安装与启动）：https://docs.vllm.ai/en/latest/getting_started/quickstart.html
 - GPU 安装（驱动版本与 Docker）：https://docs.vllm.ai/en/latest/getting_started/installation/gpu.html
+- **Engine arguments（本篇参数全表与默认值出处）**：https://docs.vllm.ai/en/latest/serving/engine_args.html （2026-11-17 核实）
 - 支持硬件平台总览：https://docs.vllm.ai/en/latest/getting_started/installation.html
 - Paged Attention 设计文档：官方导航 design/paged_attention/ 页
 
