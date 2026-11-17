@@ -1,12 +1,12 @@
 # 06 LangGraph 核心概念
 
-> 对照本篇各官方来源核实于 2026-08-28；框架迭代较快，遇不一致以官方为准。
+> 对照本篇各官方来源核实于 2026-08-28；「Send：动态并行分发」一节增补核实于 2026-11-17；框架迭代较快，遇不一致以官方为准。
 
 ## 这一篇解决什么问题
 
 LangChain 回答“怎么调模型”，LangGraph 回答“怎么把一整个 Agent 流程编排起来”。官方对图的定位一句话说尽：State 是共享数据结构，节点是“编码 Agent 逻辑的函数”，节点干活、边决定下一步——“nodes do the work, edges tell what to do next”。
 
-它的学习曲线几乎全压在五个概念上：**状态、节点、边、条件边、检查点**，外加一个把图真正跑起来的执行环节（compile 与步数上限）。本篇逐个过，每个概念都按“为什么、怎么做、怎么验证”三段走。
+它的学习曲线几乎全压在五个概念上：**状态、节点、边、条件边、检查点**，外加一个把图真正跑起来的执行环节（compile 与步数上限）。本篇逐个过，每个概念都按“为什么、怎么做、怎么验证”三段走。2026-11-17 增补第六个高频概念 **Send（动态并行分发）**，紧排在条件边之后——它是条件边的「动态版」，map-reduce 场景的官方答案。
 
 读法只有一个建议：对照着读。读过 [agent开发/03 记忆与状态管理](../agent开发/03-记忆与状态管理.md)，你手上有个手造版“工作记忆”；读过 [02 ReAct 循环与工具编排](../agent开发/02-ReAct循环与工具编排.md)，你手上有那行“有 tool_calls 走工具否则结束”的 if。每个概念一节，节末都有一句“手造对应物”，把这些熟脸一个个钉到框架概念上——框架没有新魔法，只是把你手写过的心智模型产品化了。
 
@@ -113,6 +113,80 @@ builder.add_conditional_edges("chat", should_continue)
 **怎么验证**：备两条输入——一条会触发工具调用、一条不会，分别跑图并打印实际走过的节点，看同一个节点的后继真的分了岔。
 
 手造对应物：“有 tool_calls 走工具否则结束”那行 if，从函数体里的一行代码，升格为图上一条显式声明的边。控制流从“藏在代码里”变成“画在图上”，一眼可见。
+
+## Send：动态并行分发
+
+**为什么**：条件边已经能“看状态再定去向”，但它有个先天限制——路由函数返回的是**节点名**，被选中的节点收到的仍然是**整份共享状态**，且图的拓扑在编译时就定死了：图上有三个节点，路由就只能在三处挑。可真实任务里最常见的并行形状是：**要处理多少份子任务，跑到那一刻才知道**。官方给的场景定义逐字翻译过来：同一个节点每个条目跑一次、每份带自己的输入、条目数只在运行时确定——这就是 map-reduce（官方也叫它 orchestrator-worker，编排者-工人）。静态条件边返回节点名列表做不到：它能“同时去几个节点”，不能“同一个节点按需来几份、每份喂不同的输入”。两种分发一张表分清：
+
+| | 条件边 return 节点名列表 | 条件边 return Send 列表 |
+|---|---|---|
+| 分发单位 | 节点（编译期拓扑里已有的） | 节点的**一次调用**（运行时按需生成） |
+| 对方收到什么 | 整份共享 State | 你指定的任意 state（可以只是子任务那一小块） |
+| 份数 | 固定（写了几个节点就几路） | 动态（列表里几个 Send 就几路） |
+| 典型场景 | 固定分工并行（检索、改写同时做） | map-reduce：N 份子任务，N 运行时才知 |
+
+**怎么做**：`from langgraph.types import Send`。第一个参数是目标节点名，第二个参数是这次调用的输入——API 参考特别强调：**Send 携带的 state 可以与图的主 state 不同**。路由函数返回一个 Send 列表，LangGraph 把这些调用并行跑在同一个超级步里；工人节点往共享 key 上写结果，靠 reducer 合并。官方 map-reduce 完整示例（无模型也能跑）：
+
+```python
+# send_map_reduce.py —— 官方 map-reduce 示例：fan-out 并行 + reducer 汇总
+import operator
+from typing import Annotated, TypedDict
+
+from langgraph.graph import END, START, StateGraph
+from langgraph.types import Send
+
+class OverallState(TypedDict):
+    topic: str
+    subjects: list[str]
+    jokes: Annotated[list[str], operator.add]   # 汇总 key：所有工人往这儿写，reducer 负责拼接
+    best_selected_joke: str
+
+class JokeState(TypedDict):
+    subject: str                                # 工人私有 state：主 State 里没有这个字段
+
+def generate_topics(state: OverallState):
+    return {"subjects": ["lions", "elephants", "penguins"]}   # 生产版换成一次真实模型调用
+
+def generate_joke(state: JokeState):
+    # 工人收到的是 {"subject": s}，不是整份 OverallState——「来路断、去路通」
+    joke_map = {"lions": "狮子笑话", "elephants": "大象笑话", "penguins": "企鹅笑话"}
+    return {"jokes": [joke_map[state["subject"]]]}
+
+def continue_to_jokes(state: OverallState):
+    # fan-out 的心脏：有几个 subject 就发几路 Send，每路只带自己的 subject
+    return [Send("generate_joke", {"subject": s}) for s in state["subjects"]]
+
+def best_joke(state: OverallState):
+    return {"best_selected_joke": "penguins"}   # reduce 侧：读汇总后的 jokes 挑一个
+
+builder = StateGraph(OverallState)
+builder.add_node("generate_topics", generate_topics)
+builder.add_node("generate_joke", generate_joke)
+builder.add_node("best_joke", best_joke)
+builder.add_edge(START, "generate_topics")
+builder.add_conditional_edges("generate_topics", continue_to_jokes, ["generate_joke"])
+# 第三个参数是路径列表：把 Send 的目标节点报备给图（渲染与校验用）
+builder.add_edge("generate_joke", "best_joke")  # 每路工人干完都汇到 best_joke
+builder.add_edge("best_joke", END)
+graph = builder.compile()
+
+for chunk in graph.stream({"topic": "animals"}, stream_mode="updates"):
+    print(chunk)
+# 预期效果：三个 generate_joke 增量在同一超级步内先后吐出（并行），随后 best_joke 一个增量；
+# 最终 jokes 里是三条——reducer 把三路工人的写入拼在了一起。
+```
+
+签名口径（对照 reference.langchain.com，langgraph v1.2.20）：`Send(node, arg, *, timeout=None)`——node 是目标节点名，arg 是这次调用的输入，timeout 为可选的单任务超时策略（数值按硬超时处理；较新版本新增的能力，细节以官方参考为准）。另有教程提到「Send API from map」一类新写法，现行官方文档没有单列此语法——**官方现行口径就是“条件边返回 Send 对象”这一种**，见到别的形状先回官方对表。
+
+三个常见的坑，全都出在「工人不共享 channel」这一条上：
+
+- **工人看不到主 State**。Send 的 arg 就是工人能看到的全部——想用主 State 里的字段（比如 topic），要自己拼进 arg：`Send("generate_joke", {"subject": s, "topic": state["topic"]})`。工人的返回值照常走 reducer 进共享 key：去路通，来路断。
+- **多路工人写同一个 key，必须有 reducer**。jokes 不挂 `operator.add`，三路并行写入就是三连覆盖，只剩最后写完那路的结果——且症状是“随机丢结果”，哪路最后落笔不确定。
+- **与 recursion_limit 的交互**：并行的 Send 共享同一个超级步，“分发 100 路”只记 1 步、不是 100 步；真正吃步数的是“分发→汇总→再分发”的多轮嵌套。另按 2026-11-17 的官方 graph-api 页，默认上限已抬到万级（1.1.4 起默认 10,007 步、1.0.6–1.1.3 为 10,000 步），与前文所写“1000 步”口径不一致——数字以官方页为准，机制不变：超限抛 GraphRecursionError、参数放 config 顶层不进 configurable。
+
+**怎么验证**：把 subjects 换成四项再跑，数 stream 的增量——四路 generate_joke、一步内出齐，best_joke 仍是单份；再把 jokes 的 `Annotated[..., operator.add]` 注解删掉重跑，亲眼看结果只剩一份。两个对照跑完，“动态分发 + reducer 汇总”就不再是文档词，是你验证过的行为。
+
+手造对应物：手造循环里“for item in items: results.append(worker(item))”那行 for——Send 把它搬进图里，并行由框架出，汇总交给 reducer，步数与存档粒度都跟超级步对齐。
 
 ## compile 之后才能跑：invoke、stream 与步数上限
 
@@ -233,6 +307,9 @@ print(result["reviews"])                 # ['审查：没点破状态机本质�
 - LangChain GitHub：https://github.com/langchain-ai/langchain
 - LangGraph 文档：https://langchain-ai.github.io/langgraph （低层概念页已 301 迁移至新站，见下条）
 - 本篇主要核对页 · Graph API 低层概念：https://docs.langchain.com/oss/python/langgraph/graph-api
+- Use Send and Command（map-reduce 完整示例出处，2026-11-17 核实）：https://docs.langchain.com/oss/python/langgraph/graph-api-send-command
+- Send API 参考（签名与 timeout 参数，v1.2.20）：https://reference.langchain.com/python/langgraph/types/Send
+- Workflows and agents（orchestrator-worker 与 Send 的分工描述）：https://docs.langchain.com/oss/python/langgraph/workflows-agents
 - LangGraph GitHub：https://github.com/langchain-ai/langgraph
 
 ## 关联篇目

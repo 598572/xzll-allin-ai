@@ -16,8 +16,9 @@
 | [08 多 Agent 编排](./08-多Agent编排.md) | supervisor / swarm / handoff / 子图四种拓扑 | 🔴 进阶 |
 | [09 持久化与人机协同](./09-持久化与人机协同.md) | Checkpointer 断点续跑，interrupt 卡点问人 | 🔴 进阶 |
 | [10 Agentic RAG 与部署](./10-Agentic-RAG与部署.md) | 让 Agent 决定何时检索 + LangSmith 可观测 + 上线路径 | 🔴 进阶 |
+| [11 框架全景与选型](./11-框架全景与选型.md) | LangGraph / OpenAI Agents SDK / CrewAI / MS Agent Framework 横评与选型 | 🔴 进阶 |
 
-**学习路径**：没用过框架的按 01 → 顺序读；直接想上图编排的从 05 过渡进 06；只关心 RAG 的看 04（组件全家桶）与 10（Agentic RAG）。
+**学习路径**：没用过框架的按 01 → 顺序读；直接想上图编排的从 05 过渡进 06；只关心 RAG 的看 04（组件全家桶）与 10（Agentic RAG）；选型视野（要不要换/混用框架）看 11。
 
 **配套阅读**：[agent开发/01 最小可用 Agent](../agent开发/01-最小可用Agent.md)——先手造再框架，概念一一对应；[04 RAG 工程大章](../agent开发/04-RAG工程大章.md)——框架之外的工程原理（切片/混合检索/评测）两边通用。
 

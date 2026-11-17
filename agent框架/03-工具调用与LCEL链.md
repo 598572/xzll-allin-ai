@@ -148,6 +148,39 @@ fanout = prompt | model | {"answer": 解析链, "keywords": 关键词链}  # 末
 
 **怎么验证**：跑上面的脚本，亲眼看 stream 逐段出字；换成 invoke 对比「等全量」与「边出边看」的体感。再给 batch 塞五个问题，确认返回仍是按输入顺序的列表——并行是白送的，顺序也没乱。最后拿速查表逐段检查 fanout：字典两路吃进去的都是 model 吐的 ChatMessage，对得上。
 
+## @tool 的高级参数：从「能声明」到「能托底」
+
+`@tool` 装饰器靠类型注解和 docstring 自动生成 schema，这是「能声明」；四个高级参数管的是生产里更贵的那些事（以官方 tools 概念页现行为准，2026-11-17 核实）：
+
+| 参数 | 管什么 | 典型用法 |
+|---|---|---|
+| `args_schema` | 用 Pydantic 模型完全接管参数 schema——描述、约束、校验消息全在你手里 | 参数要带范围约束（`ge=1, le=100`）或字段级说明时，比 docstring 可靠 |
+| `handle_tool_error` | 工具抛异常时怎么办：`True` 把异常文本回传给模型让它自己调整重试；字符串/回调可自定义回传内容 | **不设它，工具一抛异常整个链崩掉**——模型连「刚才失败了、为什么」都不知道，更别说重试 |
+| `return_direct` | `True` 时本工具的结果直接作为最终答案返回，跳过后续链段 | 检索类工具「查到即答」的场景，省一轮模型调用 |
+| `response_format="content_and_artifact"` | 工具返回 `(content, artifact)` 二元组：content 给模型看，artifact 给程序用 | 大对象（完整检索结果、文件句柄）不进上下文，模型只看摘要、代码侧拿原件 |
+
+一个把四个参数全用上的最小形状：
+
+```python
+from langchain_core.tools import tool
+from pydantic import BaseModel, Field
+
+class SearchArgs(BaseModel):
+    query: str = Field(description="检索词，将用于向量库语义搜索")
+    top_k: int = Field(default=5, ge=1, le=50, description="返回条数")
+
+@tool(args_schema=SearchArgs, handle_tool_error=True, response_format="content_and_artifact")
+def search_docs(query: str, top_k: int):
+    """在项目文档库中检索相关段落。"""
+    hits = vector_store.search(query, top_k)
+    summary = "\n".join(f"- {h.title}（相关度 {h.score:.2f}）" for h in hits)  # content：给模型的摘要
+    return summary, hits                                                       # artifact：给程序的完整结果
+```
+
+**并行工具调用**：模型一次输出多个 `tool_calls` 时，执行行为取决于谁在执行工具——LCEL 链里 `bind_tools` 只把工具定义给模型、**不执行**（执行是你的循环的事）；LangGraph 的 `ToolNode` 收到多条 tool_calls 会逐条执行并逐条回填 `ToolMessage`。要并行执行得自己上 asyncio/线程池（[agent开发/02](../agent开发/02-ReAct循环与工具编排.md) 手造版的同一课题），框架默认是顺序的。
+
+**ToolMessage 的形状**：工具结果回填历史时是 `role="tool"` 的消息，带 `tool_call_id` 与模型的 tool_call 一一对应——多条并行 tool_calls 靠这个 id 配对，丢了 id 模型就分不清哪条结果对应哪次调用（部分 API 会直接报错）。
+
 ## 四、链与图的边界：单向用链，拐弯上图
 
 **为什么**：竖线用顺手了，容易产生「什么都能拼」的错觉。拼不出来的是控制流：链是流水线，数据直着流；一旦流程要拐弯——工具结果要喂回模型再决定下一步、失败要走另一条路、多个角色要协调、中间要卡住问人——竖线就不够了，那是状态机的活，归 LangGraph。判断口诀不另编，就是 [01 篇](./01-LangChain全景与生态.md)的原句：**单向流水用链，要回头用图。**（标题里的「单向用链，拐弯上图」是它的四字压缩版，一个意思。）
