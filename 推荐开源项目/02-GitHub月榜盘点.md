@@ -1,5 +1,7 @@
 # GitHub 月榜盘点：2026 年 8 月（八语言月榜 50+ 进 10）
 
+> 📌 **栏目机制（2026-11-17 起）**：本栏目为滚动更新型内容，**每期数据截止日以篇首标注为准**——本期正文数据截止 **2026-08-27**，Star 数为当日瞬时值；阅读时请注意时效，最新趋势见文末「滚动更新」一节。栏目每期沿用同一套方法：trending 全语言扫描 → 逐项对照各项目 GitHub 主页核验（数字/命令/License）→ 三条筛选纪律（看热度不唯增速 / 同类只选一个 / 得真能用）。
+
 > **数据来源与方法（2026-08-27 核实）**：本期基于 github.com/trending 月榜，扫了 all / python / typescript / go / rust / jupyter-notebook / c++ / java 八路语言的全部上榜位（去重、剔除 sponsor 页面噪音后 50+ 个项目）；所有星数、月增、License、安装命令均于 2026-08-27 对照各项目 GitHub 主页与官方 README 逐一核验。
 
 ---
@@ -228,9 +230,22 @@ npx skills add freestylefly/awesome-gpt-image-2 --global --all --copy
 
 ---
 
-## 下期预告
+## 滚动更新：2026-11 时点信号与自查方法（2026-11-17 增补）
 
-下一期继续盯 9 月榜：驾驶舱层会不会再冒出更多选手、Skills 生态会不会再出垂直爆款、上下文工程会不会从「数据库」卷成「平台」。哪个项目值得进 Top10，欢迎来聊。
+> 原「下期预告 9 月榜」改为本节——月榜类内容改为**不定期滚动更新**：有值得单说的月份信号就增补，不为凑期数硬写。
+
+**官方信源的结构性信号（2026-11-17 核实）**：GitHub 官方年度报告 Octoverse 2026（2026-10-28 发布，github.blog）给出的方向性结论与本栏 8 月榜读出的主线一致并更进一步——**开发者正在「与 agents 一起构建」**：全平台约四分之一的仓库提及 AI，其中约 9% 出现了 **agent 打开的 PR**（各行业最高），Agent 从「帮你写代码的工具」变成「仓库里的活跃贡献者」。这与 8 月榜的判断（驾驶舱、Skills 生态、上下文底座三条主线）互相印证——管 Agent、喂 Agent、给 Agent 记账的赛道还会继续涨。
+
+**自查当月榜单的方法（栏目方法的公开版，读者可自己跑）**：
+
+```bash
+# ① 看当月 trending（浏览器直开）：github.com/trending?since=monthly
+# ② 逐项核验的命令化版本（星数/License 当场拉，不信转述）：
+gh repo view <owner>/<repo> --json stargazerCount,licenseInfo,description
+# ③ 中文社区热度交叉：github.com/trending/javascript?since=monthly 按语言分路扫
+```
+
+纪律提醒（与本期开头三条一脉相承）：trending 的瞬时星数只说明「这个月被看见」，**入选判断永远要落到 README 可核验的「能不能用」**——License 缺失、无安装命令、README 与代码不符的，热度再高也只进「值得关注」。
 
 ---
 

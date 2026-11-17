@@ -116,6 +116,18 @@ OpenCode 用 **Leader key** 避开终端快捷键冲突：
 
 `<leader>n` 新建会话、`<leader>a` 切 agent、`<leader>m` 切模型、`tab` 在 Build↔Plan 之间切、`<leader>u` 撤销消息、`ctrl+p` 命令面板。其他的记不住没关系——按 `ctrl+alt+k` 开 which-key，它会按一个键弹一个快捷键小抄。
 
+## 六、TUI 的会话机制（键位背后的数据模型）
+
+键位表是壳，会话数据模型是核——排查「会话丢了/撤销没生效/子会话在哪」都要靠它（对照官方 server 文档的会话 API 语义整理，2026-11-17 核实；本地存储路径以 `opencode db path` 输出与官方 storage 文档为准）：
+
+**会话树的形状**。会话不是平铺列表，是**树**：`POST /session` 可带 `parentID` 建子会话，`GET /session/:id/children` 列子会话，`POST /session/:id/fork`（可选 `messageID`）在任意消息处**分叉出新会话**——TUI 里子代理/分支会话上下钻取，走的就是这棵树。键位 `<leader>` 系列的会话导航就是在树上移动。
+
+**撤销的真实语义**。`/undo`（`<leader>u`）在 API 层是 `POST /session/:id/revert`——**消息级回退**（body 指定 `messageID`），配套 `unrevert` 恢复全部已回退消息。注意它是「标记回退」不是物理删除：被 revert 的消息还在存储里，`unrevert` 能捞回来。速查表里「撤销依赖 Git 快照」的说法指**文件改动的恢复**走 Git——消息树回退与文件回滚是两套机制，一个管对话、一个管磁盘。
+
+**TUI 与 server 是同一个进程的两面**。官方口径：跑 `opencode` 时**同时**起了 TUI 和一个 server（TUI 是它的客户端）；`opencode serve` 起的是**另一个独立** headless 服务器，并不会自动连上已在跑的那个。想让外部客户端（IDE 插件等）连 TUI 这台服务器，用 `--hostname`/`--port` 固定地址；`/tui` 系列端点还能远程驱动 TUI（append-prompt/submit-prompt 等）——IDE 集成就是这么实现的。两个独立 server 实例之间**不共享内存态**，会话共享靠同一份本地存储。
+
+**命令行侧的会话操作**（与 TUI 同源）：`opencode run -c` 续最近会话、`-s/--session <id>` 指定会话、`--attach` 连到运行中的实例；会话的 list/export/import 子命令以 [12 篇速查表](./12-命令速查表.md)现行口径为准（OpenCode 迭代快，这组命令有过「有→无→有」的反复，用前 `opencode --help` 现查）。
+
 ## 参考来源
 
 - [快捷键 keybinds](https://opencode.ai/docs/zh-cn/keybinds)

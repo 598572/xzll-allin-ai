@@ -70,6 +70,63 @@ Smart Connections 按 **Markdown 结构切**（不按 token 滑窗、不按 sent
 
 > Query 改写 / HyDE 在 Obsidian 主流插件生态**基本空白**，自建 RAG 才用得上。
 
+### 自建 rerank：插件生态的空白正是自建的切口
+
+上面的表读出一个信号：**重排（rerank）在两家插件里都是付费档功能**——而它恰恰是检索质量提升最大的一步（机制：bi-encoder 粗召回 + cross-encoder 精排的两层流水线，完整原理见 [agent开发/04 的重排器一节](../agent开发/04-RAG工程大章.md)）。自建的最小闭环比想象中轻：
+
+**第一步：起一个 reranker 服务**。两条路任选：① Ollama——部分 reranker 模型可直接跑（模型可用性以 Ollama 模型库现行为准）；② HuggingFace 官方的 **TEI**（text-embeddings-inference，官方仓库：https://github.com/huggingface/text-embeddings-inference ）——专为 embedding/rerank 服务化设计，一行起服务：
+
+```bash
+docker run --gpus all -p 8080:80 ghcr.io/huggingface/text-embeddings-inference:latest \
+  --model-id BAAI/bge-reranker-v2-m3        # rerank 端点：POST /rerank
+```
+
+**第二步：融合+精排脚本**（关键词 + 向量双路召回，RRF 融合，reranker 精排取 top5）：
+
+```python
+# rerank_pipeline.py —— Obsidian 笔记库的自建检索流水线（形状示意，端点按上一步实际部署改）
+import json, urllib.request
+
+def bm25_search(query, k=20):        # 路 1：关键词（Omnisearch/ripgrep 都行，返回标题列表）
+    ...                              # 实现随你的库，返回 [{"path": ..., "text": ...}]
+
+def vector_search(query, k=20):      # 路 2：语义（Smart Connections 的 .ajson 或自建向量库）
+    ...
+
+def rrf_fuse(list_a, list_b, k=60):  # 倒数排名融合：score = Σ 1/(k+rank)，量纲无关
+    scores = {}
+    for lst in (list_a, list_b):
+        for rank, item in enumerate(lst, 1):
+            scores[item["path"]] = scores.get(item["path"], 0) + 1.0 / (k + rank)
+    return sorted(scores, key=scores.get, reverse=True)
+
+def rerank(query, candidates, top=5):            # 精排：cross-encoder 逐对打分
+    req = urllib.request.Request("http://localhost:8080/rerank",
+        data=json.dumps({"query": query,
+                         "texts": [c["text"][:2000] for c in candidates]}).encode(),
+        headers={"Content-Type": "application/json"})
+    results = json.load(urllib.request.urlopen(req))["results"]   # 按相关度降序
+    return [candidates[r["index"]] for r in results[:top]]
+
+query = "哪篇笔记记过增量同步的坑"
+fused = rrf_fuse(bm25_search(query), vector_search(query))
+final = rerank(query, fused)         # → 喂给 LLM 的最终 top5，每条带来源路径
+```
+
+预期效果：精确词（插件名、报错码）由 BM25 路兜住、语义相近段由向量路兜住、RRF 保证两路共识的高位、reranker 把「真正相关」排到最前——这正是两家插件付费档在幕后做的事，30 行脚本自己拥有。
+
+### 检索质量评测：调优没有数字就是玄学
+
+上面的每个旋钮（top-k、融合的 k、rerank 模型）都要有「改了之后变好没有」的裁判。最小评测三件套（方法论与 [agent开发/04 评测节](../agent开发/04-RAG工程大章.md)、[agent开发/05](../agent开发/05-评测与上线.md) 同源，笔记库特化版）：
+
+1. **构造 QA 对**：从库里挑 30~50 条笔记，每条人工写一个「答案在这篇里」的问题（问题措辞别抄笔记原句——你就是想测语义匹配）。存成 `[{q, expect_path}]`。
+2. **算指标**：三个由粗到细——**recall@k**（应命中篇进没进前 k：`命中数/总数`）、**MRR**（平均倒数排名：`mean(1/正确答案的排名)`，惩罚「在但很靠后」）、nDCG（可选，位置折损加权，笔记库场景一般 recall@5 + MRR 够用）。
+3. **跑进脚本形成回归**：每次换 embedding 模型、调 top-k、上/下 reranker，全库跑一遍出分数对比——分数降了就不许改，这是把「我感觉准了点」变成工程的一步。
+
+### 子图召回：Obsidian 双链的独特红利
+
+通用 RAG 检索单位是「孤立的 chunk」；Obsidian 的 `[[双向链接]]` 让你的库天然是一张图——**命中一篇后，沿链接扩 1~2 跳把关联篇一起带进上下文**，这是插件生态（至今按 chunk 独立检索）没有兑现的方向（本目录 01/README 反复提的「子图召回底座」即此）。最小实现思路：检索得 top5 → 对每篇沿 `[[出链]]`/`[[入链]]` 扩一跳 → 去重后按「检索分 + 链接热度」重排 → 一起注入。适合「概念 A 的笔记引用了概念 B，问题其实需要两者」的场景；与 GraphRAG 类方案的关系：双链是**人工标注的现成图**（免去了实体抽取管线），代价是图质量取决于你的链接习惯——两个方向详见 [agent开发/04 的进阶模式辨析](../agent开发/04-RAG工程大章.md)。
+
 ## ④ 索引存储与重建（源码级）
 
 **Smart Connections `.smart-env/`**（源码：[ajson_multi_file.js](https://raw.githubusercontent.com/brianpetro/jsbrains/main/smart-collections/adapters/ajson_multi_file.js)）：

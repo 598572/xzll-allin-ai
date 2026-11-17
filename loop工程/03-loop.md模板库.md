@@ -110,7 +110,7 @@ Runs as a feeder for Daily Triage — merge Top 5 into STATE.md.
 ```
 
 ### 6. 生产级王牌（L1/L2/L3 分级 + 19 条 telemetry）
-社区模板：LOOP.md + loop-constraints.md + loop-run-log.md 三件套。**L1/L2/L3 成熟度分级**（report-only → assisted → autonomous）、多 loop 优先级仲裁，**配套 loop-run-log.md 跑了 19 次**（2026-06-11→07-06，是「这模板真在跑」的铁证）。
+社区模板：LOOP.md + loop-constraints.md + loop-run-log.md 三件套。**L1/L2/L3 成熟度分级**（report-only → assisted → autonomous）、多 loop 优先级仲裁，配套 loop-run-log.md 留有跨周期运行记录（社区反馈称累计数十次量级，源仓库链接以模板发布页为准——具体次数未经本仓逐一核验，取其「确在长期运行」之意即可）。
 
 LOOP.md 主表：
 ```markdown
@@ -200,8 +200,48 @@ Notes:
 ### 9. 双 AI 互审变体（slash command + stop hook 闭环）
 社区模板。**不是 `/loop`，是 slash command + stop hook** 实现闭环：Claude 写代码 → stop hook 拦截退出 → 强制调 Codex review → Claude 改 → 再 hook。亮点：双 AI 互审（互不信任）、stop hook 当 loop 引擎、state+lock 防并发。适合「写-审-改」需要第二意见的场景。
 
+完整配置（两件套，hook 事件语义对照 [CC/07-Hooks](../claude-code/07-Hooks.md) 的 Stop 事件——`decision:"block"` + reason 即「拦下退出并回喂理由」）：
+
+```markdown
+<!-- .claude/commands/duel.md —— slash command：启动互审循环 -->
+对当前工作区的改动执行写-审-改循环：
+1. 你（Claude）完成本轮编码任务并自查；
+2. 调用 Codex 审查：codex exec -s read-only "review the diff, 输出必须修复的问题清单（无问题输出 LGTM）"；
+3. 有必须修复项 → 修复后回到第 2 步；输出 LGTM → 在 .duel-state 写 "CLEARED" 并正常退出；
+4. 同一问题连续 3 轮修复后仍被提出 → 在 .duel-state 写 "DEADLOCK: <问题>" 并退出（人来了结）。
+状态只写 .duel-state 文件（state 即锁，防并发）；每轮把 review 输出摘要追加到 .duel-log。
+```
+
+```json
+// .claude/settings.json —— stop hook：没拿到 LGTM 就不许退
+{
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          { "type": "command",
+            "command": "sh -c 'if [ -f .duel-state ] && ! grep -qE \"^(CLEARED|DEADLOCK)\" .duel-state; then echo \"{\\\"decision\\\":\\\"block\\\",\\\"reason\\\":\\\"审查未通过或未启动：先跑 /duel 完成互审循环，拿到 LGTM（CLEARED）或触发 DEADLOCK 才能结束。\"}\"; fi'" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+机制要点：`/duel` 是入口（slash command 固定了流程），Stop hook 是引擎（每次想收工都被拦回去继续），`.duel-state` 是唯一真相（CLEARED/DEADLOCK 两个终态出口，防死循环靠第 4 条的 DEADLOCK 升级）。这就是「stop hook 当 loop 引擎」的全部秘密——不需要 `/loop`，事件门禁本身就是循环。
+
 ### 10. 外部 Node 子进程版
 社区模板：`docs/skill-guides/autonomous-loop.md` + `scripts/auto-loop.mjs`（2026-08-27 复核：文档目录已从 skill-guider 更名 **skill-guides**，脚本本体已拆成 `scripts/auto-loop/` 模块包——circuit-breaker / backoff / worktree / stop-when 等各占一文件）。loop 跑在 Node.js 子进程（`claude --print` 反复调），有 circuit breaker、固定 budget、自动 commit。五原则：**Fail fast 早停 + 诊断**、质量必须、闭 scope、progress 可验证（`.auto/` 工件目录）、状态机显式（SETUP→PLAN→BUILD→TEST→VALIDATE→REVIEW→COMMIT）。
+
+跑起来的形状（命令以该模板仓库的 README 现行为准，此处为结构示意）：
+
+```bash
+node scripts/auto-loop.mjs --task "任务描述" \
+  --max-runs 8 --budget-usd 2.00 \     # 硬顶：轮数与预算双闸
+  --stop-when "tests pass && git diff --quiet"  # 显式停止条件（stop-when 模块消费）
+# 状态机每步的产物落在 .auto/（plan.md / build.log / test.log …），crash 后可从断点续跑
+```
 
 ## 从哪个抄起（我的排序）
 
