@@ -4,7 +4,7 @@
 
 ## 这是什么仓库
 
-AI 开发工具中文指南：Claude Code / OpenCode / Codex / Hermes / OpenClaw / Obsidian / Loop Engineering / 开源项目，外加 Prompt 工程 / 本地模型 / Agent 开发 / Agent 框架（LangChain 与 LangGraph）四个进阶主题。工具文档独立成篇、互相链接。
+AI 开发工具中文指南：Claude Code / OpenCode / Codex / Gemini CLI / Hermes / OpenClaw / Obsidian / Loop Engineering / 开源项目，外加 Prompt 工程 / 本地模型 / Agent 开发 / Agent 框架（LangChain 与 LangGraph）四个进阶主题。工具文档独立成篇、互相链接。
 
 ## 目录结构
 
@@ -12,6 +12,7 @@ AI 开发工具中文指南：Claude Code / OpenCode / Codex / Hermes / OpenClaw
 ├── claude-code/    CC：安装 + 组件总览 + 组件详解 + 速查 + 精选
 ├── opencode/       OC：安装 + 组件总览 + 组件详解 + CC迁移 + 速查 + 配置 + 快捷键 + CLI/SDK
 ├── codex/          Codex：安装 + 速查 + 与 CC/OC 对比选型
+├── gemini-cli/     Gemini CLI（企业 Code Assist 用户）+ Antigravity CLI（个人用户）：安装认证 + GEMINI 与记忆 + 配置沙箱 + Skills + MCP/Hooks + Headless + Antigravity 迁移
 ├── hermes/         Hermes（含 OpenClaw）：安装 + 配置 + 实战
 ├── obsidian/       Obsidian：本体 + AI 插件 + MCP/RAG
 ├── loop工程/       /loop + cron + Routines 长期自动化

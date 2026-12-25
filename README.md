@@ -26,23 +26,24 @@ irm https://claude.ai/install.ps1 | iex
 
 进你的项目目录敲 `claude`，浏览器登一次账号即可开始对话。想看完整安装姿势（多系统 / 国产模型配置 / 登录排错）→ [Claude Code 安装与配置](./claude-code/01-安装与配置.md)。
 
-## 🧰 十一武器库
+## 🧰 十二武器库
 
 | | 目录 | 一句话介绍 |
 |---|---|---|
-| 🤖 | [**Claude Code**](./claude-code/) | 终端编程主力：安装 → 18 篇组件详解 → 662 行命令速查 |
-| 🔓 | [**OpenCode**](./opencode/) | 开源自托管首选：16 篇详解 + 从 Claude Code 平滑迁移 |
-| 🦾 | [**Codex**](./codex/) | OpenAI 官方编程 Agent：速查 + 三工具选型横评 |
-| 🧬 | [**Hermes & OpenClaw**](./hermes/) | 自我改进型 Agent + 消息平台 AI 助手 |
-| 🧠 | [**Obsidian**](./obsidian/) | 本地知识库 AI 化：插件全景 / MCP+RAG / 本地零云端 |
-| ♾️ | [**Loop 工程**](./loop工程/) | 把一次性任务升级成长期自动化 |
-| 📝 | [**Prompt 工程**](./prompt工程/) | 从咒语到上下文工程：记忆设计 / 结构化模式 / 预算管理 / 反模式 |
-| 🦙 | [**本地模型**](./本地模型/) | Ollama 到 vLLM 生产级部署，国产模型横评，接回编码工具 |
-| 🏗️ | [**Agent 开发**](./agent开发/) | 亲手造一个真 Agent：循环 / 工具编排 / RAG 工程 / 评测上线 |
-| 🕸️ | [**Agent 框架**](./agent框架/) | LangChain 与 LangGraph 实战：组件 / 图编排 / 多 Agent / 持久化 |
-| 🌟 | [**推荐开源项目**](./推荐开源项目/) | AI Agent 方向 42 个开源项目 + GitHub 月榜盘点 |
+| 🤖 | [**Claude Code**](./claude-code/) | 终端编程主力：安装 → 28 篇详解 → 906 行命令速查 |
+| 🔓 | [**OpenCode**](./opencode/) | 开源自托管首选：21 篇详解 + 从 Claude Code 平滑迁移 |
+| 🦾 | [**Codex**](./codex/) | OpenAI 官方编程 Agent：14 篇（含命令速查）+ 三工具选型横评 |
+| ✨ | [**Gemini CLI**](./gemini-cli/) | Google 开源终端编程 Agent，现面向持 Code Assist Standard / Enterprise 许可证的组织（个人免费与 Google AI Pro / Ultra 已于 2026-06-18 迁往 Antigravity CLI）：7 篇，从安装认证、项目记忆到沙箱、Skills、MCP、无头模式与 Antigravity CLI 迁移 |
+| 🧬 | [**Hermes & OpenClaw**](./hermes/) | 自我改进型 Agent + 消息平台 AI 助手，11 篇 |
+| 🧠 | [**Obsidian**](./obsidian/) | 本地知识库 AI 化，9 篇：插件全景 / MCP+RAG / 本地零云端 / CLI 与 Bases |
+| ♾️ | [**Loop 工程**](./loop工程/) | 把一次性任务升级成长期自动化，5 篇 |
+| 📝 | [**Prompt 工程**](./prompt工程/) | 从咒语到上下文工程，11 篇：记忆设计 / 结构化模式 / 预算管理 / 反模式 |
+| 🦙 | [**本地模型**](./本地模型/) | Ollama 到 vLLM 生产级部署，国产模型横评，接回编码工具，12 篇 |
+| 🏗️ | [**Agent 开发**](./agent开发/) | 亲手造一个真 Agent，18 篇：循环 / 工具编排 / RAG 工程 / 评测上线 |
+| 🕸️ | [**Agent 框架**](./agent框架/) | LangChain 与 LangGraph 实战，17 篇：组件 / 图编排 / 多 Agent / 持久化 |
+| 🌟 | [**推荐开源项目**](./推荐开源项目/) | AI Agent 方向 95 个开源项目速查 + GitHub 月榜盘点 + 开源编程 Agent 横评，3 篇 |
 
-> 📝 Prompt 工程、🦙 本地模型、🏗️ Agent 开发三个目录正文已齐全；🕸️ Agent 框架目录正文已齐全。2026-11-17 完成一轮全仓硬核化增补（协议原理/安全攻防/量化引擎/框架选型等 5 个新篇 + 30 余篇机制层扩容，涉及时效的部分按当日官方文档复核）；工具更新较快，遇不一致以官方为准。
+> 📝 Prompt 工程、🦙 本地模型、🏗️ Agent 开发三个目录正文已齐全；🕸️ Agent 框架目录正文已齐全。2026-11-24 这一轮按官方文档快照全书重核（作者亲测清单 `claude-code/13` 保持原样），并新增了 Gemini CLI 目录。2026-11-17 完成一轮全仓硬核化增补（协议原理/安全攻防/量化引擎/框架选型等 5 个新篇 + 30 余篇机制层扩容，涉及时效的部分按当日官方文档复核）；工具更新较快，遇不一致以官方为准。
 
 <div align="center">
 
@@ -76,7 +77,7 @@ irm https://claude.ai/install.ps1 | iex
 |---|---|
 | **三工具横评选型**（该用哪个？何时混用？） | [Codex 与 CC/OC 对比](./codex/03-与CC-OpenCode对比.md) |
 | **亲测精选**（真正好用的 Skill + MCP 清单） | [Skills 与 MCP 精选](./claude-code/13-Skills与MCP精选.md) |
-| **中文聚合直达**（十一个目录一个仓库看全） | 上方「十一武器库」按需进入 |
+| **中文聚合直达**（十二个目录一个仓库看全） | 上方「十二武器库」按需进入 |
 | **开源生态雷达**（这个月大家在用什么） | [GitHub 月榜盘点](./推荐开源项目/02-GitHub月榜盘点.md) |
 
 ## 🎁 必读五篇
@@ -101,7 +102,7 @@ irm https://claude.ai/install.ps1 | iex
 | [用好 CC，事半功倍！Claude Code 命令大全：黄金命令、多模型配置、Hooks 与踩坑记录](https://juejin.cn/post/7636949170260328475) | 170 赞 · 1.4w 阅读 |
 | [零基础用 AI 写 App？兄弟 😂 醒醒吧，那只是个玩具罢了！](https://juejin.cn/post/7644029980892905518) | 113 赞 · 1w 阅读 |
 | [OpenClaw 从零配置指南：接入飞书 + 常用命令 + 原理图解](https://juejin.cn/post/7613330850830843954) | 6.9k 阅读 |
-| [AI Agent 扫盲：16 个概念 + 11 张图 + 38 个开源项目推荐](https://juejin.cn/post/7652201148236283923) | 与「推荐开源项目」目录同源（仓库已扩至 42 个） |
+| [AI Agent 扫盲：16 个概念 + 11 张图 + 38 个开源项目推荐](https://juejin.cn/post/7652201148236283923) | 与「推荐开源项目」目录同源（仓库已扩至 95 个） |
 | [从 8 年 Java 开发到 AI 工程师的进阶规划 💪🏻](https://juejin.cn/post/7597989474971238450) | 转型路线图 |
 
 **全栈 & IM 硬核**
@@ -138,8 +139,9 @@ irm https://claude.ai/install.ps1 | iex
 | 工具 | 系统 | 安装方式 | 账号要求 |
 |---|---|---|---|
 | **Claude Code** | macOS / Linux / WSL / Windows | 原生二进制（无需 Node），一条命令 | Claude 账号，登录一次 |
-| **OpenCode** | macOS / Linux / Windows | npm 包 + Node 18+ | 模型 API key（或本地模型，无需账号） |
+| **OpenCode** | macOS / Linux / Windows | 安装脚本 `curl -fsSL https://opencode.ai/v2/install \| bash`，或 npm 包 `@opencode/cli` | 模型 API key（或本地模型，无需账号） |
 | **Codex** | macOS / Windows / Linux | 桌面应用 或 CLI | OpenAI 账号 |
+| **Gemini CLI** | macOS 15+ / Windows 11 24H2+ / Ubuntu 20.04+ | npm 包 `@google/gemini-cli`（Node.js 20+），或 Homebrew | 组织的 Code Assist Standard / Enterprise 许可证，或 Google Cloud 上的 Code Assist for GitHub；或付费的 Gemini API key / Vertex AI。个人免费和 Google AI Pro / Ultra 已于 2026-06-18 迁往 Antigravity CLI |
 | **Obsidian** | macOS / Windows / Linux / 移动端 | 本体免费安装 | 无 |
 | **Ollama / vLLM** | macOS / Linux / Windows | 各自安装包 | 无（依赖 GPU） |
 
@@ -147,7 +149,7 @@ irm https://claude.ai/install.ps1 | iex
 
 ## 📊 仓库概览
 
-- **87 篇正文**，11 个目录，覆盖从安装到手写 Agent、协议原理到安全攻防的完整链路
+- **156 篇正文**，12 个目录，覆盖从安装到手写 Agent、协议原理到安全攻防的完整链路
 - **70 张手绘配图**，全部为可编辑的 drawio 源文件
 - **每篇标注核实日期**，以官方文档为最终权威
 

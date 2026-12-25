@@ -1,12 +1,12 @@
 # 🔁 Loop Engineering（循环工程）
 
-> 循环工程（Loop Engineering）——2026 年在 AI 编程社区系统化的概念；本目录具体命令/配置对照 CC 官网核实，核实日期 2026-08-27。
+> 循环工程（Loop Engineering）——2026 年在 AI 编程社区系统化的概念；本目录具体命令/配置对照官方文档核实，核实日期 2026-11-24。
 
 **Loop Engineering（循环工程）**——从「提示 Agent 的人」变成「设计提示 Agent 的系统」。2026-06 在 AI 编程社区系统化：
 
 > 2026 年在 AI 编程社区系统化的核心观点：别「手工喂」Agent——设计一套让 Agent 自己循环干活的系统。你写一次循环，它自己找活、自己干、自己看结果、自己决定下一步。
 
-先别急着学工具，先问自己一句：**你是不是还在「手工喂」Agent？**——每个任务都得你亲手敲 prompt、盯着结果、再敲下一个。Loop 要干的事，就是把这一环从你手里拿走：你写一次循环，它自己找活、自己干、自己看结果、自己决定下一步。本目录四篇文章，就是把「操作员」变成「设计师」的路线图。
+先别急着学工具，先问自己一句：**你是不是还在「手工喂」Agent？**——每个任务都得你亲手敲 prompt、盯着结果、再敲下一个。Loop 要干的事，就是把这一环从你手里拿走：你写一次循环，它自己找活、自己干、自己看结果、自己决定下一步。本目录五篇文章，就是把「操作员」变成「设计师」的路线图。
 
 ## AI 工程四阶段演进（Loop 是最高层）
 
@@ -33,10 +33,10 @@
 
 | 要素 | 作用 | 本目录 | 与 CC/OC 关系 |
 |---|---|---|---|
-| ① **自动触发器**（`/loop` `/goal` Cron Routines）| Loop 的心跳——什么时候做什么 | [01 实战](./01-loop工程实战.md) · [02 Routines与Desktop](./02-Routines与Desktop持久调度.md) | `claude-code/` `/loop` `/goal` |
-| ② **并行隔离**（Worktree）| 多 Agent 不冲突 | [04 CI](./04-CI完整workflow与成本反模式.md) 的 worktree 节 | `claude-code --worktree` |
+| ① **自动触发器**（`/loop` `/goal` `CronCreate` + 云托管 / Desktop / session 级 scheduled task）| Loop 的心跳——什么时候做什么 | [01 实战](./01-loop工程实战.md) · [02 scheduled tasks 与 Desktop](./02-Routines与Desktop持久调度.md) · [05 跨工具对照](./05-跨工具调度对照.md) | `claude-code/` `/loop` `/goal` |
+| ② **并行隔离**（Worktree）| 多 Agent 不冲突 | [02 §②](./02-Routines与Desktop持久调度.md#②-desktop-scheduled-task本机) 的 Worktree 隔离 · [03 模板 6](./03-loop.md模板库.md) | `claude-code/` `--worktree` |
 | ③ **技能文件**（Skills）| 项目规范不重猜 | [03 loop.md 模板库](./03-loop.md模板库.md)（`loop.md` 即 Skill） | `claude-code/05-Skills` |
-| ④ **连接器**（MCP）| 接外部世界（开 PR、发 Slack） | [04 CI](./04-CI完整workflow与成本反模式.md) 的 connector 节 | `claude-code/06-MCP` |
+| ④ **连接器**（MCP）| 接外部世界（开 PR、发 Slack） | [04 CI](./04-CI完整workflow与成本反模式.md) 的 GitHub MCP · [02 连接器](./02-Routines与Desktop持久调度.md#环境与连接器) | `claude-code/06-MCP` |
 | ⑤ **子 Agent**（Maker-Checker）| 写代码 ≠ 检查代码 | [01 组合模式](./01-loop工程实战.md) · [04 反模式](./04-CI完整workflow与成本反模式.md) | `claude-code/08-Subagent` |
 | ⑥ **持久记忆**（Memory）| 跨对话状态续（状态写文件进仓库） | [03 模板库](./03-loop.md模板库.md)（状态文件实战） | `CLAUDE.md` |
 
@@ -71,8 +71,8 @@
 |---|---|---|
 | 1 只读 | 会话里敲 `/loop every 2h scan new TODO/FIXME, append debt.md, do not modify code` | [01 §⑦](./01-loop工程实战.md#⑦-claudeloopmd-模板) |
 | 2 草稿 | Desktop 建一个 Local 任务：跑测试 → 改到绿 → worktree 里提交，人审 diff 后手动 push | [02 §②](./02-Routines与Desktop持久调度.md#②-desktop-scheduled-task本机) |
-| 3 半自动 | GitHub Actions cron 夜里 `claude -p` 扫依赖漏洞 → 自动开 fix PR（带 `--max-turns` + `timeout-minutes`） | [04 §②a/c](./04-CI完整workflow与成本反模式.md#a-夜间定时审查schedule--direct-prompt) |
-| 4 全自动 | Routines：GitHub trigger `pull_request.opened` + checklist routine → inline 评论；或 stop hook 双 AI 互审闭环 | [01 §⑥路B](./01-loop工程实战.md#⑥-和-cicd-配合三条路) · [03 模板 9](./03-loop.md模板库.md#9-双-ai-互审变体slash-command--stop-hook-闭环) |
+| 3 半自动 | GitHub Actions cron 夜里 `claude -p` 扫依赖漏洞 → 自动开 fix PR（带 `--max-turns` + `timeout-minutes`） | [04 §②a/c](./04-CI完整workflow与成本反模式.md#a-定时仓库维护schedule--direct-prompt) |
+| 4 全自动 | 云托管 scheduled tasks：GitHub trigger `pull_request.opened` + checklist → inline 评论；或 stop hook 双 AI 互审闭环 | [01 §⑥路B](./01-loop工程实战.md#⑥-和-cicd-配合三条路) · [03 模板 9](./03-loop.md模板库.md#9-双-ai-互审变体slash-command--stop-hook-闭环) |
 
 ## 三大风险（Loop 越好，这三类越严峻）
 
@@ -98,10 +98,17 @@ Loop 不是万能药，这几类活别硬套：
 
 | 文件 | 对应要素 | 难度 |
 |---|---|---|
-| 🔧 [01-loop工程实战](./01-loop工程实战.md) | ① 触发器：五种调度原语（`/loop` / `CronCreate` / Desktop / Routines / `claude -p`+CI）+ `/goal` 条件循环 + Monitor/Channels 事件驱动 + 九场景 + 五组合 | 🟢 入门 |
-| ☁️ [02-Routines与Desktop持久调度](./02-Routines与Desktop持久调度.md) | ① 触发器：云托管 vs 本机持久 + API trigger 安全模型 + `--resume` 精确范围 | 🟡 上手 |
-| 📚 [03-loop.md模板库](./03-loop.md模板库.md) | ③ Skill + ⑥ 记忆：10 个真实在跑的 `.claude/loop.md` 模板 + 六段式骨架 | 🟡 上手 |
-| 🔧 [04-CI完整workflow与成本反模式](./04-CI完整workflow与成本反模式.md) | ④ 连接器 + CI + 成本 + 风险：3 个可跑 yaml + 成本工程 + 反模式决策表 | 🔴 进阶 |
+| 🔧 [01-loop工程实战](./01-loop工程实战.md) | ① 触发器：五种调度原语（`/loop` / `CronCreate` / Desktop scheduled task / 云托管 scheduled tasks / GitHub Actions `schedule`）+ `/goal` 条件循环 + Monitor/Channels 事件驱动 + 九场景 + 五组合 | 🟢 入门 |
+| ☁️ [02 云托管 scheduled tasks（原名 Routines）与 Desktop 持久调度](./02-Routines与Desktop持久调度.md) | ① 触发器：云托管还是本机持久的选型 + 三种 trigger（Schedule / API / GitHub）与 API 安全模型 + `--resume` 精确范围 | 🟡 上手 |
+| 📚 [03-loop.md模板库](./03-loop.md模板库.md) | ③ Skill + ⑥ 记忆：`.claude/loop.md` 官网规则 + 10 个模板逐条对账 + 六段式骨架 | 🟡 上手 |
+| 🔧 [04-CI完整workflow与成本反模式](./04-CI完整workflow与成本反模式.md) | ④ 连接器 + CI + 成本 + 风险：官方 action 与鉴权 + 3 个可跑 yaml + 六个已知坑 + 成本工程 + 反模式决策表 | 🔴 进阶 |
+| 🔧 [05-跨工具调度对照](./05-跨工具调度对照.md) | ① 触发器（跨工具）：Claude Code / Codex / Hermes / Gemini CLI 六维对照 + 四种无人值守参考架构 + 选型决策树 + 安全红线 | 🔴 进阶 |
+
+**学习路径**（按水平分三步，顺着读，别跳级）：
+
+1. **入门 · 会话里先转起来**：[01-loop工程实战](./01-loop工程实战.md)——在 ① 对号入座找到你的场景，认全 ③ 的五种调度原语，再照上面「1 只读」的最小示例跑通第一个会话内 loop
+2. **上手 · 关机也在跑**：[02 云托管 scheduled tasks（原名 Routines）与 Desktop 持久调度](./02-Routines与Desktop持久调度.md)——云托管与 Desktop 二选一先配一个；想让裸 `/loop` 默认干固定的事，读 [03-loop.md模板库](./03-loop.md模板库.md)，从模板 1 最小起步抄起
+3. **进阶 · 上 CI、管成本、做选型**：[04-CI完整workflow与成本反模式](./04-CI完整workflow与成本反模式.md)——把循环搬进 GitHub Actions，守住成本、防住四类故障模式；同时用几个工具、要无人值守时，读 [05-跨工具调度对照](./05-跨工具调度对照.md) 的六维对照表、选型决策树和安全红线清单
 
 ## 和 CC/OC 的关系
 
@@ -109,8 +116,9 @@ Claude Code + OpenCode 的能力层是 Prompt → Context → Harness，本目�
 
 ## 参考来源
 
-- CC 官网（全部 2026-08-27 复核存在）：[scheduled-tasks](https://code.claude.com/docs/en/scheduled-tasks) · [routines](https://code.claude.com/docs/en/routines) · [desktop-scheduled-tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks) · [goal](https://code.claude.com/docs/en/goal) · [channels](https://code.claude.com/docs/en/channels) · [github-actions](https://code.claude.com/docs/en/github-actions)
+- CC 官网（全部 2026-11-24 复核存在）：[scheduled-tasks](https://code.claude.com/docs/en/scheduled-tasks) · [routines](https://code.claude.com/docs/en/routines) · [desktop-scheduled-tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks) · [goal](https://code.claude.com/docs/en/goal) · [channels](https://code.claude.com/docs/en/channels) · [github-actions](https://code.claude.com/docs/en/github-actions)
 - Claude Code 官方仓库：[anthropics/claude-code](https://github.com/anthropics/claude-code)
+- 05 篇跨工具对照的官方来源（Codex / Hermes / Gemini CLI 官方文档，2026-11-24 核实）：入口见 [05 参考来源](./05-跨工具调度对照.md#参考来源)
 
 ---
 

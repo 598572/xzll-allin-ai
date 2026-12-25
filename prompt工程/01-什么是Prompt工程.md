@@ -1,6 +1,6 @@
 # 01 什么是 Prompt 工程
 
-> 对照本篇各官方来源核实于 2026-11-17；工具更新较快，遇不一致以官方为准。
+> 对照本篇各官方来源核实于 2026-11-17；工具更新较快，遇不一致以官方为准。2026-11-24 复核：tokenizer 与采样参数两节对照 Anthropic Token counting / Thinking / Extended thinking、Gemini Text generation、OpenAI Text generation 逐字段重核并补全；OpenAI 帮助中心、智谱、Kimi、Ollama、vLLM 与 Claude Code 各页本轮资料未覆盖，沿用 2026-11-17 核实口径，以官方为准。
 
 ## 从一个深夜翻车现场说起
 
@@ -28,6 +28,7 @@ export ANTHROPIC_BASE_URL="http://localhost:8080"
 ```
 
 接着在 Claude Code 会话里执行 /status 查看当前状态。
+
 预期效果：状态页里的 base URL 立刻变成 localhost:8080，供应商一栏跟着切换，而回答请求的模型纹丝不动——官方文档对这个变量的原话是它只决定请求发往何处，不改变回答请求的模型。一行 shell 换来一个确定的行为开关，全程没有一句咒语参与。
 
 **怎么验证环境比措辞值钱。** 找个小需求做个 A/B：同一个任务，裸会话跑一遍；再建一份十几行的 CLAUDE.md 写清项目规矩后跑一遍。数两个指标——它反过来向你澄清了几轮、产出偏离团队习惯几处。差距通常一两轮就看得到。
@@ -52,15 +53,59 @@ BPE 的训练直觉可以用三行伪码说清（真实实现按合并频率排�
 
 tiktoken 是 OpenAI 开源的 BPE 分词器实现（含多代编码，编码名与版本以其官方仓库为准），也是各家「官方计数工具」这一品类的代表——想精确知道自己某段话占多少 token，用对应模型的官方分词器跑一遍，比任何经验系数都准。
 
-**中文和英文差多少。** 各家官方给的口径值得并排放着看（核实日期 2026-11-17）：
+**换一家、换一代，都得重新数。** 「各家 tokenizer 互不通用」在 2026-11-24 复核时多了一条官方证据，而且比跨厂商更扎心——同一厂商换了代也会变。Anthropic 的 Token counting 页注明：Claude 4.7 及更新的模型（含 Mythos Preview）使用了新的分词器，**同样的输入文本产生的 token 数比早期模型多约 30%**，具体增幅取决于内容和工作负载形态。官方的要求原话是对着打算使用的模型重新计数，不要复用早期模型上量出来的数。一句话：换模型就要重算预算，旧系数直接作废。
 
-| 官方口径 | 原文说法 | 折算直觉 |
+**Anthropic 怎么数：`count_tokens` 接口。** 发请求之前先数 token，官方给的是一个专门端点 `messages/count_tokens`。它接受和创建消息相同的结构化输入——system prompt、tools、图片、PDF 都算进去——返回输入 token 总数。所有在用模型都支持：
+
+```python
+import anthropic
+
+client = anthropic.Anthropic()
+
+response = client.messages.count_tokens(
+    model="claude-opus-5-5",
+    system="You are a scientist",
+    messages=[{"role": "user", "content": "Hello, Claude"}],
+)
+print(response.json())   # 官方示例输出：{"input_tokens": 14}
+```
+
+等价的 curl：
+
+```bash
+curl https://api.anthropic.com/v1/messages/count_tokens \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "content-type: application/json" \
+  -H "anthropic-version: 2026-10-21" \
+  -d '{
+    "model": "claude-opus-5-5",
+    "system": "You are a scientist",
+    "messages": [{"role": "user", "content": "Hello, Claude"}]
+  }'
+```
+
+这个接口的五条边界，逐条记：
+
+| 边界 | 官方口径 | 你该怎么做 |
 |---|---|---|
-| OpenAI 帮助中心 | 1000 token 约 750 个英文单词，或约 500 个汉字 | 同义内容，中文 token 数约是英文的 2 倍量级 |
-| 智谱定价文档 | GLM 系列 token 与汉字约 1 : 1.6 | 1 个 token ≈ 1.6 个汉字 |
-| Kimi 计费文档 | 1 个 token 约 1.5–2 个汉字 | 与智谱同一量级 |
+| 结果是估算 | 实际创建消息时的输入 token 数可能略有出入；计数里可能包含 Anthropic 为系统优化自动加的 token，这部分**不计费**，账单只反映你的内容 | 把它当预算依据，别当账单依据 |
+| 服务端工具数不了 | web search、web fetch、code execution、tool search 等服务端工具（advisor 工具除外）会返回 `invalid_request_error` | 这类请求看 Messages API 响应里 `usage` 对象报告的实际用量 |
+| MCP connector 数不了 | 同样返回 `invalid_request_error` | 同上 |
+| `url` / `file` 来源的图片和 PDF 数不了 | `image` 或 `document` 块用 `url` 或 `file` 来源时不支持 | 改用 base64 传就能数 |
+| 工具的支持范围 | 客户端工具（client tools）和 advisor 工具支持；advisor 工具的计数只覆盖执行器的首次采样调用 | 带 advisor 工具的计数偏低是正常的 |
 
-量级结论一致：**同等语义内容，中文普遍比英文更「贵」**——占更多窗口、算更多钱。新一代多语言词表在收敛这个差距，但「中文内容按英文两倍预估 token」仍是做预算时的安全系数。注意口径只对「通常文本」负责：技术文档里密集的代码块、标识符会把比例拉走，精确数字永远以官方计数工具为准。
+Gemini 侧，本轮资料只覆盖了 Text generation 页，未含官方 token 计数接口；能确认的只有输出上限字段 `generation_config.max_output_tokens`（官方示例取 500）。计数接口以官方为准。
+
+**中文和英文差多少。** 各家官方给的口径值得并排放着看：
+
+| 官方口径 | 原文说法 | 折算直觉 | 核实日期 |
+|---|---|---|---|
+| OpenAI 帮助中心 | 1000 token 约 750 个英文单词，或约 500 个汉字 | 同义内容，中文 token 数约是英文的 2 倍量级 | 2026-11-17 |
+| 智谱定价文档 | GLM 系列 token 与汉字约 1 : 1.6 | 1 个 token ≈ 1.6 个汉字 | 2026-11-17 |
+| Kimi 计费文档 | 1 个 token 约 1.5–2 个汉字 | 与智谱同一量级 | 2026-11-17 |
+| Anthropic Token counting 页 | Claude 4.7 及更新的模型换用新分词器，同样输入比早期模型多约 30% token | 换代模型要重新计数，旧系数作废 | 2026-11-24 |
+
+量级结论一致：**同等语义内容，中文普遍比英文更「贵」**——占更多窗口、算更多钱。「新一代多语言词表在收敛这个差距」是经验判断，别把它当成规律：Anthropic 的高代模型换分词器后，同样输入反而多出约 30% token，说明「越新越省」不成立，预算系数要逐代按官方口径核对。做预算时，「中文内容按英文两倍预估 token」仍是安全系数。注意口径只对「通常文本」负责：技术文档里密集的代码块、标识符会把比例拉走，精确数字永远以官方计数工具为准。
 
 没有官方工具在手边时，用这张粗估速查表先算个量级（**口径为经验粗估，非官方数字，只用于开跑前的心算**；04 篇的预算脚本就是按这个口径写的）：
 
@@ -93,34 +138,47 @@ print("英文 token 数:", len(enc.encode(en)))           # 同义内容，英�
 
 预期效果：两句同义文本各打印一个 token 数，中文一栏明显高于英文一栏；把输出除以字符数，你会直观看到「1 token ≈ 几个字」。这个差距就是中文项目的预算系数。
 
-**怎么验证你真的会用这层机制。** 拿你自己项目里三样真实素材各跑一遍官方计数：一段中文注释、一个两百行的源文件、一份接口返回的 JSON。三个数记下来贴在显示器边上——以后任何「要不要把这个贴进会话」的犹豫，先对一眼这张小抄再决定。多数人跑完第一反应是「原来我以为的短，一点都不短」。
+**怎么验证你真的会用这层机制。** 拿你自己项目里三样真实素材各跑一遍官方计数（Claude 用 `count_tokens`，OpenAI 用 tiktoken）：一段中文注释、一个两百行的源文件、一份接口返回的 JSON。三个数记下来贴在显示器边上——以后任何「要不要把这个贴进会话」的犹豫，先对一眼这张小抄再决定。多数人跑完第一反应是「原来我以为的短，一点都不短」。
 
-**三条最常见的误会，提前拆掉。**
+**四条最常见的误会，提前拆掉。**
 
 1. **「窗口标注的是字数」。** 不是，窗口、计费、截断全部按 token 计。标称 200K 的窗口，中文通常文本大约只装得下 30 万汉字上下的量级（按各家 1:1.5~2 口径粗算，非官方保证值），想当然按字数塞，要么提前截断，要么提前爆账。
 2. **「删掉几个字没意义」。** 在 token 层面，改写一个长句、删掉一段客套，省的可能是几十上百个 token；而常驻记忆文件里的每一句话是按「每个会话 × 每一轮」重复计费的——改写一次，复利归你。
 3. **「模型看到的就是我看到的」。** 你看到的排版、缩进、高亮在它那里只是 token 序列；它会漏看「你眼里显眼」的东西（比如注释里的小字警告），也会放大「你眼里不起眼」的东西（比如变量名里的拼写暗示）。分词边界与人的阅读边界不一致，是很多「它怎么会忽略这句」悬案的真答案。
+4. **「一次计数，各家通用」。** 不通用，连同一家的前后代都不通用。Anthropic 官方口径是 Claude 4.7 及之后的模型换用新分词器，同样输入多约 30% token。预算表上写着「此数在 X 模型上量的」，换模型就重数。
 
 ## 机制二：采样参数——模型怎么选下一个词
 
 **先讲清模型在选什么。** 生成式模型每一步先给词表里每个 token 打一个分数（logits），经 softmax 归一化成概率分布，「下一个词」就从这份分布里挑。temperature 和 top_p 改的不是模型的知识，而是**这份分布的形状**——这就是全部机制，没有更多玄学。
 
-**temperature：给分布调温度。** 工程直觉：temperature 是先给 logits 除以一个系数再 softmax——温度低于 1，分数差距被放大，头部 token 概率更高，输出更稳更可预测；温度高于 1，差距被抹平，冷门 token 有更多机会上场，输出更发散。温度趋近于 0，分布退化成「永远选最高分」，即贪心解码。官方区间以 OpenAI API 参考为准：0 到 2，默认 1。
+**temperature：给分布调温度。** 工程直觉：temperature 是先给 logits 除以一个系数再 softmax——温度低于 1，分数差距被放大，头部 token 概率更高，输出更稳更可预测；温度高于 1，差距被抹平，冷门 token 有更多机会上场，输出更发散。温度趋近于 0，分布退化成「永远选最高分」，即贪心解码。区间与默认值沿用 2026-11-17 核实的 OpenAI API 参考口径：0 到 2，默认 1；本轮资料未含该参考页，取值以官方为准。
 
 **top_p：核采样截断。** 不是削尖分布，而是换一种砍法：把 token 按概率从高到低排队，只保留累计概率到达 top_p（如 0.9）的最小集合，在集合内重新归一化采样。分布本来就集中时它几乎不砍；分布本来就平（模型很犹豫）时它一刀砍掉长尾，防的正是「偶发胡话 token」。OpenAI 文档对 top_p 的定位就是「另一种替代 temperature 的采样方式」。
 
-**顺带认识 top_k，看懂参数全家福。** 还有一个更「硬」的兄弟 top_k：不看累计概率，直接只保留概率最高的 k 个 token，其余一刀切。它和 top_p 的区别在砍多砍少不随分布形状变——分布再平也只留 k 个，分布再集中也会留满 k 个。各家本地引擎把它做成一等参数：Ollama 的 Modelfile 官方参数表里 top_k 默认 40、top_p 默认 0.9，都能逐模型改。工程上把它记成「长尾保险丝」即可：云端 API 多数场景用不到你手动调它，本地引擎调参时它才出场。一张速查表收拢全家（默认值以各家官方文档为准，表中标注核实来源）：
+**顺带认识 top_k，看懂参数全家福。** 还有一个更「硬」的兄弟 top_k：不看累计概率，直接只保留概率最高的 k 个 token，其余一刀切。它和 top_p 的区别在砍多砍少不随分布形状变——分布再平也只留 k 个，分布再集中也会留满 k 个。各家本地引擎把它做成一等参数：Ollama 的 Modelfile 官方参数表里 top_k 默认 40、top_p 默认 0.9，都能逐模型改（2026-11-17 核实口径）。
 
-| 参数 | 管什么 | 官方默认值示例 | 什么时候动它 |
-|---|---|---|---|
-| temperature | 分布整体的尖与平 | OpenAI 默认 1；Ollama Modelfile 默认 0.8 | 抽取/分类/代码降温，创作保持常温 |
-| top_p | 按累计概率截断长尾 | OpenAI 默认 1；Ollama 默认 0.9 | 与 temperature 二选一，不要双调 |
-| top_k | 按候选个数硬截断 | Ollama 默认 40 | 本地引擎防长尾胡话时再动 |
-| 频率/重复惩罚 | 压制已出现 token 的复读 | Ollama repeat_penalty 默认 1.0（禁用） | 输出车轱辘话时小步调，别大动 |
+**三家的字段逐个核对。** 2026-11-24 复核，三个采样参数在三家云端 API 上的现状并列：
 
-还有一条官方事实值得单独记：**temperature=0 不等于绝对确定**。vLLM 官方 FAQ 明确说明同一请求多次运行可能得到不同输出——浮点精度、批处理规模都会让边界上的分数翻转。低温是「趋近确定」，不是「保证确定」；要复现，靠的是固定种子加低温的组合，且以各家官方对复现性的说明为准。
+| 参数 | 管什么 | OpenAI | Anthropic Messages API | Gemini Interactions API |
+|---|---|---|---|---|
+| `temperature` | 分布整体的尖与平 | 0 到 2，默认 1（2026-11-17 口径，以 API 参考为准） | 本轮资料未覆盖，以 API 参考为准 | **Gemini 4 与 Gemini 3.6+ 忽略自定义值**，并返回弃用警告头 |
+| `top_p` | 按累计概率截断长尾 | 默认 1；与 `temperature` 二选一（2026-11-17 口径） | 本轮资料未覆盖 | 同上 |
+| `top_k` | 按候选个数硬截断 | 本轮资料未覆盖 | 本轮资料未覆盖 | 同上 |
 
-**什么时候降温、什么时候常温。** 判断标准只有一条：你要的是收敛还是多样。
+Gemini 这一列是官方 Text generation 页的原话：这些模型忽略 `temperature`、`top_p`、`top_k` 的自定义值并返回弃用警告头，**要求把这些采样参数从请求里移除**。所以别把「调温」当成跨厂商通用的习惯：在 Gemini 4 与 3.6+ 上，调不调不是「有没有用」的问题，是「官方让你删」。
+
+本地引擎不受此约束。Ollama Modelfile 的默认值（2026-11-17 核实口径）：`temperature` 0.8、`top_p` 0.9、`top_k` 40、`repeat_penalty` 1.0（禁用）。一张速查表收拢全家，写清什么时候动它：
+
+| 参数 | 管什么 | 什么时候动它 |
+|---|---|---|
+| `temperature` | 分布整体的尖与平 | 抽取/分类/代码降温，创作保持常温 |
+| `top_p` | 按累计概率截断长尾 | 与 `temperature` 二选一，不要双调 |
+| `top_k` | 按候选个数硬截断 | 本地引擎防长尾胡话时再动 |
+| 频率/重复惩罚（Ollama 里是 `repeat_penalty`） | 压制已出现 token 的复读 | 输出车轱辘话时小步调，别大动 |
+
+**temperature=0 不等于绝对确定。** vLLM 官方 FAQ 明确说明同一请求多次运行可能得到不同输出——浮点精度、批处理规模都会让边界上的分数翻转（2026-11-17 核实口径）。OpenAI 的 Text generation 指南是同一口径（2026-11-24 复核）：模型生成的内容是非确定性的，所以提示词是「艺术与科学的混合」；甚至同一家族里不同的模型快照也可能给出不同结果。官方给的保险是两条：生产应用钉死具体的模型快照（官方举例 `gpt-5.5-2026-04-23`，快照会过期，以官方模型页为准）以保证行为一致；建测试和评测集，在迭代或升级模型版本时监控提示词的表现。低温是「趋近确定」，不是「保证确定」；要复现，先钉快照，再谈固定种子加低温，且以各家官方对复现性的说明为准。
+
+**什么时候降温、什么时候常温。** 判断标准只有一条：你要的是收敛还是多样。前提也只有一条：你用的模型还接受这些参数（上表 Gemini 那一列就是反例）。
 
 | 任务类型 | 建议档位 | 理由 |
 |---|---|---|
@@ -128,9 +186,30 @@ print("英文 token 数:", len(enc.encode(en)))           # 同义内容，英�
 | 代码生成与修改 | 低温到常温偏低 | 语法与逻辑收敛性强；Ollama 官方结构化输出指南也建议低温 |
 | 创作与文案发散 | 常温或偏高 | 要的就是多样性，压扁分布等于阉割任务 |
 
-**为什么两个都调是玄学。** 它们作用在同一份分布上：低温削尖 + 低 top_p 截尾，效果互相重叠，你永远无法归因「这次变好」是哪个参数的功劳——不可归因就不可复现，不可复现就退回烧香。OpenAI 文档的原话建议就是「二选一调整，不要同时调」。还有一个反向佐证：Kimi 官方文档对旗舰模型直接写明 temperature=1.0、top_p=0.95 为固定值、「建议不要显式传入」——旗舰模型的采样策略已经由服务端按训练分布调好，客户端乱拧旋钮多数时候是帮倒忙。参数玄学的完整批判见 [05 反模式清单](./05-反模式清单.md)第七条，此处只立正面机制。
+**为什么两个都调是玄学。** 它们作用在同一份分布上：低温削尖 + 低 top_p 截尾，效果互相重叠，你永远无法归因「这次变好」是哪个参数的功劳——不可归因就不可复现，不可复现就退回烧香。OpenAI 文档的原话建议就是「二选一调整，不要同时调」。还有一个反向佐证：Kimi 官方文档对旗舰模型直接写明 temperature=1.0、top_p=0.95 为固定值、「建议不要显式传入」（2026-11-17 核实口径）——旗舰模型的采样策略已经由服务端按训练分布调好，客户端乱拧旋钮多数时候是帮倒忙。参数玄学的完整批判见 [05 反模式清单](./05-反模式清单.md)第七条，此处只立正面机制。
 
-**推理模型时代的新注脚。** 内置长思考的推理模型把这个趋势推到了明处：思考过程本身就是采样最需要「忠实训练分布」的环节，客户端强行降温反而可能伤思考质量，所以各家旗舰接连选择锁死采样参数、把控制权收归服务端。此时用户侧的「调温」诉求往哪里去？往**档位**去——`reasoning_effort` 这类推理强度参数（low/high/max）接管了「这次要多认真」的表达，它与采样参数的分工、以及它和提示词怎么配合，展开在 [03 篇的推理模型策略一节](./03-结构化提示词模式.md)。一句话预习：推理模型上，别调温度，调档位。
+**推理模型时代的新注脚。** 内置长思考的推理模型把这个趋势推到了明处。2026-11-24 复核后，几家的现状并列：
+
+| 厂商 | 采样参数 | 「这次要多认真」写在哪 | 依据 |
+|---|---|---|---|
+| Gemini | Gemini 4 与 3.6+ 忽略 `temperature` / `top_p` / `top_k`，返回弃用警告头 | `generation_config` 里的 `thinking_level`（资料示例取值 `"high"`）；Gemini 模型通常默认开启思考 | Gemini Text generation 页 |
+| Anthropic | 本轮资料未覆盖 | `thinking` 对象：`{"type": "adaptive", "display": "summarized"}`；思考在 Claude 5 及更新的模型上默认开启；深度用 effort 档位 `low` / `medium` / `high` / `xhigh` / `max` 表达 | Anthropic Thinking 页 |
+| OpenAI | 本轮资料未覆盖 | Responses API 的 `reasoning` 对象：`{"effort": "low"}`（资料只示例了 `low` 一档） | OpenAI Text generation 指南 |
+| Kimi | K3.1 Pro 官方写明 `temperature=1.0`、`top_p=0.95` 为固定值，建议不要显式传入 | 本轮资料未覆盖 | Kimi 模型文档（2026-11-17 核实口径） |
+
+这里纠正一处字段名：本篇上一版把推理强度写作 `reasoning_effort`，并列出 low/high/max 三档。对照现行 OpenAI Text generation 指南，Responses API 上的写法是 `reasoning={"effort": "low"}`，资料只示例了 `low` 一档，其余取值以官方为准；`xhigh`、`max` 这些档位名出自 Anthropic 的 effort 表述，不是 OpenAI 的。它与采样参数的分工、以及它和提示词怎么配合，展开在 [03 篇的推理模型策略一节](./03-结构化提示词模式.md)。一句话预习：推理模型上，别调温度，调档位。
+
+Anthropic 侧还有一条新旧分界要认清。旧式的手动扩展思考写法是 `thinking: {"type": "enabled", "budget_tokens": N}`，官方已标注为 legacy 并弃用：**Claude 4.7 及之后的模型不支持，带它的请求直接返回 400**。Mythos Preview、Opus 4.5 / 4.6、Sonnet 4.5 / 4.6、Haiku 4.5 上它还可用，规则如下：
+
+| 规则 | 内容 |
+|---|---|
+| 下限 | `budget_tokens` 至少 1,024，更小的值被拒 |
+| 上限 | 必须小于 `max_tokens`——思考 token 计入 `max_tokens`，要给最终回答留位置（手动模式下的 interleaved thinking 是例外） |
+| 性质 | 是目标不是硬上限，实际用量随任务变化 |
+| 起点参考 | 简单任务从 1,024 附近起步；复杂任务 16,000 以上；超过 32k 的预算建议走 batch 处理 |
+| 看实际花费 | 响应里的 `usage.output_tokens_details.thinking_tokens` |
+
+新一代模型一律走自适应：`thinking: {"type": "adaptive"}`，由模型根据请求自己决定想不想想、想多深。想看到思考摘要，再加 `"display": "summarized"`——Claude 5 及更新的模型上 `display` 默认是 `"omitted"`，思考块返回但 `thinking` 字段为空。无论显不显示，思考 token 都按输出 token 计费。
 
 **怎么验证。** 固定同一道开放题（比如「给这段代码起三个函数名」），只动 temperature 一档跑三遍对比，再只动 top_p 一档跑三遍：你会看到低温版三次几乎一致、高温版三次各不相同——分布形状变了，采样结果必然跟着变。这个十分钟的实验比任何教程都管用，做完你对这两个参数的直觉就落地了。给一个可直接抄的实验骨架（以任意 OpenAI 兼容端点为例，本地 Ollama 也行）：
 
@@ -155,17 +234,54 @@ for temp in (0.0, 0.7, 1.4):                 # 一次只动 temperature 这一�
 
 预期效果：0.0 档三次大概率一致（偶发不一致恰好验证上面「低温≠绝对确定」那条），1.4 档三次几乎必然不同。实验纪律就一条：**一次只动一个旋钮**——这正是 05 篇反模式七「参数玄学」的解药在采样层的最小实现。
 
+两条使用说明。其一，骨架用的是 OpenAI 兼容的 Chat Completions 形态，为的是本地引擎也能直接跑；直接请求 OpenAI 时，官方 Text generation 指南推荐用 Responses API（写法见下）。其二，这个实验别拿 Gemini 4 / 3.6+ 或 Kimi K3.1 Pro 做——参数被忽略或被固定，三档会跑出一样的结果，什么都验证不了。
+
+**三家现行 API 的最小请求。** 2026-11-24 复核，按各家官方 Text generation 页的示例把字段名抄齐：
+
+| 厂商 | SDK 调用 | 官方示例里出现的字段 | 怎么取回答文本 |
+|---|---|---|---|
+| OpenAI Responses API | `client.responses.create(model=..., input=...)` | `model`、`input`；推理强度 `reasoning={"effort": "low"}` | `response.output_text` |
+| Anthropic Messages API | `client.messages.create(model=..., max_tokens=..., messages=[...])` | `model`、`max_tokens`、`messages`；思考 `thinking={"type": "adaptive", "display": "summarized"}` | 遍历 `response.content`，取 `type` 为 `"text"` 的块 |
+| Gemini Interactions API | `client.interactions.create(model=..., input=...)` | `model`、`input`；系统指令 `system_instruction`；`generation_config` 里的 `thinking_level`、`max_output_tokens` | `interaction.output_text` |
+
+三个「取文本」的快捷方式各有边界，字段名别混：
+
+- OpenAI：`output` 数组经常不止一项（工具调用、推理模型生成的推理 token 数据等），**别假设回答就在 `output[0].content[0].text`**。SDK 的 `output_text` 把所有文本输出聚合成一个字符串。
+- Anthropic：开了思考，`thinking` 块排在 `text` 块前面，要按 `type` 过滤。
+- Gemini：`interaction.output_text` 返回最后的文本块（连续的 `TextContent` 块自动拼接），**不含**被非文本内容（thoughts、图片、音频、工具调用）隔开的更早文本块；多模态交错响应要手动遍历 `steps`。
+
+OpenAI 官方的选型建议：新建文本生成应用用 Responses API，而不是更老的 Chat Completions API；推理模型用 Responses API 表现更好。一行能跑的最小示例：
+
+```python
+from openai import OpenAI
+
+client = OpenAI()
+
+response = client.responses.create(
+    model="gpt-6.2-astra",
+    reasoning={"effort": "low"},
+    instructions="Talk like a pirate.",
+    input="Are semicolons optional in JavaScript?",
+)
+
+print(response.output_text)
+```
+
+`instructions` 是高层指令（语气、目标、正确回答的示例），优先级高于 `input` 里的用户消息；要跨轮复用同一段指导，把它放进 `input` 里第一条 `developer` 消息。
+
 ## 两个机制连回日常：一次开场决策的走查
 
 机制讲完，串一次真实决策看它们怎么落地。假设你要开一个新会话处理「订单导出接口偶发超时」的任务，三步走查：
 
 1. **token 层先算账。** 你手上有：两页排查笔记（约 800 汉字，粗估 500 token）、一份 1200 行的导出服务源文件（粗估上万 token）、三段相关日志（粗估两三万 token）。按速查表心算完，决策自然浮现：源文件点名让 agent 自己去读（它读文件不占你的会话预算——那是它工具调用的开销，且只读需要的行），日志贴关键三行加「完整日志在 xx 文件」，笔记全文进场。
-2. **采样层定档位。** 这是定位类任务，要收敛不要发散：温度打到低温档；若走的是云端旗舰且官方锁定了采样参数，就完全不传，信任服务端默认。
+2. **采样层定档位。** 这是定位类任务，要收敛不要发散：模型还接受采样参数的，温度打到低温档；官方锁定了采样参数（Kimi K3.1 Pro）或直接忽略（Gemini 4 与 Gemini 3.6+）的，就完全不传，认真程度用推理强度字段表达。
 3. **会话层立规矩。** 开场第一句不是描述 bug，而是三件套模板（目标/约束/验收），外加一条「上下文里没有的信息明确说不」——堵幻觉的路。
 
 三步走完，你会发现「Prompt 工程」这个名字确实小了：第一步是预算管理（04 篇），第二步是采样机制（本篇），第三步是结构化模式与反模式（03、05 篇）。每一步都有机制可依，没有一步靠咒语——这就是本篇想立的全局观。
 
 ## 编码工具里的三处杠杆
+
+先交代核实状态：本节涉及的 Claude Code 与 OpenCode 事实为 2026-11-17 核实口径，本轮资料未含这几页，未重核，以官方为准；2026-11-24 复核只修正了一处跨篇引用；2026-11-26 按 OpenCode V2 官方文档重核了 OpenCode 的配置写法（`small_model` 已改为 `agents.title.model`）。
 
 方向定了，劲往哪儿使？日常编码里真正管用的杠杆只有三处：
 
@@ -194,7 +310,8 @@ for temp in (0.0, 0.7, 1.4):                 # 一次只动 temperature 这一�
 ```
 
 预期效果：同样是这个问题，三个框给齐后第一轮通常就能拿到像样的方案；漏掉最后一句验收，则大概率多花两轮纠缠在「能不能给我能直接跑的东西」上。
-顺带说说最后一行的用意：给模型留一条「承认不知道、回头要输入」的出口，是在堵幻觉硬编的路——这正是幻觉篇官方共识的第四条。
+
+顺带说说最后一行的用意：给模型留一条「承认不知道、回头要输入」的出口，是在堵幻觉硬编的路。这正是 [00 幻觉与不确定性](./00-幻觉与不确定性.md) 层面二的做法——官方 Reduce hallucinations 页把「明确允许它承认不确定」列为第一条基础手段。
 
 **怎么验证一段任务描述够完整。** 点发送之前过三个反问：目标里的动词能不能被客观判定（「优化一下」不行，「P99 从 800ms 降到 300ms 以内」行）；约束有没有同时圈住范围、手段和退路（只动哪个模块、禁用什么方式、失败怎么回滚）；验收是不是一条命令或一眼对比就能对账。三问里有答不上来的，先补齐再发，比事后补救便宜得多。
 
@@ -241,27 +358,20 @@ for temp in (0.0, 0.7, 1.4):                 # 一次只动 temperature 这一�
 
 ## 官方文档在悄悄教你什么
 
-一门手艺成熟的标志，是厂商文档认真回答「边界在哪里」，而不是只教你怎么夸产品。Anthropic 自家的 Claude Code 文档就是个现成样本：通篇几乎不讲遣词造句的玄学，讲的全是机制。随手摘三处：
+一门手艺成熟的标志，是厂商文档认真回答「边界在哪里」，而不是只教你怎么夸产品。
+
+**先说 2026-11-24 复核新确认的两处。**
+
+- **动笔之前先备齐三样东西。** Anthropic 的 Prompt engineering overview 页开篇就说：这份指南假定你已经有——成功标准的清晰定义、按这些标准做经验测试的若干办法、一份你想改进的初稿提示词；没有的话，先去把这几样立起来。同一页还划了边界：不是每个没达标的标准都该用提示词工程去解，比如延迟和成本，有时换个模型改善得更快。这和本篇「先搭环境、再磨措辞」是同一个次序。
+- **提示词工程有官方定义，而且钉在「稳定」上。** OpenAI 的 Text generation 指南定义：提示词工程是为模型写出有效指令、使它**稳定**生成符合你要求的内容的过程。因为模型输出是非确定性的，所以它「既是艺术也是科学」。官方给的两条工程化建议上一节已经用过：生产应用钉死具体的模型快照，以及建测试和评测集，在迭代或升级模型版本时监控提示词表现。同一页还有一条选型判断：推理模型和聊天模型行为不同、对提示词的反应也不同，所以不同模型可能需要不同的写法——同一家族里不同的模型快照也可能给出不同结果。
+
+**再说 2026-11-17 核实过的三处**（Anthropic 自家的 Claude Code 文档，本轮资料未含，未重核，以官方为准）。它通篇几乎不讲遣词造句的玄学，讲的全是机制：
 
 - **配置讲覆盖关系，谁压谁白纸黑字。** [settings 文档](https://code.claude.com/docs/en/settings)规定了五个优先级层级，从高到低依次是：托管配置、命令行 `--settings` 参数、项目私有、项目共享、用户级；还专门注明 shell 导出的环境变量不在五层之列，一旦导出就盖过任何配置文件里的同名键。
 - **模型选择有一条确定的优先链。** [model-config 文档](https://code.claude.com/docs/en/model-config)写明主会话模型的生效顺序：`/model` 命令、`--model` 标志、`ANTHROPIC_MODEL` 环境变量、`model` 设置键、兜底默认值。想固定某些任务的模型，靠的不是恳求的语气，是把这些键摆对位置。
 - **连记忆文件都写成了契约。** [memory 文档](https://code.claude.com/docs/en/memory)把 CLAUDE.md 的发现范围（当前目录加全部祖先目录）、加载方式（自根向下拼接、互不覆盖）、容量红线（单文件上限 4 MiB、建议 200 行以内）、导入规则（`@` 语法最深四跳、反引号内不解析）逐条定死。
 
-对照下来，各家官方指导文章的主张内核其实高度一致：给清楚目标、给足上下文、给它思考空间、给可验证的产出要求。四条在上述页面里全是用机制兑现的，不是靠话术。措辞技巧今天仍有用的部分恰好收敛在第四条——把目标与验收写得客观可测；其余咒语层面的讲究，红利基本见底。同样的思路换个工具照样成立：OpenCode 的项目配置里 `model` 与 `small_model` 是顶层一等键，轻量任务走小模型，密钥用 `{env:VAR}` 占位符注入而不落明文。原理相通，深度玩法等后续篇目再展开；凡本文与本系列说法跟官方打架之处，一律以上述一手文档为准。
-
-## 官方源
-
-- OpenAI · 了解并计算 token（中英文 token 换算官方口径）：https://help.openai.com/zh-hans-cn/articles/4936856-understanding-and-counting-tokens
-- OpenAI · tiktoken 官方仓库（BPE 分词器实现与编码清单）：https://github.com/openai/tiktoken
-- OpenAI · API 参考（temperature / top_p 的取值区间与「二选一」建议）：https://developers.openai.com/api/reference
-- Ollama · Structured Outputs（官方低温建议）：https://docs.ollama.com/capabilities/structured-outputs
-- Kimi · K3.1 Pro 模型文档（采样参数固定值的官方说明）：https://platform.kimi.com/docs/guide/kimi-k3-1-pro-quickstart
-- 智谱 · API 定价（GLM token 与汉字换算 1:1.6 口径）：https://docs.bigmodel.cn/cn/guide/start/pricing
-- Kimi · 模型推理价格说明（1 token 约 1.5–2 汉字口径）：https://platform.kimi.com/docs/pricing/chat
-- Anthropic · Claude Code 文档（含最佳实践）：https://code.claude.com/docs
-- OpenAI · 提示词工程指南：https://platform.openai.com/docs/guides/prompt-engineering
-
-本篇正文引用过的具体页面：[Memory](https://code.claude.com/docs/en/memory)、[Settings](https://code.claude.com/docs/en/settings)、[Model configuration](https://code.claude.com/docs/en/model-config)；OpenCode 侧为 [Configuration](https://opencode.ai/docs/config/) 与 [Providers](https://opencode.ai/docs/providers/)。
+对照下来，各家官方指导文章的主张内核其实高度一致：给清楚目标、给足上下文、给它思考空间、给可验证的产出要求。四条在上述页面里全是用机制兑现的，不是靠话术。措辞技巧今天仍有用的部分恰好收敛在第四条——把目标与验收写得客观可测；其余咒语层面的讲究，红利基本见底。同样的思路换个工具照样成立：OpenCode 的项目配置里 `model` 是顶层键，标题生成这类轻量任务的模型在 V2 写 `agents.title.model`（取代 V1 的 `small_model`），密钥用 `{env:VAR}` 占位符注入而不落明文（2026-11-26 按 V2 Config、Migrate from V1 页复核）。原理相通，深度玩法等后续篇目再展开；凡本文与本系列说法跟官方打架之处，一律以上述一手文档为准。
 
 ## 今晚就能做的三件事
 
@@ -281,16 +391,46 @@ for temp in (0.0, 0.7, 1.4):                 # 一次只动 temperature 这一�
 |---|---|---|
 | 按字数估预算 | 长材料贴进去「明明没超字数」却被截断 | 一切按 token 算，粗估口径见速查表 |
 | 中文当英文省钱 | 两版提示词「一样长」，账单差一倍 | 同义内容中文 token 约为英文两倍，是正常现象不是被坑 |
+| 复用别的模型的 token 数 | 升级到新一代模型后，同样的提示词窗口突然不够、账单变高 | Claude 4.7 及之后的模型换用新分词器，同样输入多约 30% token；对着目标模型用 `count_tokens` 重新计数 |
+| `count_tokens` 报 `invalid_request_error` | 请求里有服务端工具（advisor 工具除外）、MCP connector，或带 `url` / `file` 来源的 `image` / `document` 块 | 图片和 PDF 改用 base64 传；这类请求看响应里 `usage` 报告的实际用量 |
 | temperature 与 top_p 双调 | 效果时好时坏，永远说不清哪个参数立功 | 二选一，另一样钉死默认值 |
-| 对推理模型手动降温 | 输出质量不升反降，思考变短变差 | 采样参数不传；要控制认真程度用 reasoning_effort 档位 |
-| 以为 temperature=0 就能复现 | 同一问两次答案微差，怀疑代码有 bug | 低温≠确定（vLLM 官方 FAQ 口径）；复现靠固定种子加低温，且接受残余抖动 |
+| 对推理模型手动降温 | 传了 `temperature` / `top_p` / `top_k` 却毫无变化，响应头里带着弃用警告 | Gemini 4 与 Gemini 3.6+ 忽略这些自定义值，官方要求从请求里移除；认真程度用推理强度字段 |
+| 用 `budget_tokens` 控制思考 | Claude 4.7 及之后的模型直接返回 400 | 手动扩展思考已弃用，改 `thinking: {"type": "adaptive"}` |
+| 思考把回答挤截断 | `stop_reason` 是 `max_tokens`，正文没写完 | 思考 token 计入 `max_tokens`，把 `max_tokens` 调大 |
+| 以为 `output[0].content[0].text` 就是回答 | 取到空值或取错块 | `output` 数组经常不止一项，用 SDK 的 `output_text` |
+| 以为 temperature=0 就能复现 | 同一问两次答案微差，怀疑代码有 bug | 低温≠确定（vLLM 官方 FAQ 口径）；模型输出本身非确定，先钉死模型快照，再谈固定种子加低温，且接受残余抖动 |
 | 咒语库常驻记忆文件 | 每会话固定交一笔「咒语税」却测不出收益 | 记忆文件只留可验证条款（02 篇），咒语先过 05 篇反模式筛查 |
 
 ## 关联篇目
 
+- 幻觉的根源与官方缓解手段：[00 幻觉与不确定性](./00-幻觉与不确定性.md)
 - tokenizer 的账怎么记进窗口预算：[04 上下文预算管理](./04-上下文预算管理.md)
 - 采样参数乱调的病理切片：[05 反模式清单](./05-反模式清单.md) 第七条
 - 下一站：[02 CLAUDE.md 与记忆设计](./02-CLAUDE.md与记忆设计.md)——杠杆第一处的展开。
+
+## 参考来源
+
+2026-11-24 复核的页面：
+
+- Anthropic · Prompt engineering overview（动笔前的三项前提、适用边界）：https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+- Anthropic · Token counting（`count_tokens` 接口、估算口径、新分词器）：https://platform.claude.com/docs/en/build-with-claude/token-counting
+- Anthropic · Thinking（`thinking` 配置、`display`、effort 档位、模型兼容表）：https://platform.claude.com/docs/en/build-with-claude/thinking
+- Anthropic · Extended thinking（已弃用的 `budget_tokens` 模式与预算规则）：https://platform.claude.com/docs/en/build-with-claude/extended-thinking
+- Google · Text generation（Gemini Interactions API 字段、采样参数弃用说明）：https://aistudio.google.com/docs/text-generation
+- OpenAI · Text generation（Responses API、`instructions`、`reasoning.effort`、非确定性说明）：https://developers.openai.com/api/docs/guides/text
+
+沿用 2026-11-17 核实口径、本轮未重核的页面：
+
+- OpenAI · 了解并计算 token（中英文 token 换算官方口径）：https://help.openai.com/zh-hans-cn/articles/4936856-understanding-and-counting-tokens
+- OpenAI · tiktoken 官方仓库（BPE 分词器实现与编码清单）：https://github.com/openai/tiktoken
+- OpenAI · API 参考（temperature / top_p 的取值区间与「二选一」建议）：https://developers.openai.com/api/reference
+- Ollama · Structured Outputs（官方低温建议）：https://docs.ollama.com/capabilities/structured-outputs
+- Kimi · K3.1 Pro 模型文档（采样参数固定值的官方说明）：https://platform.kimi.com/docs/guide/kimi-k3-1-pro-quickstart
+- 智谱 · API 定价（GLM token 与汉字换算 1:1.6 口径）：https://docs.bigmodel.cn/cn/guide/start/pricing
+- Kimi · 模型推理价格说明（1 token 约 1.5–2 汉字口径）：https://platform.kimi.com/docs/pricing/chat
+- Anthropic · Claude Code 文档（含最佳实践）：https://code.claude.com/docs
+- OpenAI · 提示词工程指南：https://platform.openai.com/docs/guides/prompt-engineering
+- Claude Code 具体页面：[Memory](https://code.claude.com/docs/en/memory)、[Settings](https://code.claude.com/docs/en/settings)、[Model configuration](https://code.claude.com/docs/en/model-config)；OpenCode 侧为 [Configuration](https://opencode.ai/docs/config/) 与 [Providers](https://opencode.ai/docs/providers/)。
 
 ---
 
